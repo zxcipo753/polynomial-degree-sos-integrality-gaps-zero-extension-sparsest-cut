@@ -1,0 +1,35 @@
+{
+  "title": "Polynomial-degree Sum-of-Squares gaps for 0-Extension and non-uniform Sparsest Cut",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "email": "qianpeng@student.unimelb.edu.au",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "For every fixed 0 < ε < 1 and all sufficiently large k, the worst-case integrality gap for 0-Extension with k terminals is Θ_ε(log k / log log k) for both degree-2⌊k^(1−ε)⌋ one-hot Sum of Squares and rank-⌊k^(1−ε)⌋ site Sherali–Adams, even on at most 2k vertices. The lower bound uses affine constraints on a sequence of graph lifts. Hiding individual matching entries in the last lift controls integral maps that leave the prescribed terminal fibers. For every fixed G > 1, there is a c_G > 0 such that for all sufficiently large n, non-uniform Sparsest Cut on n vertices has a Sum-of-Squares gap of at least G at degree at least n^(c_G). The demands form a weighted matching. The pseudoexpectation separates every demand and satisfies a localized bound on the objective. We prove the local reduction needed for the cut construction from Grassmann expansion and parallel repetition. The exponent may depend on G.",
+  "keywords": [
+    "0-Extension",
+    "non-uniform Sparsest Cut",
+    "integrality gaps",
+    "Sum of Squares",
+    "Sherali-Adams hierarchy",
+    "permutation games"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/polynomial-degree-sos-integrality-gaps-zero-extension-sparsest-cut",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

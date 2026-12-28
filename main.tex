@@ -1,0 +1,1710 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,top=1.02in,bottom=1.07in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Polynomial-degree Sum-of-Squares gaps for 0-Extension and non-uniform Sparsest Cut},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfkeywords={0-Extension, non-uniform Sparsest Cut, Sum of Squares, Sherali-Adams, integrality gaps}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\DeclareMathOperator{\OPT}{OPT}
+\DeclareMathOperator{\SA}{SA}
+\DeclareMathOperator{\SoS}{SoS}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PE}{\widetilde{\mathbb E}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parskip}{0.15em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=6000
+\widowpenalty=6000
+\title{Polynomial-degree Sum-of-Squares gaps for\\
+0-Extension and non-uniform Sparsest Cut}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
+\and Peiwei Wu}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed $0<\eps<1$ and all sufficiently large $k$, the worst-case integrality gap for
+0-Extension with $k$ terminals is $\Theta_\eps(\log k/\log\log k)$ for both degree-$2\lfloor
+k^{1-\eps}\rfloor$ one-hot Sum of Squares and rank-$\lfloor k^{1-\eps}\rfloor$ site Sherali--Adams,
+even on at most $2k$ vertices. The lower bound uses affine constraints on a sequence of graph lifts.
+Hiding individual matching entries in the last lift controls integral maps that leave the prescribed
+terminal fibers. For every fixed $G>1$, there is a $c_G>0$ such that for all sufficiently large $n$,
+non-uniform Sparsest Cut on $n$ vertices has a Sum-of-Squares gap of at least $G$ at degree at least
+$n^{c_G}$. The demands form a weighted matching. The pseudoexpectation separates every demand and
+satisfies a localized bound on the objective. We prove the local reduction needed for the cut
+construction from Grassmann expansion and parallel repetition. The exponent may depend on $G$.
+\end{abstract}
+
+\section{Introduction}
+
+A metric relaxation can assign distances that no single labeling realizes. How much of this gap
+survives if we require consistent laws on large sets of vertices and positivity of a global moment
+matrix? We study two problems in which the objective depends only on pairs. Both constructions
+start from positive moments for systems of binary equations.
+
+In \emph{0-Extension}, a weighted graph on $V$ contains a terminal set $T$ with a metric $D$. A
+feasible map $f:V\to T$ fixes $T$ pointwise. Its cost is $\sum_{uv}w_{uv}D(f(u),f(v))$.
+The relaxation uses an indicator for each vertex--label pair. Write $\OPT$ for the integral minimum
+and $\SoS_{2r},\SA_r$ for the relaxed minima with the conventions of Section~\ref{sec:moments}. Gaps
+are suprema of integral-to-relaxed ratios over instances with positive relaxed optimum. All weights
+in our examples are nonnegative and rational. Logarithms are binary unless written $\ln$.
+
+\begin{theorem}[0-Extension]\label{thm:terminal}
+Fix $0<\eps<1$ and put $r=\lfloor k^{1-\eps}\rfloor$. For every sufficiently large $k$, a single
+instance with $k$ terminals and at most $2k$ vertices satisfies
+\[
+ \frac{\OPT}{\SA_r}\ge \frac{\OPT}{\SoS_{2r}}
+       \ge c_\eps\frac{\log k}{\log\log k}.
+\]
+On every instance with $k$ terminals both ratios are at most $C\log k/\log\log k$, with $C$ absolute.
+\end{theorem}
+
+In \emph{non-uniform Sparsest Cut}, assign signs $z_u$ to vertices and write
+$d_{uv}(z)=(1-z_uz_v)/2$. For capacities $c_{uv}$ and demands $a_{uv}$ let
+\[
+          P=\sum_{uv}c_{uv}d_{uv},\qquad Q=\sum_{uv}a_{uv}d_{uv}.
+\]
+Minimize $P/Q$ over $Q>0$. The degree-$2r$ ratio relaxation minimizes $\PE P/\PE Q$ over sign
+pseudoexpectations with $\PE Q>0$, taking the infimum if necessary. One can equivalently rescale the
+positive functional to give $Q$ mass one. We also consider the stronger requirement of certifying
+$P\le sQ$ against squares.
+
+\begin{theorem}[Non-uniform Sparsest Cut]\label{thm:cut}
+For each $G>1$ there are $c_G,s>0$ such that for every sufficiently large $n$ there is an $n$-vertex
+instance with demands on a matching of total weight one and integral minimum at least $4Gs$. At some
+even degree $2r\ge n^{c_G}$ there is a sign pseudoexpectation with
+\[
+   \PE Q=1,\qquad \PE\big[(sQ-P)g^2\big]\ge0 \quad(\deg g\le r-1).
+\]
+For every demand pair $uv$, $z_u+z_v=0$ holds against all multipliers of admissible degree. In
+particular the ratio gap is at least $G$.
+\end{theorem}
+
+The integral bound covers cuts separating any positive demand, however little. The extra equations
+hold on the relaxation side even though we do not need them on the integral side. The gap and degree
+can tend to infinity together along a diagonal sequence. We obtain neither a growing gap at a fixed
+positive exponent nor a square-root logarithmic gap for cuts. Section~\ref{sec:limits} proves a
+quantitative limitation of the chosen parameters.
+
+\subsection{Where the constructions differ from earlier gaps}
+
+\paragraph{Terminals.}
+Fakcharoenphol, Harrelson, Rao and Talwar~\cite{FHRT} gave the upper bound by rounding the metric
+LP. Karloff, Khot, Mehta and Rabani~\cite{KKMR} studied the earthmover relaxation, in which each
+vertex has a law on $T$ and each edge a coupling. The expander constructions of Schwartz and
+Tur~\cite{ST} for the metric LP and Chen and Zhu~\cite{CZ} for the earthmover LP are particularly
+relevant here. The latter obtain $\Omega_\eps((\log k)^{1-\eps})$ for arbitrarily large $k$. Our
+earlier LP paper~\cite{PWLP} obtains the tight order for both LPs by controlling the accumulated
+cost through a growing number of lifts. The obstacle at higher rank is that edge couplings need not extend to consistent triple laws. For example, perfect couplings supported on bijections propagate a root
+label along any path by triple consistency, forcing all paths to agree.
+
+Our earlier Metric Labeling construction~\cite{PWML} uses affine edge relations to allow several
+continuations and unary prices to keep each vertex in its own label set. A retraction has no such
+prices. Indeed a sum $\sum_t w_t D(x,t)$ with $w_t\ge0$ that vanishes at two distinct labels
+vanishes everywhere. Even with auxiliary vertices, a component of positive-weight edges must be
+constant at zero cost, so a component admitting two labels at zero cost has no pin. One cannot
+simply transfer that construction by replacing unary prices with terminal edges.
+
+We retain the affine moment method of~\cite{PWML} and the ordinary lifts, partitions and stopping
+argument of~\cite{PWLP}. The new issue is to control \emph{every} map of the last lift into the
+affine terminal metric. A nonzero increment in an edge subspace creates a four-cycle in that
+metric's defining graph. Thus the small-subgraph sparsity used for ordinary lifts fails there. We
+use sparsity only after projection and handle widely distributed images by concealing individual
+rows of several random matchings. The last lift has many more vertices per fiber and more matchings
+than the earlier lifts. This allows a union bound over maps while keeping the fiber diameter of order
+$L$, the parameter that measures the gap.
+
+\paragraph{Cuts.}
+Khot and Vishnoi~\cite{KV} connected permutation games, Boolean cubes and negative-type metrics.
+Naor and Young~\cite{NY} obtained a lower bound of order $\sqrt{\log n}$ for the Goemans--Linial
+SDP. These SDP results concern a different degree regime. Guruswami, Sinop and Zhou~\cite{GSZ}
+proved a constant gap for \emph{uniform} Sparsest Cut at linear Lasserre rank. Here the factor can
+be prescribed, the demands are non-uniform and the degree guarantee depends on the factor.
+
+The matching-demand Sherali--Adams example in~\cite{PWML} illustrates the positivity obstruction.
+Opposite signs on every demand would force opposite unit Gram vectors. If capacity correlations tend
+uniformly to one and total capacity divided by total demand stays bounded, a random hyperplane
+separates all demands and cuts a vanishing fraction of capacity, by the angle formula. This
+contradicts the constant integral lower bound in that example. We instead let both the integral and
+relaxed ratios become small and control their quotient.
+
+Starting with parity moments as in Schoenebeck~\cite{Sch}, we follow the local substitution method
+of Tulsiani~\cite{Tul}. The difficult point is to specify a \emph{single} function of few input bits
+for each game vertex, independent of the test that queries it. We give a local form of the matrix
+construction of OpenAI~\cite[Sections 3--6]{UG}, including its quadratic block, recursion, folding,
+advice and clean-coordinate argument. These reduction ideas are due to that work. See also
+Hadfield~\cite{Had}. The research note~\cite{Sau} discusses completeness near one half and
+attributes the idea of transporting parity moments through the 2-to-2 reduction to Khot, Minzer
+and Safra. We prove the steps we use, with a direct extraction from residual answer classes. The
+only substantial external theorems needed for the cut proof are the published Grassmann expansion
+theorem of Khot, Minzer and Safra~\cite{KMS} and the projection-game repetition bound of Dinur and
+Steurer~\cite{DS}. No recent preprint or hardness assumption is used as a premise.
+
+A cut may exploit a small part of the game and separate almost no demand. We remove vertices in
+groups, charging only game edges whose two endpoints are removed together. This yields an induced
+game on which \emph{all} positive-demand cuts are expensive. Independent copies then turn a
+first-moment estimate into the localized objective inequality.
+
+\paragraph{Hardness and the order of quantifiers.}
+The fixed-metric transfer is due to Manokaran, Naor, Raghavendra and Schwartz~\cite[Theorem
+1.3]{MNRS}. For 0-Extension and Metric Labeling, their theorem transfers an earthmover gap on a given finite
+metric to hardness at every strictly smaller factor under the Unique Games hypothesis. Combined with~\cite{PWLP} this already
+gives the conditional order $\log k/\log\log k$ for a suitable metric for each sufficiently large
+\emph{fixed} $k$. The announced Unique Games theorem~\cite{UG} would supply that hypothesis. We
+claim no priority for this implication or for the underlying reductions. The number of sites in a
+fixed-metric hardness reduction can grow without bound, and its polynomial running time may depend
+on the metric. This reasoning gives no single reduction with growing $k$ and a growing promise gap.
+The vertex bound in Theorem~\ref{thm:terminal} concerns integrality gaps only.
+
+\section{Positive moments and the upper comparison}\label{sec:moments}
+
+Work in the algebra of real functions on assignments. For label indicators $x_{v,a}$ use the identities
+\[
+   x_{v,a}x_{v,b}=\ind_{\{a=b\}}x_{v,a},\qquad \sum_a x_{v,a}=1.
+\]
+Substitute the prescribed indicators at pinned vertices. Signs use $z_u^2=1$. Degree at most $j$ is
+the span of functions depending on at most $j$ sites, by expansion in assignment indicators. A
+degree-$2r$ pseudoexpectation is a real linear functional through degree $2r$ with $\PE 1=1$ and
+$\PE g^2\ge0$ for $\deg g\le r$. The objective uses these moments, in particular
+$\sum_{a,b}D(a,b)\PE[x_{u,a}x_{v,b}]$ on an extension edge. Rank-$r$ site Sherali--Adams uses
+consistent probability laws on all sets of at most $r$ sites. A degree-$2r$ pseudoexpectation gives
+such laws since every assignment indicator on at most $r$ sites is its own square. All our lower
+bounds use this site convention.
+
+\subsection{A signed moment matrix}
+For a binary vector alphabet at each site write $\chi_z(X)=(-1)^{\sum_v z_v\cdot X_v}$. The
+characters with at most $j$ nonzero site indices form a basis through degree $j$. The next lemma is
+the signed-class argument of~\cite{Sch}. Its two uses count different objects, edges in a graph and
+equations in a parity system.
+
+\begin{lemma}\label{lem:gram}
+Let the tests form a binary vector space with linear boundary $B$ taking values in the character
+indices, a homomorphism $\sigma$ to $\{1,-1\}$ and subadditive integer size $|y|$ vanishing only at
+zero. Suppose
+\[
+ |y|\le C_0|\supp By|\quad\text{if } |y|\le2M,\ |\supp By|\le2r,
+ \qquad 2r C_0\le M .
+\]
+For $|\supp z|\le2r$, set $\PE\chi_z=\sigma(y)$ if $By=z$ for a witness of size at most $M$, and
+zero otherwise. This defines a degree-$2r$ pseudoexpectation. Its restrictions to at most $2r$ sites
+are probability laws enforcing all witnessed signs supported there.
+\end{lemma}
+
+\begin{proof}
+Two witnesses for the same index differ by a zero-boundary test of size at most $2M$, hence
+coincide. On indices supported on at most $r$ sites relate two indices if their sum has a witness.
+Adding witnesses for two successive pairs gives size at most $2M$ and boundary supported on at most
+$2r$ sites, since the middle index cancels. The hypothesis reduces this size to at most $M$. Thus we
+have an equivalence relation and the signs multiply along each class. Its moment block is the outer
+product of the signs to a fixed representative. Different classes have zero cross entries. The zero
+test gives normalization.
+
+On any one set of at most $2r$ sites, the witnessed indices supported there form a subspace by the
+same argument. The prescribed signs are a character of that subspace. Extend a basis to obtain a
+solution to the affine sign equations, then add a uniform vector in the annihilator. This law has
+precisely the required Fourier coefficients. The coefficients on overlaps give consistency.
+\end{proof}
+
+\subsection{Rounding triple laws}
+The metric LP minimizes the same edge sum over all pseudometrics on the vertices whose
+restriction to $T$ equals $D$. For $r\ge3$, expected distances in the pair laws form a pseudometric extending $D$, since each
+triangle can be averaged under one triple law. We give the scale calculation for the upper bound
+of~\cite{FHRT}.
+
+In a feasible extension pseudometric let $h(v)$ be distance to the nearest terminal and fix every
+height-zero point to its zero-distance terminal. Use common random dyadic bands $[A,2A)$ with
+uniform logarithmic shift modulo one. Within each band choose a common uniform order of terminals
+and an independent radius $u$ of density $1/(u\ln J)$ on $[2A,2AJ]$, $J=\max(2,\log k)$. Assign the
+first terminal within the radius. Conditional on the bands each point moves in expectation by at
+most $2h(v)(J-1)/\ln J$.
+
+For a pair at distance $b$ and smaller height $h$, the heights differ by at most $b$. If $b\ge h$ their height sum is at most $3b$. If
+$b<h$, different bands have probability at most $b/(h\ln 2)$ and the height sum is at most $3h$. In
+either case the contribution covered so far is $O(bJ/\ln J)$ by the triangle inequality. In a common
+band for $b<h$, sort the terminals by their nearer distance to the pair. For terminal $j$ to decide
+separation the radius must lie between its two distances, an interval of length at most $b$. Its
+chance to precede the other eligible terminals is at most $1/j$. The resulting distance is at most
+$2u+b\le3u$. Integration and summation give at most $3b(1+\ln k)/\ln J$. Averaging the objective
+proves the bound.
+
+\section{Sparse graph lifts}\label{sec:lifts}
+
+The lower bound for Theorem~\ref{thm:terminal} occupies Sections~\ref{sec:lifts}--\ref{sec:descent}.
+A lift gives two competing properties. Expansion across one segment transfers small scalar variation
+on edges to small variation on its vertices. Sparsity on sets meeting each fiber lightly gives
+partitions on which nearby labels usually stay together. We need both properties at once, and we
+will later condition on both while testing a map against the same random graph that defines its
+target distances.
+
+\subsection{Parameters and requirements}
+
+Fix an integer $A\ge16$, later large compared to $1/\varepsilon$. Let $L$ tend to infinity through
+integers. Use
+\[
+\begin{gathered}
+ d=100,\quad C=4096,\quad H=1000A,\quad K=2^{16},\quad M_0=4H+10,\\
+ a=2^{-40},\qquad q=2^{80}A,\qquad t=1+\lceil\log_q L\rceil,\\
+ m=\lceil\log L\rceil,\quad p=Lm,\quad N=2^L,\quad B=2^{Ap},\quad D_*=dL^2.
+\end{gathered}
+\]
+The symbol $B$ now denotes a fiber size. We use two projections. A lift fiber lies above a base
+vertex. A terminal fiber consists of labels above a vertex of the last lifted graph. All asymptotic
+thresholds may depend on $A$.
+
+The eventual gap is proportional to $L$. The $t-1$ subdivision steps give
+$L\le q^{t-1}<qL$, while the choice of $B$ leaves room for a moment order of $B2^{-2p}$.
+
+An $s$-lift replaces each vertex by $s$ copies and each base edge by a matching between the
+corresponding sets of copies. The base is loopless with distinguishable parallel edges. We use the
+following two sets of parameters. The degree bound applies before and after lifting.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Lift & Fiber size $s$ & Degree bound $\Delta$ & Cap $u$ per fiber\\
+\midrule
+Ordinary & $N$ & $2d$ & $N^{9/10}$\\
+Last & $B$ & $2D_*$ & $B2^{-p}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A \emph{group} consists of $d$ parallel edges. A \emph{bundle} in the last lift consists of $D_*/d$
+such groups on the same pair of fibers. Designate edge-disjoint groups and their grouping into bundles
+before sampling independent uniform permutations for the matchings.
+
+\begin{lemma}\label{lem:lifts}
+For all sufficiently large $L$, a lift of either type exists with the following properties.
+\begin{enumerate}
+\item Every nonempty set $U$ respecting the cap in each fiber spans at most $(1+C/L)(|U|-1)$ edges.
+\item Inside each designated group, every set $S$ of at most $s$ vertices has at least $|S|$ edges
+leaving it. In particular a whole last bundle has at least $(D_*/d)|S|$ such edges.
+\item In each last bundle a set of $i\le B/2$ vertices on one side has at least $\min(Li,B/2)$
+distinct neighbors.
+\end{enumerate}
+These properties can be imposed by avoiding a family of forbidden partial permutations. Under this
+conditioning, an event with probability at most $P_0$ uniformly given all permutations outside one
+last bundle has probability at most $P_0 e^{B/1000}$. Independent auxiliary randomness is allowed in
+the event.
+\end{lemma}
+
+\begin{proof}
+A prescription of $h$ consistent distinct matching entries, $h_b$ in permutation $b$, has probability
+$P=\prod_b 1/(s)_{h_b}$, with falling factorials. Assign it weight $x=P e^{h/1000}$ and make
+prescriptions neighbors if their prescribed entries touch a common lifted vertex. Here an entry
+touches its domain and image vertices. Conditioning on avoidance of any collection of nonneighbors
+cannot raise its probability. Indeed, forcing the entries successively by exchanging images gives
+the uniform conditional law, since after $i$ entries of a permutation the next swap has exactly
+$s-i$ possible preimages for each result, one for each previous position of the forced image. Any
+previously occurring nonneighbor is preserved. Indeed the two entries removed in a swap touch the
+forced row or its forced image. If $E$ is the prescription and $B'$ denotes avoiding a family of
+nonneighbors, this coupling gives $\Pr[B'\mid E]\le\Pr[B']$, hence $\Pr[E\mid B']\le\Pr[E]$
+whenever the latter conditioning is defined.
+
+For the sparsity condition it suffices to forbid connected specifications on $v\ge2$ vertices
+respecting the cap with a spanning tree and $j=\lfloor C(v-1)/L\rfloor+1$ further edges. A violating
+component exists if the inequality fails. At a fixed lifted vertex the weight sum for this size is
+at most
+\[
+ (8\Delta)^{v-1}\left(\frac{2e\Delta v}{j}\frac{u}{s}\right)^j .
+\]
+Indeed root an ordered tree there, using at most $4^{v-1}$ shapes and $\Delta s$ choices per step.
+Choose the unordered extra entries from at most $v\Delta u$ possibilities. Each entry contributes at
+most $2/s$ since no permutation uses more than $u$ rows. In the ordinary case the bracket is at most
+$2^{-L/20}$, in the last case at most $2^{-p/2}$ for large $L$ since $v/j\le 2L/C$. Splitting the
+exponent evenly between $j\ge1$ and $Lj\ge C(v-1)$ gives a summable geometric series tending to
+zero, even with $\Delta=200L^2$ in the last case.
+
+For the boundary condition, a set on one side only has all its incident edges leaving it. For a
+designated group with nonzero smaller and larger side sizes $i\le b$, $i+b\le s$, failure of
+the boundary condition requires $b\le1.03i$ and at least $99i$ internal entries. In fact, for $e_0$
+internal edges we would have $100(i+b)-2e_0<i+b$ and $e_0\le100i$. Forbid prescriptions of $99i$
+such
+entries from the smaller side, using inverses if needed. For each fixed size pair and orientation
+their total weight is at most
+\[
+ (es/i)^{2.03i}(100e)^i(1.03i/s)^{99i} e^{0.099i}\le (i/s)^{70i}.
+\]
+Choose the two sets, then $99i$ of the $100i$ positions. In any permutation the chance that $j'$
+specified positions go into the larger side is at most $(b/s)^{j'}$. The last inequality uses
+$s/i\ge2$. Splitting at $\sqrt s$ bounds the sum by $2s^2(s^{-35}+2^{-70\sqrt s})$ per group. Each
+vertex meets at most $\Delta$ designated groups.
+
+If the neighborhood condition fails for a set of size $1\le i\le B/2$, all $D_*i$ entries go to a
+set of size $j=\min(Li,B/2)$. Forbid those specifications. In either direction the weight for fixed
+$i$ is at most
+\[
+ (eB/i)^i (eB/j)^j (j/B)^{D_*i}e^{D_*i/1000}\le (j/B)^{D_*i/2}.
+\]
+Indeed with $x=\ln(B/j)\ge\ln 2$, the positive logarithmic terms per $i$ are bounded by $1+x+\ln
+L+L(1+x)+D_*/1000$, at most $D_*x/2$ for large $L$. Sum the geometric bound $2^{-D_*i/2}$ and
+multiply by at most $2\Delta$ for the directions and bundles through a vertex. This still tends to
+zero. For the conditional estimate below, ``prescribing'' refers only to actual matching entries,
+even if the event was counted using a larger target set.
+
+Consequently the weight sum at any lifted vertex is below $1/4000$. The product of $1-x$ over
+neighbors of a length-$h$ prescription is at least $e^{-h/1000}$ by $\ln(1-x)\ge-2x$. The elementary
+local lemma induction gives positive probability of avoiding all forbidden events and conditional
+probability at most $x$ for each given avoidance of any others. Indeed condition first on avoidance
+of nonneighbors, then divide by the probability of avoiding the remaining neighbors, bounded below
+by their product of $1-x$ via the shorter conditioning bounds. The chain rule gives positivity at
+every stage.
+
+Finally consider the conditional bound. For a selected set of matching permutations between a single
+pair of size-$B$ fibers, condition on avoidance of all forbidden events. A bound $P_0$ for a further
+event, uniform given every fixing of the other permutations and any independent outside marks,
+increases to at most $P_0 e^{B/1000}$. Condition first on the avoidances not prescribing any
+selected entries. The remaining avoidance probability is at least the product of $1-x$ over events
+touching these two fibers, at least $e^{-4B/4000}$. The extra marks here are independent of the
+initial permutations and are not used by the forbidden events.
+\end{proof}
+
+\section{The tower and the terminal alphabet}\label{sec:tower}
+\subsection{Lifting a subdivided edge}
+
+Take $G_t$ to be an ordinary lift of a single designated group between two vertices. To make $G_i$
+from $G_{i+1}$ for $i=t-1,\ldots,1$, subdivide each edge into $q$ segments. Keep the two end
+segments single, replace every interior segment by $d$ parallel edges for $i\ge2$ and $D_*$ for
+$i=1$, in groups of $d$. Lift as in Lemma~\ref{lem:lifts}, using the last type only at $i=1$. We
+take $L$ large enough that $t\ge3$. The degrees obey the indicated bounds since ends stay single.
+Call a lifted interior segment a bundle. All lifted graphs are simple by sparsity on two vertices. A
+layer is a fiber above a path vertex. A corner is a fiber above an old vertex. All distances $d_i$
+on $G_i$ are unweighted graph distances. We also call the entire bipartite graph $G_t$ a bundle.
+The following schematic describes the base path for one old edge. Labels under the arrows give the
+numbers of parallel edges before taking its lift, with $d_i'=d$ for $i\ge2$ and $d_1'=D_*$.
+\[
+ u=w_0\xrightarrow[1]{}w_1\xrightarrow[d_i']{}w_2
+ \xrightarrow[d_i']{}\cdots\xrightarrow[d_i']{}w_{q-1}
+ \xrightarrow[1]{}w_q=v .
+\]
+The larger degree occurs only in the last lift. At ordinary levels a bounded degree controls the
+size of neighborhoods in the partition argument. At the last level the extra matchings will both
+bound the diameter of a much wider fiber and provide enough independent tests of an integral map.
+
+Every ordinary bundle has diameter at most $HL-2$. Indeed, by the boundary estimate, until a ball
+has more than $N$ vertices it grows by factor at least $1+1/d$, and two balls of size greater than
+$N$ intersect. End matchings give diameter $\le HL$ within each ordinary corner. The whole lifted
+graphs are connected since any base path lifts and two points within one fiber can be joined via an
+incident bundle, using an end matching if necessary. In a last bundle, iterating the additional
+neighborhood estimate on alternate sides reaches at least $B/2$ vertices in $\lceil\log_L B\rceil+1$
+steps. A matching preserves this lower bound on the next side, so the ball has at least $B$
+vertices. Connectivity and the boundary bound give more than $B$ after one more step. Since $\log_L
+B\le2AL$, the bound $HL$ holds for the last fibers as well, including the two end steps.
+
+Between successive levels a random map to the next coarser graph projects to the subdivision and
+rounds position $j$ to the far endpoint with probability $j/q$, using one shared threshold per old
+edge. Corners stay fixed under this rounding. For an adjacent pair the expected new distance is
+$1/q$, hence for any pair it is at most the old distance divided by $q$. Conversely, in each
+realization, writing $x',y'$ for the rounded vertices,
+\begin{equation}\label{eq:round}
+d_i(x,y)\le q d_{i+1}(x',y')+HL+2q\qquad (1\le i<t).
+\end{equation}
+Lift the rounded path and the two endpoint fragments, then move in one fiber. Projection alone gives
+the lower bound $q$ times the coarser distance for corner pairs, also for $i=1$.
+
+\subsection{Affine edges in the terminal metric}
+
+A terminal will specify a bottom vertex and a vector of $p$ bits. We give every bottom edge many
+translations between the two vector alphabets. This is what permits positive moments of high degree.
+A second, slower way to move between labels bounds the cost of joining a vertex to its own
+terminals.
+
+The terminal set is $T=V(G_1)\times\mathbb F_2^p$. For each edge $e=uv$ of $G_1$ take a uniform shift $b_e\in\F_2^p$ and the span $H_e$ of $h=2^{24}A m$ independently sampled uniform binary
+$p$-vectors, all choices independent. Make the terminal distance $D$ the shortest-path metric with
+
+\begin{itemize}
+\item edges of length $q$ from $(u,x)$ to $(v,x+b_e+w)$ for every $w\in H_e$,
+\item edges of length $L$ between distinct points in the same terminal fiber.
+\end{itemize}
+
+Then
+\begin{equation}\label{eq:metric}
+qd_1(u,v)\le D((u,x),(v,y))\le qd_1(u,v)+L.
+\end{equation}
+The affine part lifts any path, and one final fiber move suffices. Write $J=|V(G_1)|$. For fixed
+$A$, $B\le J\le B2^{2p}$ for large $L$. Indeed $|V(G_2)|\le 2N[N(1+qd)]^{t-2}$ and the last step contributes a factor at most $B(1+qd)$.
+Thus $\log(J/B)\le 1+(t-1)(L+\log(1+qd))\le2p$ for large $L$. We use the cruder $|T|\le B^2$ as well.
+
+\subsection{From paths to positive moments}
+
+Let $\ell=\lfloor L/(64C)\rfloor$ and $r_0=2^{(A-2)p}$. Condition on any admissible graph. With probability tending to one, the sum of the $H_e$
+along every simple path of length $\ell$ is the whole alphabet. A fixed nonzero linear functional
+annihilates all the sampled generators on a given path with probability $2^{-h\ell}$. A union bound over paths and nonzero annihilators costs at most $J(2D_*)^\ell
+2^{p-h\ell}=o(1)$, since $\ell\ge L/2^{19}$ eventually. A cycle of length $j\le\ell$ would fit the
+cap and force $j\le(1+C/L)(j-1)$, so the girth exceeds $\ell$.
+
+\begin{lemma}\label{lem:affine}
+Under this path-spanning condition there are degree-$2r_0$ moments for vectors $X_u\in\F_2^p$, one
+per vertex of $G_1$, whose edge laws are supported on $X_u+X_v\in b_e+H_e$ for $e=uv$.
+\end{lemma}
+\begin{proof}
+A test $y$ chooses $y_e\in H_e^\perp$ on each edge. Its boundary at $u$ is $\sum_{e\ni u}y_e$ and
+its sign is $(-1)^{\sum_e b_e\cdot y_e}$. Let $f$ count the nonzero edges and let $v_0$ count the
+vertices with nonzero boundary. For $0<f\le16\ell r_0$ we claim
+\[
+ f\le 3\ell v_0 .
+\]
+The incident vertices, say $v$, fit the cap since $2f\le B2^{-p}$. Thus $f-v\le (C/L) f$. Indeed
+$v\ge 1+f/(1+C/L)$. Mark all boundary and branching vertices. Leaves are boundary vertices, so
+the sum of $\deg(u)-2$ over branching vertices is at most $2(f-v)+v_0$. There are at most
+$2(C/L)f+2v_0$ marks. At every unmarked vertex the two nonzero
+vectors agree. An entirely unmarked cycle would contain a forbidden constant vector along an
+$\ell$-path. Suppress unmarked vertices. The number of chains left is at most $3(C/L)f+2v_0$, each
+shorter than $\ell$ by path spanning and girth. In detail, if there are $m'$ marks then suppressing
+$v-m'$ degree-two vertices leaves $f-v+m'$ chains, with loops allowed. Thus
+\[
+ f\le \ell(3Cf/L+2v_0),\qquad 3C\ell/L\le 3/64,
+\]
+which proves the asserted bound.
+
+Lemma~\ref{lem:gram} with $M=8\ell r_0$ supplies degree $2r_0$ moments satisfying $X_u+X_v\in
+b_e+H_e$ on every edge, by testing every vector in $H_e^\perp$ on that single edge. Here $C_0=3\ell$
+and $2r_0 C_0\le M$.
+\end{proof}
+
+When using a copy of $G_1$ for the nonterminals, assign $u$ to $(u,X_u)$. The label indicator for
+$(v,x)$ pulls back to $\ind_{\{X_u=x\}}$ if $u=v$ and to zero otherwise. This substitution
+preserves degree and squares. Each edge of this copy pays exactly $q$ in the moments by
+\eqref{eq:metric} and the defining horizontal edges.
+
+\section{Arbitrary maps of a last bundle}\label{sec:hide}
+
+We now leave the pseudoexpectation and analyze genuine maps. A vertex can choose a terminal above a
+completely different vertex. We first record two ways in which small edge cost restricts this
+freedom.
+
+\subsection{Scalar variation and forest partitions}
+
+For a probability law $\nu$ on $T$, put $F(\nu)=\min_z \E_\nu D(X,z)$, and write $W$ for minimum
+expected distance over couplings. Call $F$ the spread. It is concave as a minimum of linear
+functionals, and $1$-Lipschitz in $W$ by the triangle inequality. For a bundle with degree $d'$ ($d$
+or $D_*$), the boundary bound implies for any real function $g$, with $m_g$ a median,
+\begin{equation}\label{eq:median}
+\E_v |g(v)-m_g|\le (d/2)\E_{uv}|g(u)-g(v)|.
+\end{equation}
+Here $v$ is uniform on both sides together and $uv$ is uniform among edges. The boundary factor is
+$d'/d$ and the ratio of edge count to vertex count is $d'/2$. Integrate level sets on both sides of
+the median, each having size at most the side size.
+
+We use the following partition fact. In an induced graph obeying the sparsity inequality on all
+subsets there is a distribution on forests omitting each edge with probability at most $C/L$. For
+nonnegative weights, the greedy forest in decreasing order takes a fraction at least $1/(1+C/L)$ of
+every prefix, by counting vertices minus components and applying sparsity in each component. Summing
+the weighted drops gives the same fraction in weight. By convex separation this puts the constant
+vector of that fraction in the convex hull of forest indicators. Indeed the hull is downward closed
+in the positive orthant by thinning, so positive parts of separating weights suffice. Cut the
+sampled trees at a uniformly random depth residue modulo $b$ for the deeper endpoint, deleting the
+edge to its parent at each selected depth. The resulting parts have diameter at most $2b$ and
+separation probability along any given path at most $(C/L+1/b)$ times its length.
+
+\subsection{A uniform spread bound}
+\begin{lemma}\label{lem:last}
+
+The lift and marks can be chosen with all preceding lift and path properties such that in every last
+bundle, every map $f$ from its two sides to $T$ satisfies
+\begin{equation}\label{eq:last}
+\E_{uv} D(f(u),f(v))\le aL/d
+ \quad\Longrightarrow\quad F(\operatorname{law}(f(v)))\le (M_0+1)L .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The two projections play different roles. Many labels near a small set of projected centers can be
+partitioned using sparsity. For all other maps we hide a sample of the matching entries. A short
+path justifying the cost of a hidden row may itself use that row many times. Its parity of use will
+tell us whether to count candidate images or candidate shifts.
+
+\paragraph{Concentration alternative.} Let $g$ be the $G_1$ coordinate of $f$. Call a value heavy
+if it is used by at least $B^{1/2}$ vertices among the two sides. Suppose heavy values carry at
+least half the vertices. There are at most $2B^{1/2}$ such centers. Put $\rho=1/2048$ and use their
+closed $3\rho L$-neighborhood in $G_1$. It has at most $2B^{1/2}(2D_*)^{3\rho L+1}<B2^{-p}$
+vertices. Choose a uniform cutoff in $[\rho L,2\rho L]$ for distance to this center set. Outside
+the cutoff make one part, and inside use the preceding partition on the neighborhood with
+$b=\lfloor L/(8q)\rfloor$. For projected pairs at distance at most $\rho L$ inside, a shortest path
+stays in the neighborhood. Including the chance of a cutoff crossing and using the trivial bound
+for larger distances gives separation probability at most
+\[
+ (1/\rho+C+16q)d_1(g(u),g(v))/L\le 20D(f(u),f(v))/L.
+\]
+Thus if the premise of \eqref{eq:last} holds, some partition cuts a fraction less than $1/d$ of the
+bundle edges. A part has more than half the vertices, since otherwise summing the boundary bounds
+and dividing by two gives a crossing fraction at least $1/d$, and it cannot be the outside part. Its
+labels have diameter at most $2qb+L\le2L$ by \eqref{eq:metric}. Take one such label as center and
+apply \eqref{eq:median} to distances from it, whose median is at most $2L$. The spread is at most
+$2L+aL/2$. This proves \eqref{eq:last} in this case.
+
+\paragraph{Hiding individual rows.} In a failure of \eqref{eq:last}, on at least one side at least
+half the rows have light images, meaning projected values of multiplicity less than $B^{1/2}$.
+Orient the matchings toward that side. A row is now a pair consisting of a matching and a left
+vertex $x$, and its image is a right vertex $y$. Set
+\begin{equation}\label{eq:withholding}
+\lambda=1/(4q),\qquad u_0=\lfloor\lambda L\rfloor,\qquad b_0=256A .
+\end{equation}
+For large $L$ we have $L/8\le q u_0\le L/4$, so fewer than $1/16$ of edges have cost above $q u_0$
+by the premise of \eqref{eq:last}. At least $7/16$ of edges therefore have light right image and a
+terminal path of length at most $qu_0$. Fix one such path per good edge. These paths use only
+horizontal edges. We hide individual rows because a path might use other edges in its own matching.
+
+Independently mark each edge of the tested bundle for hiding with probability $b_0/D_*$. The choices
+are fresh and independent of the graph and of its affine data. A horizontal step is hidden if its
+projected matching entry is hidden, regardless of its vector increment. All occurrences of one edge
+on its own path count as just one hidden edge. Denote by detection the existence, for this
+orientation, of some map for which the thinning counts are in the ranges below and there are at
+least $b_0B/4$ hidden good rows whose chosen paths use no other hidden edge. In defining detection
+one may choose the paths existentially, requiring only the short-path and light-image properties.
+
+First consider detection from a fixed failure in the graph conditioned on avoidance. For any fixed
+realization with a failure, the expected number of good edges selected with no other
+selected edge on their paths is at least
+\[
+ (7/16)b_0 B(1-u_0 b_0/D_*)\ge (3/8)b_0 B .
+\]
+The total selected count has mean $b_0B$ and variance at most $b_0B$. The event that some matching
+count is outside $[b_0B/(2D_*),2b_0B/D_*]$ has probability $o(1)$ by a union bound and Chebyshev.
+Its contribution to the expectation is $o(b_0B)$ by Cauchy--Schwarz. Hence with probability at least
+$1/32$ all counts are in range and at least $b_0B/4$ isolated good rows occur, using the upper bound
+$2b_0B$ there. This is a conditional statement for any one failed map, selected by a fixed tie rule
+before thinning.
+
+\paragraph{Counting completions.} Next bound the probability of detection in the original
+unconditioned model. Generate affine data independently indexed by matching and left row. Fix the
+hidden row sets, their unordered image sets in the respective matchings, all exposed entries and
+all exposed affine data. In this unconditioned experiment the remaining bijections on the hidden
+sets are independent and uniform, independently of the remaining affine data. The vertex names and
+hence the terminal names are fixed before exposure. The terminal metric is still random. Fix any
+proposed $f$ on the two sides. On an isolated good row $x$ the witnessing path uses the exposed
+graph and possibly the hidden edge $xy$ itself. If $xy$ is traversed an even number of times,
+possibly zero, its projection, after mod-two cancellation, connects $g(x)$ to $g(y)$ using only
+exposed edges in at most $u_0$ steps. Indeed the odd support has the stated boundary, and
+coincident endpoints use a zero path. The number of possible light right endpoints $y$ is therefore
+at most
+\[
+ B^{1/2}(2D_*)^{u_0+1}\le B^{2/3}.
+\]
+If it is traversed an odd number of times, fix a candidate $y$ and reveal the generators of the
+hidden row, leaving its shift unexposed. The second-coordinate equation gives a list of possible
+$b_{xy}$, since its coefficient is one. Count walks in the exposed graph with this one edge
+restored, including all backtracks and choices of increments in each span. The list size is at most
+\[
+ (2D_*\,2^h)^{u_0+1}\le 2^{p/4}.
+\]
+Under the original independent experiment the shift is still uniform, giving probability at most
+$2^{-3p/4}$ for each candidate. Both list bounds hold for large $L$ by \eqref{eq:withholding}. For
+instance, for a walk from $(g(x),\xi)$ to $(g(y),\xi')$ the change of vector is
+\[
+ \xi+\xi'=\sum_{\text{steps }e} w_e+
+   \sum_{\text{steps }e\ne xy} b_e+
+   \big(\#\text{ traversals of }xy\bmod 2\big)b_{xy},
+\]
+where $w_e$ may differ between traversals. These necessary tests use just this row's image and marks
+besides the exposed graph.
+
+Assume the matching counts are in range. For a specified set of $j$ hidden rows to pass these
+tests, the probability is at most
+\begin{equation}\label{eq:completions}
+\left[e\left(\frac{B^{2/3}}{b_0B/(2D_*)}+2^{-3p/4}\right)\right]^j
+ \le 2^{-pj/2}.
+\end{equation}
+In a hidden permutation of size $s$ the probability of specified distinct images on $i$ rows is
+$1/(s)_i\le(e/s)^i$ by the geometric mean of the $i$ largest factors of $s!$. Sum over candidates
+ignoring collisions for an upper bound. A single row has at most $B^{2/3}$ even-case candidates of
+weight one and at most $s$ odd-case candidates of weight $2^{-3p/4}$. Distinct rows have
+independent shift data. Multiplying the sums of these weights by the falling-factorial bound gives
+the first inequality. The second uses $B=2^{Ap}$ and $D_*=100L^2$. This proves
+\eqref{eq:completions} without a sequential independence assumption on images.
+
+There are at most $2^{2b_0B}$ choices of tested rows in the indicated count range and at most
+$|T|^{2B}\le 2^{4Ap B}$ maps. Using $j\ge b_0 B/4$, the union bound is at most
+\[
+ 2^{2b_0B+4ApB-p b_0 B/8}.
+\]
+This is uniform in the exposure, in particular after averaging over partial matchings. To impose the
+forbidden-event conditioning use Lemma~\ref{lem:lifts} with all the permutations of this one bundle
+selected there. Its outside consists only of other bundles and matchings. The fixed row orientation
+can be reversed since marks on distinct edges remain independent with the same law under reindexing.
+Multiply by $e^{B/1000}$, by two orientations, by 32 to undo detection, and by at most $J(2D_*)$
+bundles. The result tends to zero. Path spanning already holds with conditional probability
+$1-o(1)$. This proves simultaneous existence and \eqref{eq:last}.
+\end{proof}
+
+\section{Partitions at coarser scales}\label{sec:partitions}
+
+The remaining bundles only require partitions of the images of their $2N$ vertices. A second
+partition, on a small ball, will exclude a narrow range of intermediate spreads. Put $s_i=q^{i-1}L$
+and recall $\rho=1/2048$.
+
+\begin{lemma}\label{lem:partitions}
+For $2\le i\le t$ the following partitions exist. Separation probabilities refer to each fixed pair
+of points in the indicated set.
+\begin{enumerate}
+\item Every subset of $T$ of size at most $2N$ has a random partition of diameter at most $M_0s_i$
+with separation probability at most $KD(x,y)/s_i$.
+\item Every ball of radius $32as_i$ in $T$ has a random partition of diameter at most $as_i/4$ with
+separation probability at most $(K/a)D(x,y)/s_i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Project first to $G_1$, then round as in \eqref{eq:round} up to $G_{i-1}$. Mean distance there is at
+most $D(x,y)/q^{i-1}$. A diameter $b$ there pulls back to at most
+\begin{equation}\label{eq:pullback}
+q^{i-1} b+(HL+2q)\sum_{j=0}^{i-2}q^j\le s_i\left(b/L+(H+2)/(q-1)\right)
+\end{equation}
+for $L\ge q$. The first step uses \eqref{eq:metric}. We partition the image after fixing the rounding.
+
+In $G_1$ the $\rho L$-neighborhood of any $2N$ points has size at most $2N(2D_*)^{\rho L+1}\le
+B2^{-p}$. Use the forest partition with depth modulus $L$ on this neighborhood. Pairs of distance
+$\le\rho L$ have a shortest path inside it, and for others the probability bound follows from
+$K\rho\ge1$.
+
+In $G_j$ for $2\le j<t$, take the same $\rho L$-neighborhood $U$ of the image set. It has size at
+most $N^{1.01}$ by the degree bound $200$. Let $P$ consist of the whole fibers meeting $U$ in more
+than $N^{3/4}$ points apiece. Their projections number at most $N^{0.26}$. In the subdivision of
+$G_{j+1}$ with all parallel copies identified, take the $4\rho L$-neighborhood of those projections,
+of size $\le N^{0.3}$. Both this induced graph and $G_j[U\setminus P]$ obey the sparsity bound on
+all subsets. For the subdivision, prune leaves in each connected subgraph. Its nonempty core
+consists of complete subdivided edges. The old vertices in this core number at most $N^{0.3}$ and
+therefore fit the ordinary cap. Suppression reduces to sparsity in $G_{j+1}$, and each restored
+vertex increases edges by at most one.
+
+Use a uniform threshold in $[\rho L,2\rho L]$ for distance in $G_j$ to the union of these whole
+fibers, separating points near $P$ from the rest, with none near if $P$ is empty. Use independent
+forest partitions of modulus $L$ on the small subdivision neighborhood for the projections of the
+near points and on $U\setminus P$ for the others. For a pair at distance $b\le\rho L$, threshold
+separation has probability $\le b/(\rho L)$. If both are far, a shortest path avoids $P$ and stays
+in $U$. If near, its projection stays in the subdivision neighborhood. The total bound is
+$(1/\rho+C+1)b/L$, which also handles longer pairs. Diameter is at most $(H+2)L$ by lifting the
+projected path and paying one fiber diameter. Now \eqref{eq:pullback} gives the first assertion.
+
+For the ball assertion, projecting a path and moving each endpoint to its rounded corner shows that
+each rounding gives distance at most the former distance divided by $q$ plus two. The image lies in
+a ball of radius $32aL+3$ about the rounded center. The ball of twice that radius has at most
+$\Delta^{64aL+7}$ vertices, within the cap in both types. Use modulus $\lfloor aL/16\rfloor$ there.
+For distances at most $32aL+3$ shortest paths from the smaller ball stay inside the larger, and the
+bound $(C+32/a)b/L$ suffices also at larger distance. The diameter before pullback is at most
+$aL/8$, so \eqref{eq:pullback} proves the second assertion.
+\end{proof}
+
+\section{The cost graph and the stopping argument}\label{sec:descent}
+
+We charge edges only at the bottom of the tower. If a map spreads the terminal labels of a coarse
+edge far apart, its descendants must either maintain that spread relative to their scale or pay for
+a loss of spread. Charging for every such loss separately could count the same bottom edge many
+times. We instead stop at the first loss or the first large conditional cost.
+
+\subsection{Two sampling experiments}
+
+Nonterminals are a disjoint copy of $V(G_1)$. Choose $Y_t$ uniformly among edges of $G_t$. Descend
+from an edge of $G_{i+1}$ by picking a uniform segment and a uniform lifted edge $Y_i$ there.
+Independently take $X_t$ uniform on vertices of $G_t$, descend by uniform corner choices to $X_1$,
+then take $X_0$ uniform among terminals over $X_1$. Use these probabilities as weights on pairs of
+nonterminals and, after scaling by $1/L$, on pairs from a nonterminal to a fixed terminal. The
+objective of $f$ is
+\begin{equation}\label{eq:cost}
+\E_{uv=Y_1} D(f(u),f(v)) + L^{-1}\E D(f(X_1),X_0).
+\end{equation}
+The pseudo-labeling of Lemma~\ref{lem:affine} costs at most $q+1$. The first term is $q$, and two
+labels in the same terminal fiber are at distance at most $L$. The metric LP has positive cost since
+two positive-weight terminal edges sharing a nonterminal must together span the distance between
+their distinct pinned endpoints.
+
+For an integral $f$ put $\nu_v=\delta_{f(v)}$ on $G_1$, and at each coarser vertex take the mean of
+the laws in its corner one level below. These are laws of the final labels under the vertex descent.
+Put $\nu_e=(\nu_u+\nu_v)/2$ on each edge and $\nu_*$ equal to the mean at the top. Let $A_e$ be the
+conditional mean of $D(f(x),f(y))/L$ on bottom edges $xy=Y_1$ below $e$, and $A_*$ its unconditional
+mean. Both the edge experiment and the vertex experiment use uniform endpoints in each selected
+segment or fiber. Mixing couplings and adding along the $q$ segments proves inductively
+\begin{equation}\label{eq:transport}
+W(\nu_u,\nu_v)\le s_i A_e\qquad(e=uv\in G_i).
+\end{equation}
+In detail, the $q+1$ layer averages start and end at the two parent laws. The transport between
+consecutive ones is at most $s_{i-1}$ times the mean child cost in that segment. The sum is at most
+$s_i A_e$. Thus the mean law on any internal bundle is also within $s_i A_e$ of $\nu_e$. Regard the
+choice of $Y_t$ as a step from a formal root $*$ to the edges of the top bundle. This bundle has
+mean $\nu_*$ by regularity.
+
+\subsection{Scalar variation}
+For $h:T\to\mathbb R$, let $\alpha_e$ be defined like $A_e$ with scalar distance $|h(x)-h(y)|$ on labels,
+and let $V_h(\nu)$ be its expectation between two independent samples from $\nu$. Then
+\begin{equation}\label{eq:scalar}
+V_h(\nu_e)\le4s_i \alpha_e.
+\end{equation}
+At the bottom the left side is $s_1 \alpha_e/2$. For a parent choose an interior bundle of minimum mean
+child $\alpha_c$, say $\alpha'\le q \alpha_e/(q-2)\le2\alpha_e$. Its mean law $\bar\nu$ is within
+scalar transport $s_i
+\alpha_e$ of the parent edge law by \eqref{eq:transport} for the scalar distance. Two independent
+transports cost at most $2s_i \alpha_e$. For the bundle, \eqref{eq:median} on the means $\int h\,d\nu_v$
+and the triangle inequality give
+\[
+ V_h(\bar\nu)\le d s_{i-1} \alpha'+2\E_v V_h(\nu_v)
+ \le d s_{i-1} \alpha'+4\E_c V_h(\nu_c).
+\]
+Indeed $\E_{\nu_v}|h-\E_{\nu_v}h|\le V_h(\nu_v)$ by Jensen. In $V_h(\nu_c)$ the two same-endpoint
+cases contribute one quarter of each endpoint variation, which gives the second inequality by
+regularity. The induction coefficient is at most $2+2(d+16)/q\le4$. Summing \eqref{eq:scalar} for
+part indicators and dividing by two shows that any random partition of all terminals with separation
+$\le J' D/s_i$ separates independent samples of $\nu_e$ with probability at most $4J'A_e$. Here one
+fixes a single partition on the entire label space before applying \eqref{eq:scalar} and then
+averages over its randomness.
+
+\subsection{Excluding intermediate spread}
+Put $\beta=a/(dq)$. Call an edge expensive when $A_e>\beta$ and diffuse when $F(\nu_e)\ge as_i$. Use
+the same expense threshold at the root and diffuse threshold $aqs_t$. Call nonexpensive edges
+cheap. On a cheap edge, spread
+never belongs to $[as_i,4as_i]$. At the bottom $F(\nu_e)=s_1 A_e/2$ by the triangle inequality,
+giving the assertion. Otherwise abbreviate $s=s_i$ and suppose spread lies in that interval. For
+$h(x)=D(x,z)$ at an optimal center, write $m_0=\E_{\nu_e}h$. Then $\E|h-m_0|\le 4s\beta$ by
+\eqref{eq:scalar}. On $U=\{h>16as\}$ this gives probability at most $\beta/(3a)$ and truncated first
+moment at most $6s\beta$. Use the ball partition of Lemma~\ref{lem:partitions}, keeping it inside an
+independent uniform radius in $[16as,32as]$ and putting the exterior in one separate part.
+Separation is bounded by $2KD/(as)$ including the cutoff crossing, hence averages at most
+$8K\beta/a$ on independent samples. If neither sample lies in $U$, their distance is at most $32as$.
+If they also share a part, it is at most $as/4$. Cases meeting $U$ contribute at most
+$2(6s\beta+m_0\beta/(3a))\le16s\beta$ by independence. Using the second independent sample as a
+candidate center gives
+\[
+ F(\nu_e)\le as/4+(256K+16)s\beta<as,
+\]
+a contradiction.
+
+\subsection{Charging loss of spread to expensive edges}
+In an ordinary bundle on $G_i$, $i\ge2$, suppose mean edge transport is $\le as_i/d$ and mean-law
+spread is $>(M_0+1)s_i$. Fewer than $N$ vertices can have law spread $\le 4as_i$. Otherwise
+\eqref{eq:median}, using a lower median for spreads, gives mean spread $\le5as_i$. Choose optimal
+centers. Mean edge distance between centers is at most $11as_i$ by the triangle inequality and
+regularity. Their partition in Lemma~\ref{lem:partitions} has mean crossing fraction $\le11Ka<1/d$.
+Choose a partition with crossing fraction below $1/d$. By expansion some part contains more than
+half the vertices. From any center there the median distance
+of centers is at most $M_0s_i$, hence the mean at most $M_0s_i+11das_i/2$ by \eqref{eq:median}.
+Adding mean spread contradicts the hypothesis.
+
+Consider now a diffuse nonexpensive parent with children in $G_i$. Each interior segment has mean
+child $A$ at most $q\beta=a/d$. By \eqref{eq:transport} its mean-law spread is at least
+$(aq-q\beta)s_i>(M_0+1)s_i$. At the root these bounds hold directly, with $A_*\le\beta$ and
+$F(\nu_*)\ge aq s_t$. For children at $i=1$ this is impossible by \eqref{eq:last}. For the other
+levels, in each interior bundle let $S$ consist of vertices with spread $\le2as_i$. We have $|S|<N$.
+Every boundary edge is expensive, since on a cheap edge each endpoint spread differs from the edge
+spread by at most $\beta s_i/2$ by \eqref{eq:transport} and mixing with the unchanged endpoint law.
+Thus an edge crossing this threshold would have intermediate spread. Every nondiffuse child has both
+endpoints in the low-spread set by concavity. If $x_j$ is the low-spread fraction on layer $j$ and
+$p_j$ the expensive fraction of segment $j$, then
+\[
+ x_{j-1}+x_j\le d p_j
+\]
+for each interior segment. Its nondiffuse fraction is at most $\min(x_{j-1},x_j)$. Segment 1 and
+segment 2 together contribute at most $x_1+\min(x_1,x_2)\le d p_2$. Pair the last two likewise, and
+sum. For the root use just the one bundle, where the sum of the two low fractions is at most $d$
+times the expensive fraction by expansion. At every continuing parent this proves
+\begin{equation}\label{eq:stop}
+\Pr(\text{child nondiffuse})\le d\,\Pr(\text{child expensive}).
+\end{equation}
+
+\subsection{Stopping and the terminal charge}
+If the root is diffuse, stop at the first expense or loss of diffusion, prioritizing expense. Every
+path stops, since a cheap bottom edge has spread at most $\beta L/2<aL$. Write $p_E$ for the
+probability of stopping at an expensive edge or root. Weighting~\eqref{eq:stop} by the probability
+of reaching each continuing history gives $1-p_E\le d p_E$. Indeed each first expense is counted
+once and a simultaneous loss and expense is counted only as an expense in the stopping rule. Thus
+$p_E\ge1/(d+1)$. The conditional mean of the normalized bottom cost on each expense history is
+greater than $\beta$. Thus $A_*\ge\beta/(d+1)$, including the case of an expensive root.
+
+Two independent samples $X_0,X_0'$ of the random terminal in \eqref{eq:cost} have distance at least
+$q^t d_t(X_t,X'_t)$ by corner projection and \eqref{eq:metric}. A ball of radius $L/16$ at the top
+contains at most $d^{1+L/16}\le N$ vertices. Thus their mean distance is at least $q^t L/32$. Half
+this mean distance lower-bounds the mean distance to every fixed terminal by the triangle
+inequality. Since $f(X_1)$ has law $\nu_*$, coupling it to $X_0$ costs at most the mean pin
+distance. If the second term of \eqref{eq:cost} is below $q^t/128$, then
+\[
+ F(\nu_*)\ge q^t L/64-\E D(f(X_1),X_0)> q^t L/128 \ge aq s_t.
+\]
+Otherwise the second term already pays at least $q^t/128\ge qL/128$ by the definition of $t$. In
+both cases \eqref{eq:cost} is at least $L\beta/(d+1)$.
+
+\subsection{Counting terminals}
+Dividing by the pseudo-cost gives a gap of at least $L\beta/((d+1)(q+1))$ for Sum of Squares and for
+the corresponding site laws.
+
+The bounds on $J$ give $2^{(A+1)p}\le |T|=J2^p\le 2^{(A+3)p}$. Choose $A$ with
+$(A+3)(1-\varepsilon)<A-2$ and, for each
+large budget $k$, the largest $L$ with $2^{(A+3)L\lceil\log L\rceil}\le k$. Consecutive exponents
+have ratio tending to one. Hence $r_0/k^{1-\varepsilon}\to\infty$ and $L=\Theta_A(\log k/\log\log
+k)$. Pad to $k$ by terminals isolated in the cost graph and attached as unit-length metric leaves to
+one old terminal. Retraction to that point is nonexpansive, so the integral cost cannot drop. The
+moments extend by zero use of the new labels. There are $J$ nonterminals and $J\le |T|\le k$, so the
+total size is at most $2k$. This proves Theorem~\ref{thm:terminal}. The slack in
+$r_0/k^{1-\varepsilon}$ also allows fixed-factor degree losses, for example substituting products
+for explicit pair indicators. For an assignment indicator $I$ one has $Ig^2=(Ig)^2$, giving the
+analogous localizations with this slack. No estimate uniform as $\varepsilon\downarrow0$ is
+asserted.
+
+\section{From parity moments to permutation games}\label{sec:game}
+
+We turn to Theorem~\ref{thm:cut}. The construction has three stages. First a local rule converts
+parity moments into moments for a game. Next we represent each game label by a coordinate function
+on a cube. Finally we pass to an induced game and take independent copies. We state the exact local
+rule needed here and prove it in Sections~\ref{sec:noise}--\ref{sec:repeat}.
+
+A bipartite permutation game has a finite alphabet $\mathcal K$ and a probability distribution on
+edge occurrences $uv$ with permutations $\pi_{uv}$. Parallel occurrences are allowed. An edge is
+satisfied when $a_v=\pi_{uv}(a_u)$. The value is the maximum satisfied probability. A 3-XOR equation
+prescribes the sum modulo two of three distinct bits. Sample equations with their given probability
+weights.
+
+\begin{lemma}[Local game reduction]\label{lem:game}
+For fixed $0<\zeta,\delta<1$ there are positive integers $k,j,\ell$ and a weighted bipartite game
+construction with alphabet $\mathcal K=\F_2^{\ell j}$ and translation constraints. Here and below in
+the game construction $k$ denotes a tuple length unrelated to the terminal count.
+\begin{enumerate}
+\item On a system of $m$ equations the game has $O_{\zeta,\delta}(m^{kj})$ incident vertices. If
+the system has value at most $4/5$, the game has value at most $\delta$.
+\item Each vertex has a fixed label rule using at most $3kj$ input bits. An assignment violating
+weight $\xi$ gives error at most $\zeta+jk\xi$. Under consistent laws on up to $6kj$ bits
+satisfying every equation they contain, these rules have average error at most $\zeta$.
+\end{enumerate}
+For rational input weights the game can be listed deterministically in polynomial time for the fixed
+parameters.
+\end{lemma}
+
+\subsection{An inconsistent system with positive moments}
+
+We recall the parity argument of~\cite{Sch}. With $v$ bits take $100v$ independent uniform triples
+of distinct positions and independent fair right sides. For a fixed assignment the probability of
+satisfying at least four fifths is at most $(\cosh(1)e^{-3/5})^{100v}$ by applying Markov's
+inequality to the exponential of the sum of the satisfaction signs. A union bound over $2^v$
+assignments tends to zero.
+
+For some absolute $\gamma>0$ every set of $j\le\gamma v$ equations uses at least $7j/4$ variables
+with high probability. Indeed put $b=\lfloor 7j/4\rfloor$. The probability of a failure of size $j$
+is bounded by
+\[
+ \binom{100v}{j}\binom{v}{b}(b/v)^{3j}
+ \le [C_3(j/v)^{1/4}]^j .
+\]
+Use $(ev/b)^b\le(ev/(7j/4))^{7j/4}$ by monotonicity. Sum by splitting at $\sqrt v$, with
+$C_3\gamma^{1/4}<1/2$. At least $2(7j/4)-3j=j/2$ variables occur just once. For a subset of
+equations take its odd-incidence boundary, its cardinality as size and the parity sign of its right
+sides. Apply Lemma~\ref{lem:gram} with $C_0=2$, $M=4r$, $r=\lfloor\gamma v/8\rfloor$. Every required
+local law satisfies the equations it contains.
+
+\subsection{Substitution and degree}
+Apply Lemma~\ref{lem:game} to such a system. Each output indicator is a Boolean function of at most
+$3kj$ input bits, hence a multilinear polynomial of degree at most $3kj$. Substitution respects the
+assignment identities because each rule is a function on all inputs, including inconsistent ones. It
+is an algebra homomorphism, so roots of squares of degree at most $\lfloor r/(3kj)\rfloor$ stay in
+the positive range. The edge laws used in the error estimate are restrictions of the parity moments
+since $6kj\le2r$ for large $v$. We obtain a game of value at most $\delta$ on
+$O_{\zeta,\delta}(v^{kj})$ vertices with pseudo-error at most $\zeta$ in degree
+$\Omega_{\zeta,\delta}(v)$. The use of a common rule at a vertex, including when it occurs in
+several tuples, is justified in Section~\ref{sec:tables}.
+
+\section{A noise estimate uniform in the cube dimension}\label{sec:influence}
+
+If a cube cut has very small noise sensitivity compared with its variance, we need a short list of
+coordinates on which it depends. The list size must stay bounded as the noise tends to zero. We give
+a direct argument using the low-degree replacement method of Mossel, O'Donnell and
+Oleszkiewicz~\cite{MOO}. The limiting obstruction is elementary. A polynomial on Gaussian space with
+bounded gradient energy cannot move between two well-populated signs while spending arbitrarily
+little mass between them.
+
+For $f:\{-1,1\}^m\to\{-1,1\}$ let $V(f)=1-(\E f)^2$ and let $N_s(f)$ be the probability of
+disagreement between a uniform word and a word obtained by independently refreshing each bit with
+probability $s$. Write $\widehat f(S)$ for the coefficient of $\prod_{i\in S}x_i$ in the orthonormal
+Walsh expansion, and $I_i^{\le b}(f)=\sum_{S\ni i,\ |S|\le b}\widehat f(S)^2$.
+
+\begin{lemma}\label{lem:influence}
+For every $C'>1$ there exist $b\ge1$ and $s_0,\tau,v_*>0$, independent of $m$, such that for $0<s\le s_0$,
+\begin{equation}\label{eq:influence}
+0<V(f),\quad N_s(f)\le C'sV(f)
+  \quad\Longrightarrow\quad
+  V(f)\ge v_*,\quad \max_i I_i^{\le b}(f)\ge\tau .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose the assertion fails. Taking $s_0=\tau=v_*=1/t$, $b=t$ gives a sequence of counterexamples as
+$t\to\infty$. For each fixed positive integer $d$ let $P_d$ be the degree-$d$ truncation of $f$. The
+identity
+\[
+ 2N_s(f)=\sum_{S}\big(1-(1-s)^{|S|}\big)\widehat f(S)^2
+\]
+follows by conditioning each monomial on the original word. For $sd\le1$, the multiplier is at least
+$s\min(|S|,d)/2$. Consequently
+\begin{equation}\label{eq:energy}
+ \sum_{1\le |S|\le d}|S|\widehat f(S)^2\le 4C' V(f),\qquad
+ \|f-P_d\|_2^2\le 4C' V(f)/d .
+\end{equation}
+
+For use twice below, a multilinear polynomial $P$ in independent fair signs and standard normal
+variables of degree at most $d$ satisfies $\|P\|_4\le 3^{d/2}\|P\|_2$. Indeed, writing $P=A+xB$ in
+its last variable gives
+$\E_x P^4\le(A^2+3B^2)^2$ by symmetry and the fourth moment bound. Hence
+$\|P\|_4^2\le\|A\|_4^2+3\|B\|_4^2$, and induction gives the claim by orthogonality.
+
+Take $d_0=\lceil8C'\rceil$. For all large $t$, $R=P_{d_0}-\E f$ has $\|R\|_2^2\ge V(f)/2$. If the
+minority set $A$ has mass $\mu$, then $V(f)=4\mu(1-\mu)\ge2\mu$ and
+\[
+ \|R\|_2^2=|\E fR|=2|\E\ind_A R|
+        \le 2\mu^{3/4}3^{d_0/2}\|R\|_2 .
+\]
+Thus $\mu\ge (16\cdot 3^{2d_0})^{-1}$, so $V(f)$ is bounded below independently of $t$. The failing
+conclusion must eventually be the influence bound.
+
+Fix $d$. For any bounded $C^3$ test $\psi$ with bounded derivatives, and independent standard
+Gaussian coordinates $Z$ in place of the signs $X$, we have
+\[
+       \E\psi(P_d(X))-\E\psi(P_d(Z))=o_{t\to\infty}(1).
+\]
+Replace variables one at a time. In the decomposition $A+x_i B$, the Taylor terms through order two
+at $A$ cancel since both variables have the same first two moments. The error is at most a constant
+depending on $\psi$ times $\E |B|^3$, bounded by $O_{d,\psi}((I_i^{\le d})^{3/2})$ by the fourth
+moment estimate and orthogonality for mixed inputs. The sum tends to zero by~\eqref{eq:energy} and
+$\max_i I_i^{\le d}\le1/t$.
+
+Choose a fixed smooth function $H:\mathbb R\to[-1,1]$ equal to the sign outside $(-1/2,1/2)$ and a
+smooth $[0,1]$-valued function equal to one on $[-1/2,1/2]$ and zero outside $(-3/4,3/4)$. Apply
+replacement to $H,H^2$ and this last function. On the cube, $H(P_d)$ differs from $f$ only if
+$|P_d-f|\ge1/2$, and the last test vanishes if $|P_d-f|<1/4$. By~\eqref{eq:energy}, for
+$U=H(P_d(Z))$,
+\[
+    \operatorname{Var}(U)\ge V(f)-O(C'/d)-o_t(1),\qquad
+    \Pr[|P_d(Z)|\le1/2]\le O(C'/d)+o_t(1).
+\]
+For an independent copy $Z'$ put $Z_\theta=Z\cos\theta+Z'\sin\theta$. Its derivative is an
+independent standard Gaussian vector at each fixed $\theta$. With $U'=H(P_d(Z'))$, integration over
+$[0,\pi/2]$ and Cauchy--Schwarz give
+\[
+\begin{aligned}
+ \operatorname{Var}(U)&\le \E|U-U'|\\
+ &\le \tfrac{\pi}{2}\|H'\|_\infty
+    \Pr[|P_d(Z)|\le1/2]^{1/2}
+    \big(\E\|\nabla P_d(Z)\|^2\big)^{1/2}.
+\end{aligned}
+\]
+The last expectation is the first sum in~\eqref{eq:energy}. Letting $t$ tend to infinity and then
+$d$ tend to infinity contradicts the variance lower bound.
+\end{proof}
+
+\section{Matching demands and the cut objective}\label{sec:deletion}
+
+A dictator on a cube separates every antipodal pair. An arbitrary cut may separate pairs in only a
+tiny fraction of the cubes. The following deletion argument prevents such cuts from gaining a
+smaller ratio by concentrating on a locally satisfiable part of the game.
+
+\subsection{Building an induced game}
+
+Fix $G>1$ and take $R=4G$. Apply \eqref{eq:influence} with $C'=8R$, taking $\tau\le1$. Use the
+variance bound $v_*$ in that lemma. Let $\theta=\min(\tau/16,v_*/8)$. Choose a small rational $s\le
+s_0$ with $Rs/\theta\le1/8$. In Lemma~\ref{lem:game} take $\zeta=s/4$ and $\delta<
+(v_*/16)(\tau/(4b))^2$. Start from the parity systems of Section~\ref{sec:game}. Keep an induced
+subgame by deleting vertices as needed. Always use original weights. Write $W$ for remaining edge
+mass and $d_u$ for remaining weighted degree.
+
+For each vertex $u$ make one cube $\{-1,1\}^{\mathcal K}$ indexed by game labels. We call each such
+cube a cloud. A cut is a family of sign functions $f_u$. Demand pairs are antipodes within each
+cube. Assign pair weights so the separated demand and capacity are respectively
+\begin{equation}\label{eq:objectives}
+\begin{aligned}
+ Q&=\sum_u (d_u/2)\Pr_x[f_u(x)\ne f_u(-x)],\\
+ P&=\sum_u(d_u/2)N_s(f_u)+
+  \sum_{uv} w_{uv}\Pr_x[f_u(x)\ne f_v(\pi_{uv}x)] ,
+ \end{aligned}
+\end{equation}
+where $(\pi x)_{\pi(j)}=x_j$. These are sums of pair separations with nonnegative weights. Loops do
+not contribute. The matching has total demand $W$. Within any active cube the noise kernel gives
+positive mass to every pair, so the positive-demand relaxed cost is strictly positive (indeed the
+antipodes themselves carry capacity).
+
+Suppose $Q>0$ and $P<RsQ$. Write $S=\sum_u d_u V(f_u)/2$. Antipodal disagreement is at most twice
+minority mass, hence at most variance. Thus $Q\le S$. Call a vertex active when $d_u>0$. Let $U$
+consist of the active vertices of positive variance meeting the premise of \eqref{eq:influence}. By
+the within-cloud term of \eqref{eq:objectives}, the positive-variance vertices excluded from $U$
+have weighted variance at most $P/(8Rs)<S/8$. Thus $U$ carries at least $7S/8$ of the weighted variance and has total degree at least $7S/4$.
+Counting an edge at most twice, the mass of edges incident with $U$ is therefore at least $7S/8$. Cross edges with disagreement above $\theta$ have total weight below
+$RsS/\theta\le S/8$. On every other edge incident with $U$ the two ends have a common influential
+coordinate after permutation at threshold $\tau/4$. Indeed the $L_2$ distance of the signs is at
+most $\sqrt{\tau}/2$, and orthogonal projection onto the indicated coefficients is contractive. More
+explicitly, a projected norm at least $\sqrt{\tau}$ at one end remains at least $\sqrt{\tau}/2$ at
+the other.
+
+Delete all active vertices with variance at least $v_*/2$, including $U$. Both endpoints of each of
+the good incident edges above are deleted together, since the means differ by at most twice the
+disagreement, and hence the variances by at most four times the disagreement. Their total edge
+weight is at least $7S/8-S/8=3S/4$. Deleted edge mass is at most the sum of degrees of deleted
+vertices, at most $4S/v_*$. At each deleted vertex list the coordinates with influence at least
+$\tau/4$ through degree $b$, at most $4b/\tau$ by summing the influences. Independent uniform
+choices from the lists (arbitrary when empty) satisfy expected weight at least
+\[
+ (3S/4)(\tau/(4b))^2 \ \ge\ (v_*/8)(\tau/(4b))^2\,(\text{deleted edge mass}).
+\]
+Commit such choices on that group. The counted edges lie wholly inside it, so different steps do not
+conflict. Edges leading to surviving vertices count only in the deleted mass, never in the credited
+satisfied weight.
+
+Iterate while a violating cut exists. If half the initial edge weight ever disappeared, the combined
+assignment would contradict the original soundness bound $\delta$. Every deletion removes positive
+mass. Thus some induced subgame of mass $W>1/2$ has integral ratio at least $Rs$. This existence
+argument requires no efficient cut oracle.
+
+\subsection{Dictators in the moment algebra}
+
+On this induced subgame use the pseudo-label $a_u$ to set $f_u(x)=x_{a_u}$. On a demand pair the
+signs are opposite identically. On a noise pair the disagreement is $s/2$ on average, and on a cross
+edge it is zero for satisfying labels and $1/2$ otherwise. Restriction only removes nonnegative
+pseudo-error terms. Thus $\PE Q=W$ and
+\[
+ \PE P/\PE Q\le s/2+\zeta/(2W)\le 3s/4 .
+\]
+The ratio gap exceeds $G$. Each output sign $f_u(x)=\sum_j x_j 1_{\{a_u=j\}}$ is linear in the
+game-label indicators, and the demand equality holds as an identity under substitution. Boolean cut
+variables $z_{ij}=(1-f_if_j)/2$ consume only a further factor two in degree. If triangle or
+perimeter inequalities are localized, each slack is a nonnegative function of three signs and has a
+square root on those three sites. The available constant-factor degree slack handles this too. This
+already proves the ordinary ratio statement, with a deterministic normalization of separated demand.
+
+\subsection{Localizing the objective}
+We can additionally impose $P\le sQ$ multiplied by every allowed square. This matters because an
+estimate of the first moment alone would not imply those inequalities. Reserve an order
+$r=\Omega_G(v)$ so the available moment degree is at least $2r+4$. Take $m=\lceil512r/s\rceil$
+disjoint identical copies and tensor the expectations, using demands only within copies. The same
+integral lower bound holds by adding $P\ge RsQ$ over the copies, including zero-demand cuts. Every
+pseudo-demand still separates identically.
+
+For one copy let $A=P/W$. Its mean $\mu$ is at most $3s/4$. Write $L$ for the one-copy functional.
+The form $L(Agh)$ on polynomials of degree at most $r$ is positive semidefinite and bounded above in
+quadratic form order by $2L(gh)$. Indeed $A$ is a sum of separation indicators with coefficients
+summing to at most two, and both an indicator and its complement are idempotents of degree at most
+two. Thus it descends to an operator $0\le T\le2I$ on the Hilbert space obtained by quotienting null
+vectors of $L(gh)$, with $\langle 1,T1\rangle=\mu$. Take the product functional on monomials, using
+the one-copy moments in each factor and extending linearly through total degree $2r+2$. Its Gram
+matrix on roots of degree at most $r+1$ is a principal submatrix of a tensor product of positive
+semidefinite Gram matrices. Write $E_i$ for projection onto the constant in factor $i$. For total
+degree at most $r$ a vector $g$ has
+\[
+ \sum_i\|(I-E_i)g\|^2\le r\|g\|^2 .
+\]
+Indeed, resolving each factor into constant and orthogonal parts, every monomial has nonconstant
+parts in at most $r$ factors, and the corresponding subspaces for distinct subsets are orthogonal.
+Let $T_i$ act in factor $i$. Since $E_iT_iE_i=\mu E_i$, we have $\|T_i^{1/2}E_ig\|^2\le\mu\|g\|^2$.
+On the orthogonal part we have $\|T_i^{1/2}(I-E_i)g\|^2\le2\|(I-E_i)g\|^2$. The triangle inequality
+in the direct sum of $m$ copies gives
+\[
+ \left(\frac1m\sum_i \|T_i^{1/2}g\|^2\right)^{1/2}
+ \le \left(\sqrt\mu+\sqrt{2r/m}\right)\|g\|<\sqrt{s}\|g\|
+\]
+for $g\ne0$, using $\sqrt{3/4}+1/16<1$. The left hand side squared is the tensor expectation of
+$g^2$ times the average normalized capacity. For the displayed inequality the factors of $g$ lie in
+the degree-$r$ spaces on which $T_i$ was defined. The normalized demand is one even against $g^2$,
+by the exact substitution on each antipode. Thus the objective inequality holds at degree $2r+2$.
+Rescale both measures by $1/(mW)$ to obtain total demand one. The order in Theorem~\ref{thm:cut} is
+now $r+1$.
+
+\subsection{Degree as a function of the number of vertices}
+
+There are at most $C_G v^{b_G}$ output vertices for a fixed $G$, with $b_G=kj+1$ by
+Section~\ref{sec:game}, since each cube has fixed size and the number of copies grows linearly. The
+degree is at least $c'_G v$. Take the largest initial $v$ with $C_G v^{b_G}\le n$ and pad to exactly
+$n$ by isolated vertices with fixed signs. This retains degree at least $n^{1/(2b_G)}$ eventually.
+This proves Theorem~\ref{thm:cut} with $c_G=1/(2b_G)$.
+
+There is also a diagonal consequence. Given any $h(n)\to\infty$, for integers $G\ge2$ choose
+strictly increasing thresholds $n_G$ so that for every $n\ge n_G$ the construction works, $h(n)\ge
+2b_G$ and $n^{1/(2b_G)}\ge G$. For $n_G\le n<n_{G+1}$ use the instance for $G$. Its degree is at
+least $\max(G,n^{1/h(n)})$, and both the degree and the gap tend to infinity. The exponent may tend
+to zero.
+
+\section{Noise detected by linear tests}\label{sec:noise}
+
+We begin the proof of Lemma~\ref{lem:game}. The game will compare two affine tables differing by a
+random matrix of rank at most one. For completeness, a nonlinear map applied to an evaluated column
+must rarely change. For soundness, any sufficiently large family of independent linear tests of the
+output directions must detect the same noise with constant probability. We give the construction
+of~\cite[Section 3]{UG}. Its key parameter is the rank of the restrictions to the output subspace.
+
+All spaces are over $\F_2$ unless another field is indicated. For $G\le V^*$ and $K\le V$, write
+$G|_K$ for the image under restriction to $K$.
+
+\begin{lemma}\label{lem:noise}
+
+For any $\omega>0$ there is a rank threshold $r_*$ such that for every sufficiently large $\ell$
+there are a space $V$ containing $K=\mathbb F_2^\ell$, a function $C:V\to K$ and a random shift $a$
+of rational law on $V$ with
+\begin{equation}\label{eq:equiv}
+C(x+k)=C(x)+k,\qquad
+ \Pr_{x,a}[C(x+a)\ne C(x)]\le\omega,
+\end{equation}
+where the identity holds for all $x\in V$ and $k\in K$, and the probability uses uniform
+$x$ independent of $a$. Every $G\le V^*$ of restriction rank $\dim(G|_K)\ge r_*$ obeys
+\begin{equation}\label{eq:detect}
+\Pr_a[\exists g\in G:\ g(a)\ne0]\ge1/8.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We start with a quadratic block. Write $F=\mathbb F_{2^d}$, $Q=|F|$, $B=F^3$ and $b=3d$ for its
+binary dimension. Identify the binary dual with $B$ by the nondegenerate form
+$(x,y)\mapsto\operatorname{Tr}_{F/\F_2}(x\cdot y)$. Use
+\[
+ P(x)=(x_2x_3,x_1x_3,x_1x_2),\quad C_0(x,y)=y+P(x).
+\]
+For each field line $A=Fv$ put $D_A=v^\perp$ over $F$ and
+\[
+ U_A=\{(w,P(w)+u):w\in A,\ u\in D_A\}.
+\]
+Polarization $P(x+w)+P(x)+P(w)$ lies in $D_A$ since the terms of its dot product with $v$ cancel in
+pairs. It vanishes when $x,w\in A$. Hence $U_A$ is binary linear of dimension $b$, and these
+subspaces span $B\oplus B$ already using the coordinate lines. In fact these give every horizontal
+coordinate axis with zero vertical component and their vertical planes span $B$. Write
+$\theta=1/(Q^2+Q+1)$. A uniform nonzero shift in $U_A$ changes the block output with probability
+$(1-Q^{-2})/(1-Q^{-3})=1-\theta$, even for fixed input. Indeed before conditioning on nonzero the
+change is uniform on $D_A$, since $u$ is uniform there for every $w$. The zero shift never changes
+the output.
+
+A family of characters extending a binary subspace $S\le B^*$ from the vertical copy has form
+$(g(z),z)$ for a binary linear $g:S\to B$. For $z\ne0$ the extended character vanishes on $U_A$
+exactly if
+\begin{equation}\label{eq:trace}
+A=Fz,\qquad z\cdot g(z)=\sqrt{z_1z_2z_3}.
+\end{equation}
+Testing $(0,u)$ for all $u\in D_A$ gives the line by trace nondegeneracy. On $(tz,P(tz))$ the trace
+is that of $t z\cdot g(z)+t^2 z_1z_2z_3$. Trace is invariant under squaring, yielding
+\eqref{eq:trace}.
+
+\paragraph{Generic low-dimensional subspaces.} Fix a binary rank $r$. With probability tending to
+one as $d\to\infty$ a uniform $r$-subspace has no distinct proportional nonzero vectors over $F$,
+and for every binary linear $g:S\to B$ at most $3r$ nonzero vectors of the random space $S$ satisfy the second equation in \eqref{eq:trace}. For
+the first assertion parameterize by $z_i(t)=\sum_j x_{ij}t_j$ on $\mathbb F_2^r$ using independent
+uniform coefficients. Injectivity fails with probability $O_r(Q^{-3})$, and each pair of different
+nonzero inputs has independent uniform images. Condition on injectivity for a uniform subspace.
+
+For the second assertion fix a set $E$ of $3r+1$ different nonzero inputs if that many exist. If the second equation holds throughout $E$, it requires the column $c_t=\sqrt{z_1(t)z_2(t)z_3(t)}$ to belong to the span of the $3r$
+columns $t_j z_i(t)$, since the coefficients of $g$ in the input basis are the unknowns. Over the
+rational function field in independent $x_{ij}$ this is impossible even in its algebraic closure.
+Indeed the square roots of the products $x_{1j}x_{2k}x_{3l}$ are linearly independent over that
+field by clearing denominators and separating parity patterns of monomials in the square roots. In characteristic two we have the expansion
+\[
+ c_t=\sum_{j,k,l=1}^r t_jt_kt_l\sqrt{x_{1j}x_{2k}x_{3l}} .
+\]
+Any left null vector over the field would therefore annihilate each vector $(t_jt_kt_l)_{t\in E}$ if it
+annihilated $c$. Thus the column span would contain all monomials of positive degree at most three
+by allowing repetitions. It is contained in the span of monomials of degrees one and two. Equality
+would make the span closed under multiplying by each $t_j$, so it would contain all point indicators of $E$, since
+the points are nonzero. Indeed, for $t^0\in E$ take the product of the $t_j$ at its ones and the
+$1-t_j$ at its zeros. The product has zero constant term. This contradicts the dimension bound
+$3r<|E|$.
+
+Squaring entries gives polynomial matrices without changing rank. If the initial matrix has generic
+rank $h$, a nonzero augmented $(h+1)$-minor has degree at most $2h+3$ and the initial rank cannot
+increase on specialization. Thus membership has probability $\le(2h+3)/Q$ by the polynomial zero
+bound. To see that bound, induct on the variable count, charging the degree in the last variable for
+roots on each nonexceptional line and applying induction to its leading coefficient for exceptional
+lines. Union over finitely many choices of $E$. Call subspaces with both properties generic.
+
+\paragraph{Recursive composition.} Write $H_r=\sum_{i=1}^r 1/i$, $H_0=0$. Choose $r_0$ so
+$e^{1-H_{r_0}/8}\le\omega$. Then choose $d$ so $b\ge r_0$ and the nongeneric fraction at each
+positive rank $\le r_0$ is at most $\varepsilon_0<1$ with $H_{r_0}2^{r_0}\varepsilon_0\le1$. For
+generic $S$ of rank $r$, restriction of any such lift to a random $U_A$ loses at most one rank, and
+loses any rank with probability at most $3r\theta$ by \eqref{eq:trace}. Thus the mean harmonic drop
+is at most $3\theta$. For any $S$ the drop is at most $H_{r_0}$ and its probability at most
+$2^{r_0}\theta$.
+
+Build a depth-$j$ function $C_j'$ on a product space $P_j$ with a subspace $R_j$ of input
+translations and an onto linear $\lambda_j:R_j\to B$ giving their output translations. At depth zero
+use the identity on $B$ with all translations and uniform additive noise. Thus
+$C_j'(x+u)=C_j'(x)+\lambda_j(u)$ for $u\in R_j$ at depth zero. At a parent take one independent
+child copy for every pair $(A,J)$ of a field line and a binary isomorphism $J:B\to U_A$. Sum $J$ of
+the child outputs into $(x,y)$ and apply $C_0(x,y)$. In the product of child translation spaces keep
+exactly those shifts with horizontal aggregate zero and use the vertical aggregate as $\lambda_j$.
+Equivariance follows from the definition of $C_0$ and surjectivity from spanning. For the noise,
+update one uniformly chosen child recursively, leaving the other inputs fixed.
+
+For a uniform input and a fixed child perturbation, its output difference is invariant under the
+child translations. Its initial output, even conditional on the difference, is therefore uniform.
+Hence the initial parent aggregate is uniform conditional on the chosen child and difference, by
+independence of the other outputs and spanning. The selected child's difference law is independent
+of its index. Conditional on nonzero difference and on $A$, its image under $J$ is uniform nonzero
+in $U_A$. The output change probability is consequently multiplied by $1-\theta$ at each step.
+
+\paragraph{Tracking rank.} Consider any linear family $\psi_z$ on the parent input extending
+$z\circ\lambda_j$ on $R_j$, indexed by $z\in S$. On the product of child translation spaces, each
+$\psi_z$ minus $z$ of the vertical aggregate vanishes when the horizontal aggregate is zero. The
+horizontal aggregate is onto. Thus this difference factors through it by a unique functional
+$g(z)$, linear in $z$. On a selected child's translation space the resulting index is
+\[
+                  J^*((g(z),z)|_{U_A}).
+\]
+Pass to its image subspace using a linear section and restrict the chosen functionals to that child.
+This is a family of the same kind. At every node the functional $g$ is fixed before sampling that node's child.
+Conditional on all earlier choices and the selected line, the new rank is fixed and the incoming
+isomorphism makes its image uniform at that rank. Genericity is uniform over all later $g$,
+including those depending on this isomorphism.
+
+Begin with any linear lift of all of $B^*$ and restrict it to a fixed generic $r_0$-space. For each
+step, a one-dimensional rank loss at rank $r$ decreases $H_r$ by $1/r$. At subsequent steps we
+average first over the incoming isomorphism at its prescribed rank. The expected harmonic drop per
+step is at most $3\theta+\varepsilon_0 H_{r_0}2^{r_0}\theta\le4\theta$, including zero after
+extinction. At depth $s=\lfloor H_{r_0}/(8\theta)\rfloor$ the total expected drop is at most
+$H_{r_0}/2$, so extinction has probability at most $1/2$. A surviving character detects the final
+uniform leaf perturbation with probability $1/2$. All surviving characters are restrictions of
+original ones. Every full lift thus detects with probability at least $1/4$, whereas nonlinear
+change is at most $(1-\theta)^s\le\omega$.
+
+\paragraph{Enlarging the output.} Quotient $P_s$ by $\ker\lambda_s$ inside $R_s$. The output is
+invariant there, so descends to a function on $V_0$ equivariant under $B=R_s/\ker\lambda_s$. Any
+family restricting onto $B^*$ detects the quotient noise with probability at least $1/4$, by taking
+a linear section and pulling it back. To enlarge to $K$ of dimension $\ell\ge b+2$, take one copy
+of $V_0$ per binary injection $I:B\to K$ and sum the injected outputs. Quotient by the kernel of
+the translation sum $\sum I b_I$ on the product of the $B$'s, identifying the translation image
+with $K$. Update one uniform copy. Change probability stays at most $\omega$. A rank-$r$
+restriction on $K$ fails to restrict onto $B^*$ along a random injection only if some nonzero $b'$
+maps into its annihilator. The probability is at most $(2^b-1)2^{-r}$. Indeed a fixed nonzero
+vector has a uniform nonzero image. Thus for $r\ge r_*=b+2$ at least half of the injections work,
+and conditional detection is at least $1/4$ on those copies. This proves \eqref{eq:detect}. These
+are finite choices with rational probabilities.
+\end{proof}
+
+\section{Affine tables and local evaluation}\label{sec:tables}
+
+We now describe the test of~\cite[Section 4]{UG}. The precise vertex names matter. A table on a
+question asking for a single bit can also occur as a table on a question asking for a satisfying
+triple. The two appearances must have the same label, including when the requested bit is the third
+bit of an inhomogeneous parity equation.
+
+\subsection{Questions and their projection}
+
+A question $U$ consists of $k$ independent equation occurrences drawn by weight. Each has its own
+answer copy, the affine plane of satisfying triples parameterized by the first two bits. An
+auxiliary question $O$ independently replaces each occurrence with probability $\beta=k^{-2/3}$ by
+one uniform variable in it. Take $k$ to be a large perfect cube so that $\beta$ is rational. A
+replacement reveals the variable identity alone, without the occurrence from which it came. Other
+coordinates stay unchanged. The product answer spaces have homogeneous linearizations $L_U,L_O$ with
+a leading coordinate, and actual answers have that coordinate one. The projection $\pi:L_U\to L_O$
+is linear, onto, and preserves the leading coordinate. For example, if $x+y+z=c$, projection to $z$
+is given by the linear form $x+y+c z_0$, where $z_0$ reads the leading coordinate. Occurrences
+occupy separate positions even when they share an input bit. Thus $\dim L_U=1+2k$.
+
+\subsection{Identifying and folding tables}
+A table is a linear map from such a homogeneous space to $V$, i.e. an affine function on actual
+answers. Use the following common key for tables. Work by positions. Drop constant blocks, recording
+zero dependence there. If the contribution at a full equation depends only on one bit, retain just
+the variable ID and that coefficient, moving any constant to the intercept. This is unique for
+nonconstant contributions because any two bits are independent coordinates of the plane. Otherwise
+retain the occurrence ID and both coefficients. For example, a contribution $v x+v y$ with $v\ne0$
+becomes $v z$ and adds $c v$ to the intercept. Keep the final intercept. Singleton positions use the
+same reduced description. Consequently pulling back from $O$ gives precisely the same key. Use a
+fixed splitting $V=K\oplus W$. Remove the $K$ component of the intercept to form a game vertex. Its
+answer in $K$ plus the removed component gives the restored value $F_Q(P)$ for a table $P$ on
+question $Q$. Thus
+\begin{equation}\label{eq:folding}
+F_Q(P+h e_0^\top)=F_Q(P)+h \quad(h\in K),\qquad
+ F_U(P'\pi)=F_O(P').
+\end{equation}
+Here $e_0^\top$ reads the leading coordinate. These identities hold for every assignment of game
+labels. Every projected table has a full pullback for a compatible full question.
+
+\subsection{The test and completeness}
+Test equality of restored values at $P$ and $P+a l^\top$ on the same $U$, using independent uniform
+$P:L_U\to V$, uniform row $l^\top$ and the noise of \eqref{eq:equiv}. If the two removed offsets are
+$h,h'$, the destination label must be the source label plus $h+h'$. This is a translation
+constraint. Given an input bit assignment, define the label of a vertex by evaluating its reduced
+representative with the $K$ intercept removed and applying $C$. For retained singletons use the
+assigned bit. For retained full equations use the first two assigned bits and complete to a
+satisfying triple. By equivariance in \eqref{eq:equiv}, restoring the offset now gives the value of
+$C$ on the reduced evaluation with its full intercept. When all equations of the tuple hold, both
+evaluations use one common vector $z$ with leading bit one. Then $Pz$ is uniform and $l^\top z$ fair
+and independent. Failure is at most $\omega/2$ on average. The total failure is at most
+$k\xi+\omega/2$ for assignment error $\xi$. This calculation also holds on consistent local laws
+because one may first fix the full tuple and draw its at most $3k$ bits, before drawing the tables.
+Only restrictions of this same law are used by the output indicators.
+
+\section{Soundness by extraction from answer classes}\label{sec:sound}
+
+Suppose one labeling passes the table test with probability at least $0.99$. We will decode answers
+on $U$ and $O$ that agree under projection with positive probability independent of $k$. On an input
+of value at most $4/5$ this contradicts repetition on a growing number of positions. We follow the
+advice and decoding strategy of~\cite[Sections 5--6]{UG}. We obtain row advice by removing entire
+good row fibers and applying expansion to the remaining parts of the answer classes.
+
+\subsection{The Grassmann input and the matrix chart}
+
+We use the following form of the Grassmann expansion theorem of Khot, Minzer and Safra~\cite{KMS}.
+In a binary vector space of dimension $n$, the vertices are its $\ell$-subspaces. Two vertices are
+adjacent if their intersection has dimension $\ell-1$. For every $\lambda>0$ there are $\alpha>0$
+and an integer $r$, depending only on $\lambda$, with the following property for all sufficiently
+large $\ell$ and then sufficiently large $n$ depending on $\ell$. If a nonempty family retains a
+uniform neighbor of a uniform member with probability at least $\lambda$, its relative density is at
+least $\alpha$ in an interval
+\[
+       \{L:A_0\subseteq L\subseteq B_0\},\qquad
+        \dim A_0\le r,\quad \operatorname{codim}B_0\le r .
+\]
+
+For $\ell$-by-$m$ matrices, send $M$ to the graph of $M^\top$ in $\mathbb F_2^\ell\oplus\mathbb
+F_2^m$. Two such graphs are neighbors exactly for rank-one difference. Of $(2^\ell-1)(2^{m+1}-2)$
+neighbors exactly $(2^\ell-1)(2^m-1)$ stay in the chart, by counting a hyperplane and another
+one-dimensional extension, and then counting nonzero rank-one matrices. Hence a set retaining
+fraction $\eta$ under a uniformly nonzero rank-one step has Grassmann retention $\eta/2$. The family
+lies entirely in the chart. Intersecting the resulting interval with the chart preserves the
+numerator of its density and can only decrease the denominator. Containment of the lower space
+specifies at most $r$ rows of the form $d^\top M=s^\top$, while the upper bound specifies at most
+$r$ columns $Mq=t$ by using the orthogonal complement. This is the matrix chart argument of Barak,
+Kothari and Steurer~\cite{BKS}.
+
+\subsection{Comparing the two perturbations}
+Fix $\omega$ and obtain $r_*$ before choosing $\ell$. Keep the assumed acceptance of at least
+$0.99$. Expand equality by averaging the characters of the output difference. For each sign
+$(-1)^{\sigma(F_U(P))}$ take its Fourier expansion on the full table space. A frequency consists of
+column functionals $g_i\in V^*$. Uniformity of $P$ makes the contribution its squared coefficient
+times
+\[
+ \E_{a,l}(-1)^{\sum_i l_i g_i(a)}
+ =\Pr_a[\forall i,\ g_i(a)=0].
+\]
+When $\dim(\operatorname{span}\{g_i\}|_K)\ge r_*$ this is at most $7/8$ by \eqref{eq:detect}. Thus
+at least $0.92$ of the total squared mass has smaller rank, averaging over $U$ and $\sigma$. Indeed
+the total mass is one by Parseval and the loss is at most $0.01$. If $a$ is replaced by uniform
+noise on $K$, the multiplier is two raised to minus that rank. This change affects only the $K$-part
+$M$ of $P=(M,T)$, leaving the $W$-part $T$ fixed. Its acceptance averaged over $(U,T)$ is at least
+$0.9\,2^{-r_*}$.
+
+Put $\eta=2^{-r_*}/16$. Use the preceding expansion input at Grassmann retention $\eta/2$, fixing
+$r,\alpha$ first. Choose $\ell$ sufficiently large for it, for \eqref{eq:equiv}--\eqref{eq:detect},
+and for $2^{-(\ell-r)}<\alpha/4$ and $2^{-\ell}<\eta/2$. Finally take $k$ sufficiently large, so
+$m=1+2k$ meets the dimension requirement. Deleting zero perturbations, of probability at most
+$2^{-\ell}+2^{-m}<\eta$, leaves a uniform nonzero rank-one test with mean acceptance at least
+$12\eta$. In particular a fraction at least $\eta$ of the $(U,T)$ have acceptance at least $4\eta$.
+
+\subsection{Row advice with positive probability}
+Fix such a pair and write $f(M)=F_U(M,T)$. The argument uses only equality edges. A row fiber is
+$\{M:AM=S\}$ for some binary $A:K\to\mathbb F_2^r$. Call it good if imposing at most $r$ further
+column equations on it yields a nonempty slice with $f$ constant on a fraction at least $\alpha$ of
+the slice. Let $\mathcal B$ be the union of all good row fibers. Its uniform measure is at least
+$\eta$. Indeed if smaller, discard all equality edges with either endpoint there, losing at most
+$2\eta$ by uniformity at each end. The remaining equalities are internal to sets
+$\{f=c\}\setminus\mathcal B$. Their summed probabilities are at least $2\eta$, so one such set has
+retention at least $\eta$. The chart argument gives density at least $\alpha$ on a slice. Pad the
+row equations with zeros. Its row fiber is good, contradicting the positive density of points
+outside $\mathcal B$.
+
+Return to the original distribution on $(U,T)$ with independent uniform $M$. Choose $A$ uniformly
+and independently, and reveal $U,A,T,S=AM$ to the first decoder. With probability at least $\eta^2
+2^{-\ell r}$ this advice is good, since for every $M$ in the union there is at least one successful
+$A$. Fix by that advice alone a witnessing slice and a constant $c$. Write $Z$ for the span of its
+specified column arguments. The list
+\[
+                 \mathcal L=\{z\in Z:e_0^\top z=1\}
+\]
+is nonempty and of size at most $2^r$. Indeed, if all arguments had first bit zero, shifts of the
+intercept by every element of $H=\ker A$ would preserve the slice. Folding \eqref{eq:folding} would
+bound each constant's agreement by $1/|H|<\alpha/4$.
+
+\subsection{Transporting the chosen slice}
+Now generate $O,\pi$ as above and, conditional on $O$, take a uniform table $(M',T')$ on $O$, with
+independent $A$. The two decoders aim to output actual answers $z_U,z_O$ with $\pi z_U=z_O$. They
+receive respectively
+\begin{equation}\label{eq:messages}
+(U,A,T'\pi,AM'\pi),\qquad (O,A,T',AM').
+\end{equation}
+The first sees advice from a padded table, the pullback of a table on the projected question. Given
+$U$ the full padded table law approaches uniform in total variation as $k\to\infty$. To see this,
+intercepts are uniform independent even with affine projection constants, because the original
+intercept masks all changes. Each independent pair of slopes has law $(1-\beta)P+\beta Q_i$, with
+$P$ uniform on $V^2$ and $Q_i$ some probability. Indeed $Q_i$ is the mixture of the three singleton
+pullbacks. The density relative to $P$ has second moment
+\[
+ 1+\beta^2\left(|V|^2\sum_x Q_i(x)^2-1\right)\le 1+\beta^2 |V|^2 .
+\] The product second moment tends to one because $k\beta^2\to0$. Cauchy--Schwarz bounds total
+variation by half the square root of the excess second moment.
+
+Under the uniform full table law consider the variable equal to zero off good advice and otherwise
+\[
+ \ind_{\text{chosen column equations hold}}
+         (\ind_{\{F_U(M,T)=c\}}-\alpha/2).
+\]
+Its mean is at least $\eta^2 2^{-\ell r} 2^{-\ell r}\alpha/2$, since a feasible column slice has
+relative mass at least $2^{-\ell r}$ in its row fiber, as it imposes at most $\ell r$ binary linear
+conditions. Under padding the mean remains bounded below by a positive constant. Condition now on
+the projection and both messages \eqref{eq:messages}. The hidden $M'$ is uniform given $AM'$, since
+the first message uses it only through $AM'\pi$. A specified column $Mz=t$ on the padded table is
+exactly the condition $M'(\pi z)=t$. By
+\eqref{eq:folding}, on a positive constant fraction of the data with good advice the chosen
+equations transfer to feasible equations on $Z'=\pi Z$ with agreement of $F_O(M',T')$ with $c$ at
+least $\alpha/2$. Indeed the conditional expectation is nonpositive on every other datum and at most
+one everywhere.
+
+\subsection{Decoding without seeing the other message}
+The first player outputs a uniform member of $\mathcal L$ on good advice and any valid answer
+otherwise. The second chooses a fixed representative $M_0$ of the fiber specified by $AM'$, writes $M'=M_0+N$ for
+$N:L_O\to H$, and takes a uniform $\sigma\in K^*$. For
+\[
+ f_\sigma(N)=(-1)^{\sigma(F_O(M_0+N,T'))}
+\]
+sample a Fourier frequency $\Phi\in H^*\otimes L_O$ by squared mass. Here
+$\Phi=\sum_i\gamma_i\otimes z_i$ pairs with $N$ by $\sum_i\gamma_i(N z_i)$ and defines
+$\Phi(h)=\sum_i\gamma_i(h)z_i$. If $\sigma|_H\ne0$ choose $h\in H$ with $\sigma(h)=1$ and output the
+contraction $\Phi(h)\in L_O$. Its first bit is one, since translating $N$ by $h e_0^\top$ negates
+the function and hence any nonzero coefficient pairs to one with this shift. Use arbitrary valid
+defaults in other cases.
+
+On the favorable data just found, the affine condition on $N$ fixes $N|_{Z'}$. Averaging the
+absolute conditional means of $f_\sigma$ over $\sigma$ gives at least $\alpha/2$ by character
+expansion of equality to $c$. Discard characters trivial on $H$ at cost at most
+$2^{-(\ell-r)}<\alpha/4$. Conditional averaging retains exactly the frequencies in $H^*\otimes Z'$,
+up to signs, by summing over the kernel of restriction. There are at most $2^{\ell r}$ of them.
+Write $B_\sigma$ for the squared Fourier mass in this subspace and $p_\sigma$ for the conditional
+mean. Then
+\[
+ |p_\sigma|\le 2^{\ell r/2}\sqrt{B_\sigma},\qquad
+ \alpha/4\le\E_\sigma\ind_{\{\sigma|_H\ne0\}}|p_\sigma|
+       \le 2^{\ell r/2}\big(\E_\sigma\ind_{\{\sigma|_H\ne0\}}B_\sigma\big)^{1/2}.
+\]
+This gives probability at least $2^{-\ell r}(\alpha/4)^2$ of sampling a retained frequency with
+nontrivial restriction of $\sigma$. Its output lies in $Z'$ and has first bit one, hence is in
+$\pi\mathcal L$. Independent first-player sampling then agrees with probability at least $2^{-r}$.
+Full agreement in \eqref{eq:messages} thus has a positive lower bound independent of $k$ and of the
+original system.
+
+\subsection{Clean positions and parallel repetition}
+In the one-equation game the first answer is a satisfying triple, and the second player sees a
+random variable of it and gives a bit. With optimum $\le4/5$, its value is at most $14/15$ since the
+second strategy gives a global bit assignment and each violated equation forces disagreement on at
+least one of three positions. In \eqref{eq:messages} call a coordinate clean if it was replaced by a
+singleton and both its $T'$ and $AM'$ slopes are zero. Conditional on $A$, coordinates are
+independently clean with probability $\beta 2^{-\dim W-\operatorname{rank} A}$. Fix $A$, the clean
+set, the advice intercepts on $O$ and all question pairs and advice slopes elsewhere. The clean
+question pairs are still independent copies of the one-equation game. Both players can reconstruct
+their own original messages locally from their respective clean questions and the fixed information.
+In particular a clean affine constant contributes zero to the pulled-back intercepts. Agreement
+implies winning all clean games. Any private randomness of the decoders can be fixed when bounding
+the success probability.
+
+The projection-game repetition bound of Dinur and Steurer~\cite[Corollary 1.2]{DS} gives value at
+most $(1-g^2/16)^j$ for $j$ independent repetitions with base gap $g$. The theorem allows weighted
+edge occurrences and parallel constraints. Taking $g=1/15$ and averaging over the binomial number of
+clean positions conditional on $A$ bounds agreement by
+\[
+ (1-\beta 2^{-\dim W-r}/3600)^k=o(1).
+\]
+The contradiction establishes soundness below $0.99$ for sufficiently large fixed $k$.
+
+\section{Bipartition, repetition and locality}\label{sec:repeat}
+\begin{proof}[Conclusion of the proof of Lemma~\ref{lem:game}]
+
+Make left and right copies of each table vertex. With probability one half test the oriented edge
+from the left source to the right destination. Otherwise test equality of the two copies of a
+destination drawn with the same destination marginal. Using the left labels at both endpoints in the
+original game fails only if the oriented test fails or the two destination labels disagree. The sum
+of these two probabilities equals twice the bipartite error. Thus the bipartite gap is at least
+$1/200$. Copying one assignment preserves completeness. Take a fixed number $j$ of independent
+parallel repetitions large enough that $(1-(1/200)^2/16)^j\le\delta$. This number is independent of
+alphabet size, so first choose $j$, then choose $\omega$ with $j\omega/2\le\zeta$, then all inner
+dimensions and $k$. Product permutations are permutations.
+
+Playing componentwise gives error at most $j(k\xi+\omega/2)$ by the union bound. Each label is a
+function of at most $3kj$ bits. The proof of completeness on local laws works on the union of the
+equation positions in the sampled tests by consistency. Even a destination-only equality can be
+generated by retaining its sampled source tuple in the experiment. If the input has $m$ equations,
+there are at most $m^k$ full tuples and a constant number of choices of tables and perturbations per
+tuple. Bipartition adds only a constant factor and repetition gives $O_{\zeta,\delta}(m^{kj})$
+occurrences. Their labels lie in $\F_2^{\ell j}$. All random choices describe a deterministic
+weighted list. For fixed parameters the number of entries is polynomial in the input length and
+weight bit lengths are polynomial. All finite gadget constants can be hardwired for each fixed gap.
+\end{proof}
+
+\section{Limits of the constructions and finite checks}\label{sec:limits}
+
+\subsection{A ceiling for the chosen cut parameters}
+The size of the alphabet needed in the noise construction places a quantitative restriction on this
+proof. This restriction concerns the instances above and does not bound general high-degree gaps.
+
+\begin{proposition}
+On the cut instances constructed here the gap is at most $O((\log\log n)^{1/16})$ even for the
+degree-two sign ratio relaxation. The estimate continues to hold for the copied instances, and when
+every demand pair is required to separate.
+\end{proposition}
+\begin{proof}
+Let $m$ be the number of labels of the repeated permutation game. Each cube has $2^m$ vertices. In a
+single cloud take the Walsh expansion of the array of sign indeterminates $f(x)$. Each coefficient
+$\widehat f(S)$ is a linear polynomial in those indeterminates. Writing $L$ for any normalized
+degree-two expectation, set $a_S=L(\widehat f(S)^2)\ge0$. Parseval and the unit-square equations
+give $\sum a_S=1$. The refreshed and antipodal disagreement probabilities in this expectation are
+\[
+   P_{\mathrm{noise}}=\tfrac12\sum_S(1-(1-s)^{|S|})a_S,
+   \qquad Q_{\mathrm{anti}}=\sum_{|S|\ \mathrm{odd}}a_S .
+\]
+Thus $P_{\mathrm{noise}}\ge(s/2)Q_{\mathrm{anti}}$. Cross edges have nonnegative pseudo-cost since
+$d_{uv}=(z_u-z_v)^2/4$. Summing with the common degree weights gives relaxed ratio at least $s/2$.
+The same linear inequality holds for homogeneous scaling, since both forms scale together.
+
+\paragraph{An integral cut.} Use the same majority function in every cloud. At ties take the first
+bit, which makes every antipodal pair separated. A permutation preserves the sum of bits, so cross
+edges can disagree only on ties. The maximum atom of a sum of $h\ge1$ fair signs is at most
+$2/\sqrt h$. For instance the central atom at $2j$ is $\prod_{i=1}^j(1-1/(2i))\le 1/\sqrt{j+1}$,
+and an extra sign cannot increase it. Cross disagreement is at most $2/\sqrt m$.
+
+For the refresh experiment let $J$ be the number of refreshed coordinates, of mean $sm$. On $J=j\le
+m/2$, write the two sums as $U+V,U+V'$, with the common $m-j$ signs in $U$ and independent sums of
+$j$ signs in $V,V'$. A disagreement requires $U$ between $-V$ and $-V'$, including endpoints.
+Conditional on $V,V'$ this has probability at most
+\[
+ \frac{2}{\sqrt{m-j}}\left(1+|V-V'|\right).
+\]
+Since $\E|V-V'|\le\sqrt{2j}$ and $\Pr[J>m/2]\le2s$, Jensen gives total noise probability
+$O(m^{-1/2}+\sqrt s)$. Counting also the zero-cost loops, the two families of capacity weights each
+sum to the demand mass. Hence the
+integral ratio is $O(m^{-1/2}+\sqrt s)$ even with all demands forced.
+
+\paragraph{Why the size matters.} Section~\ref{sec:noise} chose a harmonic parameter $r_0$ with
+$e^{1-H_{r_0}/8}\le\omega$. Since $H_{r_0}\le1+\ln r_0$, we have $r_0\ge e^7\omega^{-8}$. The
+output bit length $\ell$ satisfies $\ell\ge b+2\ge r_0$, and $m=2^{\ell j}$ for $j\ge1$
+repetitions. The chosen game error is $\zeta=s/4$, so $j\omega/2\le\zeta$ gives $\omega\le s/2$. In
+particular $m^{-1/2}\le\sqrt s$ and
+\[
+        \log\log n\ge \log m\ge r_0\ge e^7(2/s)^8 .
+\]
+At least one entire cloud remains. Combining the integral and relaxed bounds gives gap $O(1/\sqrt
+s)=O((\log\log n)^{1/16})$. Isolated vertices or extra copies only increase $n$. This explains why
+improving a constant in the deletion argument cannot give the square-root logarithmic target.
+\end{proof}
+
+\subsection{Open quantitative questions}
+For 0-Extension, the width $B$ of the last lift consumes $A L\lceil\log L\rceil$ bits, and the
+choice of $A$ depends on $\eps$. Determining the gap closer to linear rank requires a different
+estimate or a different construction. For non-uniform Sparsest Cut, it remains open here whether a
+single positive exponent permits an unbounded gap, or whether matching demands can support a gap of
+order $\sqrt{\log n}$ at growing degree.
+
+\subsection{Scope of the finite checks}
+The companion program uses integers and rational arithmetic. It checks selected inequalities at 30
+parameter points, completion counts and repeated traversals in a small graph, and every entry of a
+degree-four Gram matrix with 121 indices for a separate inconsistent parity system on the Petersen
+graph. Further tests cover the quadratic block over $\F_4$, the reduced keys of 128 affine tables,
+selected noise and antipodal identities, and the truncation bounds for all 256 sign functions on
+three bits. The program also tests majority ties, stopping charges and a 56-dimensional example of
+the tensor estimate.
+These are finite checks of individual steps. The existence arguments, uniform estimates, game
+reduction and hierarchy bounds are proved analytically.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2.5pt}
+\setlength{\parskip}{0pt}
+\bibitem{BKS}
+B. Barak, P. K. Kothari and D. Steurer.
+Small-set expansion in shortcode graph and the 2-to-2 conjecture.
+In \emph{ITCS}, LIPIcs \textbf{124}, 9:1--9:12, 2019.
+\doi{10.4230/LIPIcs.ITCS.2019.9}.
+
+\bibitem{CZ}
+Q. Chen and W. Zhu.
+Almost tight hardness of approximation for 0-Extension.
+Preprint, 2026. \href{https://arxiv.org/abs/2611.33928}{arXiv:2611.33928}.
+
+\bibitem{DS}
+I. Dinur and D. Steurer.
+Analytical approach to parallel repetition.
+In \emph{STOC}, 624--633, 2014. \doi{10.1145/2591796.2591884}.
+\href{https://www.dsteurer.org/paper/productgames.pdf}{Full text with Corollary 1.2}.
+
+\bibitem{FHRT}
+J. Fakcharoenphol, C. Harrelson, S. Rao and K. Talwar.
+\href{https://dblp.org/rec/conf/soda/FakcharoenpholHRT03}{An improved approximation algorithm for the 0-extension problem}.
+In \emph{SODA}, 257--265, 2003.
+
+\bibitem{GSZ}
+V. Guruswami, A. K. Sinop and Y. Zhou.
+Constant factor Lasserre integrality gaps for graph partitioning problems.
+\emph{SIAM Journal on Optimization} \textbf{24}(4), 1698--1717, 2014.
+\doi{10.1137/13093025X}.
+
+\bibitem{Had}
+S. Hadfield.
+\href{https://hexagonmath.org/2612.05593}{On the latent-noise proof of the Unique Games Conjecture}.
+Hexagon 2612.05593, 2026.
+
+\bibitem{KKMR}
+H. Karloff, S. Khot, A. Mehta and Y. Rabani.
+On earthmover distance, metric labeling, and 0-Extension.
+\emph{SIAM Journal on Computing} \textbf{39}(2), 371--387, 2009.
+\doi{10.1137/070685671}.
+
+\bibitem{KMS}
+S. Khot, D. Minzer and M. Safra.
+Pseudorandom sets in Grassmann graph have near-perfect expansion.
+\emph{Annals of Mathematics} \textbf{198}(1), 1--92, 2023.
+\doi{10.4007/annals.2023.198.1.1}.
+
+\bibitem{KV}
+S. A. Khot and N. K. Vishnoi.
+The Unique Games Conjecture, integrality gap for cut problems and embeddability of negative-type
+metrics into $\ell_1$.
+\emph{Journal of the ACM} \textbf{62}(1), 1--39, 2015.
+\doi{10.1145/2629614}.
+
+\bibitem{MNRS}
+R. Manokaran, J. Naor, P. Raghavendra and R. Schwartz.
+SDP gaps and UGC hardness for multiway cut, 0-extension, and metric labeling.
+In \emph{STOC}, 11--20, 2008. \doi{10.1145/1374376.1374379}.
+\href{https://people.eecs.berkeley.edu/~prasad/Files/mlpaper.pdf}{Full text with Theorem 1.3}.
+
+\bibitem{MOO}
+E. Mossel, R. O'Donnell and K. Oleszkiewicz.
+Noise stability of functions with low influences: invariance and optimality.
+\emph{Annals of Mathematics} \textbf{171}(1), 295--341, 2010.
+\doi{10.4007/annals.2010.171.295}.
+
+\bibitem{NY}
+A. Naor and R. Young.
+The integrality gap of the Goemans--Linial SDP relaxation for Sparsest Cut is at least a constant
+multiple of $\sqrt{\log n}$.
+In \emph{STOC}, 564--575, 2017. \doi{10.1145/3055399.3055413}.
+
+\bibitem{UG}
+OpenAI.
+\href{https://github.com/openai/math/blob/main/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf}{The Unique Games Theorem}.
+Preprint, 2026.
+
+\bibitem{PWLP}
+Q. Peng and P. Wu.
+A tight $\Omega(\log k/\log\log k)$ integrality gap for the earthmover and metric relaxations of 0-Extension.
+Preprint, 2026. \doi{10.5281/zenodo.25711445}.
+
+\bibitem{PWML}
+Q. Peng and P. Wu.
+Tight rank bounds for Metric Labeling and a Sherali--Adams gap for non-uniform Sparsest Cut.
+Preprint, 2026. \doi{10.5281/zenodo.25725843}.
+
+\bibitem{Sau}
+SauersML.
+\href{https://github.com/SauersML/group-approximation/blob/8e2f9299d4cb989ef73d9c5829b2a20864b80dc0/research/sos-cannot-refute-unique-games-at-completeness-one-half.md}{For every $\eps$ there is $c>0$ such that degree-$N^c$ SoS has pseudo-value
+$\ge(1-\eps)/2$ on some $N$-vertex unique games of value $\le\eps$}.
+Open question and research notes, \emph{group-approximation}, 2026.
+
+\bibitem{Sch}
+G. Schoenebeck.
+Linear level Lasserre lower bounds for certain $k$-CSPs.
+In \emph{FOCS}, 593--602, 2008. \doi{10.1109/FOCS.2008.74}.
+
+\bibitem{ST}
+R. Schwartz and N. Tur.
+The metric relaxation for 0-extension admits an $\Omega(\log^{2/3} k)$ gap.
+In \emph{STOC}, 1601--1614, 2021. \doi{10.1145/3406325.3451071}.
+
+\bibitem{Tul}
+M. Tulsiani.
+CSP gaps and reductions in the Lasserre hierarchy.
+In \emph{STOC}, 303--312, 2009. \doi{10.1145/1536414.1536457}.
+\end{thebibliography}
+\endgroup
+\end{document}
