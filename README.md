@@ -15,13 +15,15 @@ $$
 \Theta_\varepsilon\!\left(\frac{\log k}{\log\log k}\right).
 $$
 
-One instance with $k$ terminals and at most $2k$ vertices gives both lower bounds. The upper bound follows by rounding the pseudometric obtained from consistent triple laws. The lower-bound constant can depend on $\varepsilon$.
+One instance with $k$ terminals and at most $2k$ vertices gives both lower bounds. The lower-bound constant can depend on $\varepsilon$. For nonnegative edge weights and sufficiently large $k$, the upper bound holds for any number of vertices and every $r\ge 3$ whenever the corresponding relaxed optimum is positive. It follows by rounding the pseudometric obtained from consistent triple laws.
+
+On the same size range of at most $2k$ vertices, substituting the terminal labels gives a Metric Labeling instance on at most $k$ sites. Its rank bound gives a constant upper bound when $r$ is proportional to $k$.
 
 ### Non-uniform Sparsest Cut
 
 For each fixed $G>1$ there is a $c_G>0$ such that for all sufficiently large $n$, an $n$-vertex instance has gap at least $G$ at Sum-of-Squares degree at least $n^{c_G}$. The demands form a weighted matching. Every cut separating any positive demand is included in the integral comparison. The sign pseudoexpectation separates all demands and satisfies the objective inequality against squares of admissible degree.
 
-The exponent can depend on the desired factor. The result leaves open a growing gap at a fixed positive exponent. Section 15 bounds the gap of these particular instances by $O((\log\log n)^{1/16})$.
+For tuple length $k$ and repetition count $j$ in the game reduction, any fixed $0<c_G<1/(kj+1)$ works. These parameters depend on the desired factor. The result leaves open a growing gap at a fixed positive exponent. Section 15 bounds the gap of these particular instances by $O((\log\log\log\log n)^{1/16})$.
 
 ## Reading the proofs
 
@@ -34,7 +36,9 @@ The exponent can depend on the desired factor. The result leaves open a growing 
 | 11–14 | Proof of the local game reduction used in Section 8 |
 | 15 | A limitation of the cut construction, open quantitative questions and the scope of the finite checks |
 
-The earlier [0-Extension paper](https://doi.org/10.5281/zenodo.25711445) treats the metric and earthmover LPs. The [Metric Labeling paper](https://doi.org/10.5281/zenodo.25725843) uses unary prices and gives a Sherali–Adams cut example whose moments fail global positivity. Here the retraction must be controlled without unary prices, and the cut construction starts with positive parity moments.
+The earlier [0-Extension paper](https://doi.org/10.5281/zenodo.25711445) treats the metric and earthmover LPs. A [related paper](https://doi.org/10.5281/zenodo.25704987) studies these LPs under Euler genus and planarizing vertex deletion budgets. The [Metric Labeling paper](https://doi.org/10.5281/zenodo.25725843) uses unary prices and gives a Sherali–Adams cut example whose moments fail global positivity. Here the retraction must be controlled without unary prices, and the cut construction starts with positive parity moments.
+
+The cube for each question, the permutation edges and the antipodal demand matching come from the Multicut construction of [Chawla, Krauthgamer, Kumar, Rabani and Sivakumar](https://doi.org/10.1007/s00037-006-0210-9). Section 10 uses refresh noise and selects an induced game of mass greater than one half on which the lower bound holds for every cut of positive separated demand. Section 13 uses the residual-class covering argument of [Ariel Elboim, Lemma 3](https://doi.org/10.5281/zenodo.23265572).
 
 The local game reduction adapts the matrix construction in [The Unique Games Theorem](https://github.com/openai/math/blob/main/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf). The paper proves the required steps using the published [Grassmann expansion theorem](https://doi.org/10.4007/annals.2023.198.1.1) and [parallel repetition bound](https://doi.org/10.1145/2591796.2591884). The fixed-metric hardness implication discussed in the introduction uses the earlier [Manokaran–Naor–Raghavendra–Schwartz transfer](https://doi.org/10.1145/1374376.1374379). It concerns a metric chosen for each fixed $k$ and gives no single growing-$k$ hardness reduction. Neither gap theorem assumes a hardness conjecture.
 

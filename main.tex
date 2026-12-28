@@ -52,7 +52,8 @@ survives if we require consistent laws on large sets of vertices and positivity 
 matrix? We study two problems in which the objective depends only on pairs. Both constructions
 start from positive moments for systems of binary equations.
 
-In \emph{0-Extension}, a weighted graph on $V$ contains a terminal set $T$ with a metric $D$. A
+In \emph{0-Extension}, a graph on $V$ with nonnegative edge weights $w_{uv}$ contains a
+terminal set $T$ with a metric $D$. A
 feasible map $f:V\to T$ fixes $T$ pointwise. Its cost is $\sum_{uv}w_{uv}D(f(u),f(v))$.
 The relaxation uses an indicator for each vertex--label pair. Write $\OPT$ for the integral minimum
 and $\SoS_{2r},\SA_r$ for the relaxed minima with the conventions of Section~\ref{sec:moments}. Gaps
@@ -66,11 +67,13 @@ instance with $k$ terminals and at most $2k$ vertices satisfies
  \frac{\OPT}{\SA_r}\ge \frac{\OPT}{\SoS_{2r}}
        \ge c_\eps\frac{\log k}{\log\log k}.
 \]
-On every instance with $k$ terminals both ratios are at most $C\log k/\log\log k$, with $C$ absolute.
+For all sufficiently large $k$ and every $r\ge3$, each ratio is at most
+$C\log k/\log\log k$ whenever its denominator is positive. Here $C$ is absolute and the upper
+bound allows any number of vertices.
 \end{theorem}
 
 In \emph{non-uniform Sparsest Cut}, assign signs $z_u$ to vertices and write
-$d_{uv}(z)=(1-z_uz_v)/2$. For capacities $c_{uv}$ and demands $a_{uv}$ let
+$d_{uv}(z)=(1-z_uz_v)/2$. For nonnegative capacities $c_{uv}$ and nonnegative demands $a_{uv}$ let
 \[
           P=\sum_{uv}c_{uv}d_{uv},\qquad Q=\sum_{uv}a_{uv}d_{uv}.
 \]
@@ -105,8 +108,12 @@ vertex has a law on $T$ and each edge a coupling. The expander constructions of 
 Tur~\cite{ST} for the metric LP and Chen and Zhu~\cite{CZ} for the earthmover LP are particularly
 relevant here. The latter obtain $\Omega_\eps((\log k)^{1-\eps})$ for arbitrarily large $k$. Our
 earlier LP paper~\cite{PWLP} obtains the tight order for both LPs by controlling the accumulated
-cost through a growing number of lifts. The obstacle at higher rank is that edge couplings need not extend to consistent triple laws. For example, perfect couplings supported on bijections propagate a root
-label along any path by triple consistency, forcing all paths to agree.
+cost through a growing number of lifts. The same LPs under bounds on Euler genus or the number
+of vertex deletions needed for planarity are studied in~\cite{PWGenus}.
+The obstacle at higher rank is that edge couplings need not extend to consistent triple laws.
+For example, suppose the edge laws are supported on bijections. Applying triple consistency to
+the root and successive edges shows that any two paths to the same vertex induce the same map
+on the support of the root marginal. They may disagree on labels of probability zero.
 
 Our earlier Metric Labeling construction~\cite{PWML} uses affine edge relations to allow several
 continuations and unary prices to keep each vertex in its own label set. A retraction has no such
@@ -125,9 +132,25 @@ than the earlier lifts. This allows a union bound over maps while keeping the fi
 $L$, the parameter that measures the gap.
 
 \paragraph{Cuts.}
+Chawla, Krauthgamer, Kumar, Rabani and Sivakumar~\cite{CKKRS} already used a Boolean cube for
+each question, permutation edges between cubes and a matching of all antipodal pairs for
+Multicut. Their coordinate cuts separate every demand. The soundness argument for that
+construction treats multicuts disconnecting at least a fixed fraction of the pairs. For our
+ratio, even a cut separating a single pair must pay in proportion to its demand.
+
 Khot and Vishnoi~\cite{KV} connected permutation games, Boolean cubes and negative-type metrics.
 Naor and Young~\cite{NY} obtained a lower bound of order $\sqrt{\log n}$ for the Goemans--Linial
-SDP. These SDP results concern a different degree regime. Guruswami, Sinop and Zhou~\cite{GSZ}
+SDP. Khot and Saket~\cite{KS} and Raghavendra and Steurer~\cite{RS} constructed negative-type
+metrics whose small subsets embed isometrically into $\ell_1$ even though the full metric
+requires growing distortion. For uniform demands, Charikar, Makarychev and Makarychev
+proved a Sherali--Adams gap of order at least
+$\sqrt{\log n/(\log r+\log\log n)}$ after $r$ rounds~\cite[Theorem~4.1]{CMM}.
+Taking $r=\lfloor n^c\rfloor$ with $c$ sufficiently small already gives any prescribed
+constant in that hierarchy. Our relaxation requires more than local cut representations
+and a positive semidefinite Gram matrix on vertices. It requires a common positive semidefinite
+moment matrix indexed by all monomials of degree at most $r$.
+
+Guruswami, Sinop and Zhou~\cite{GSZ}
 proved a constant gap for \emph{uniform} Sparsest Cut at linear Lasserre rank. Here the factor can
 be prescribed, the demands are non-uniform and the degree guarantee depends on the factor.
 
@@ -142,18 +165,27 @@ Starting with parity moments as in Schoenebeck~\cite{Sch}, we follow the local s
 of Tulsiani~\cite{Tul}. The difficult point is to specify a \emph{single} function of few input bits
 for each game vertex, independent of the test that queries it. We give a local form of the matrix
 construction of OpenAI~\cite[Sections 3--6]{UG}, including its quadratic block, recursion, folding,
-advice and clean-coordinate argument. These reduction ideas are due to that work. See also
-Hadfield~\cite{Had}. The research note~\cite{Sau} discusses completeness near one half and
-attributes the idea of transporting parity moments through the 2-to-2 reduction to Khot, Minzer
-and Safra. We prove the steps we use, with a direct extraction from residual answer classes. The
+advice and clean-coordinate argument. These reduction ideas are due to that work. For the covering
+step we use Ariel Elboim's argument with residual answer classes~\cite[Lemma~3]{Elboim}.
+See also Hadfield~\cite[Lemma~6.2]{Had}.
+
+Khot, Minzer and Safra explicitly describe the transfer
+of a 3Lin integrality gap to 2-to-2 Games with perfect pseudo-completeness
+in their \href{https://ieee-focs.org/FOCS-2018-Papers/pdfs/59f592.pdf\#page=4}{FOCS paper,
+pp.~595--596}~\cite{KMS}. The research note~\cite{Sau} discusses the resulting question for
+Unique Games at completeness near one half. The cross edges in our construction require
+pseudo-completeness arbitrarily close to one.
+Here we specify the label rule even on inconsistent inputs and track its degree under
+substitution. We prove the steps of the reduction that we use. The
 only substantial external theorems needed for the cut proof are the published Grassmann expansion
 theorem of Khot, Minzer and Safra~\cite{KMS} and the projection-game repetition bound of Dinur and
 Steurer~\cite{DS}. No recent preprint or hardness assumption is used as a premise.
 
-A cut may exploit a small part of the game and separate almost no demand. We remove vertices in
-groups, charging only game edges whose two endpoints are removed together. This yields an induced
-game on which \emph{all} positive-demand cuts are expensive. Independent copies then turn a
-first-moment estimate into the localized objective inequality.
+We weight refresh noise by the degrees in the remaining game. Whenever a cut is too cheap,
+we remove a group of vertices and credit only satisfied edges internal to that group. This
+leaves one induced game of mass greater than $1/2$ on which \emph{all} positive-demand cuts
+are expensive. Independent copies then turn a first-moment estimate into the localized
+objective inequality.
 
 \paragraph{Hardness and the order of quantifiers.}
 The fixed-metric transfer is due to Manokaran, Naor, Raghavendra and Schwartz~\cite[Theorem
@@ -575,8 +607,10 @@ $1/32$ all counts are in range and at least $b_0B/4$ isolated good rows occur, u
 $2b_0B$ there. This is a conditional statement for any one failed map, selected by a fixed tie rule
 before thinning.
 
-\paragraph{Counting completions.} Next bound the probability of detection in the original
-unconditioned model. Generate affine data independently indexed by matching and left row. Fix the
+\paragraph{Counting completions.} We now return to the original product experiment, without
+conditioning on either avoidance or a failed map. We bound detection there for all maps at once
+and pay for avoidance only after the union bound. Generate affine data independently indexed by
+matching and left row. Fix the
 hidden row sets, their unordered image sets in the respective matchings, all exposed entries and
 all exposed affine data. In this unconditioned experiment the remaining bijections on the hidden
 sets are independent and uniform, independently of the remaining affine data. The vertex names and
@@ -800,8 +834,9 @@ $p_j$ the expensive fraction of segment $j$, then
  x_{j-1}+x_j\le d p_j
 \]
 for each interior segment. Its nondiffuse fraction is at most $\min(x_{j-1},x_j)$. Segment 1 and
-segment 2 together contribute at most $x_1+\min(x_1,x_2)\le d p_2$. Pair the last two likewise, and
-sum. For the root use just the one bundle, where the sum of the two low fractions is at most $d$
+segment 2 together contribute at most $x_1+\min(x_1,x_2)\le d p_2$. Pair the last two likewise.
+Since $q\ge4$ the two pairs are disjoint. Charge each remaining segment to its own $d p_j$.
+For the root use just the one bundle, where the sum of the two low fractions is at most $d$
 times the expensive fraction by expansion. At every continuing parent this proves
 \begin{equation}\label{eq:stop}
 \Pr(\text{child nondiffuse})\le d\,\Pr(\text{child expensive}).
@@ -1006,9 +1041,11 @@ s_0$ with $Rs/\theta\le1/8$. In Lemma~\ref{lem:game} take $\zeta=s/4$ and $\delt
 subgame by deleting vertices as needed. Always use original weights. Write $W$ for remaining edge
 mass and $d_u$ for remaining weighted degree.
 
-For each vertex $u$ make one cube $\{-1,1\}^{\mathcal K}$ indexed by game labels. We call each such
-cube a cloud. A cut is a family of sign functions $f_u$. Demand pairs are antipodes within each
-cube. Assign pair weights so the separated demand and capacity are respectively
+Following the Multicut construction of Chawla et al.~\cite{CKKRS}, make one cube
+$\{-1,1\}^{\mathcal K}$ per vertex $u$, match antipodes within each cube and join cubes by
+the constraint permutations. We call each cube a cloud. In place of ordinary cube edges we use
+refresh noise, weighting both the noise and the demands by the remaining degree. For a cut
+given by sign functions $f_u$, the separated demand and capacity are respectively
 \begin{equation}\label{eq:objectives}
 \begin{aligned}
  Q&=\sum_u (d_u/2)\Pr_x[f_u(x)\ne f_u(-x)],\\
@@ -1081,7 +1118,12 @@ The form $L(Agh)$ on polynomials of degree at most $r$ is positive semidefinite 
 quadratic form order by $2L(gh)$. Indeed $A$ is a sum of separation indicators with coefficients
 summing to at most two, and both an indicator and its complement are idempotents of degree at most
 two. Thus it descends to an operator $0\le T\le2I$ on the Hilbert space obtained by quotienting null
-vectors of $L(gh)$, with $\langle 1,T1\rangle=\mu$. Take the product functional on monomials, using
+vectors of $L(gh)$, with $\langle 1,T1\rangle=\mu$. The identity $L(Dg^2)=L((Dg)^2)$ for a
+separation indicator $D$ explains the reserve of moments through degree $2r+4$.
+
+The two degree cutoffs serve different purposes. Positivity of the product functional requires
+roots through degree $r+1$, while the quadratic objective leaves only degree $r$ for the roots
+in the localization test. Take the product functional on monomials, using
 the one-copy moments in each factor and extending linearly through total degree $2r+2$. Its Gram
 matrix on roots of degree at most $r+1$ is a principal submatrix of a tensor product of positive
 semidefinite Gram matrices. Write $E_i$ for projection onto the constant in factor $i$. For total
@@ -1098,7 +1140,8 @@ in the direct sum of $m$ copies gives
  \left(\frac1m\sum_i \|T_i^{1/2}g\|^2\right)^{1/2}
  \le \left(\sqrt\mu+\sqrt{2r/m}\right)\|g\|<\sqrt{s}\|g\|
 \]
-for $g\ne0$, using $\sqrt{3/4}+1/16<1$. The left hand side squared is the tensor expectation of
+for $\|g\|>0$, using $\sqrt{3/4}+1/16<1$. For a null vector both sides vanish.
+The left hand side squared is the tensor expectation of
 $g^2$ times the average normalized capacity. For the displayed inequality the factors of $g$ lie in
 the degree-$r$ spaces on which $T_i$ was defined. The normalized demand is one even against $g^2$,
 by the exact substitution on each antipode. Thus the objective inequality holds at degree $2r+2$.
@@ -1109,13 +1152,15 @@ now $r+1$.
 
 There are at most $C_G v^{b_G}$ output vertices for a fixed $G$, with $b_G=kj+1$ by
 Section~\ref{sec:game}, since each cube has fixed size and the number of copies grows linearly. The
-degree is at least $c'_G v$. Take the largest initial $v$ with $C_G v^{b_G}\le n$ and pad to exactly
-$n$ by isolated vertices with fixed signs. This retains degree at least $n^{1/(2b_G)}$ eventually.
-This proves Theorem~\ref{thm:cut} with $c_G=1/(2b_G)$.
+degree is at least $c'_G v$. Take $v=\lfloor(n/C_G)^{1/b_G}\rfloor$ and pad to exactly $n$ by
+isolated vertices with fixed signs. For sufficiently large $n$ the degree is at least
+$(c'_G/2)C_G^{-1/b_G}n^{1/b_G}$. Thus any fixed $0<c_G<1/b_G$ works in
+Theorem~\ref{thm:cut}.
 
 There is also a diagonal consequence. Given any $h(n)\to\infty$, for integers $G\ge2$ choose
-strictly increasing thresholds $n_G$ so that for every $n\ge n_G$ the construction works, $h(n)\ge
-2b_G$ and $n^{1/(2b_G)}\ge G$. For $n_G\le n<n_{G+1}$ use the instance for $G$. Its degree is at
+strictly increasing thresholds $n_G$ so that for every $n\ge n_G$ the construction works at
+degree at least $n^{c_G}$, $h(n)\ge1/c_G$ and $n^{c_G}\ge G$.
+For $n_G\le n<n_{G+1}$ use the instance for $G$. Its degree is at
 least $\max(G,n^{1/h(n)})$, and both the degree and the gap tend to infinity. The exponent may tend
 to zero.
 
@@ -1210,7 +1255,7 @@ $e^{1-H_{r_0}/8}\le\omega$. Then choose $d$ so $b\ge r_0$ and the nongeneric fra
 positive rank $\le r_0$ is at most $\varepsilon_0<1$ with $H_{r_0}2^{r_0}\varepsilon_0\le1$. For
 generic $S$ of rank $r$, restriction of any such lift to a random $U_A$ loses at most one rank, and
 loses any rank with probability at most $3r\theta$ by \eqref{eq:trace}. Thus the mean harmonic drop
-is at most $3\theta$. For any $S$ the drop is at most $H_{r_0}$ and its probability at most
+is at most $3\theta$. For any $S$ of rank at most $r_0$ the drop is at most $H_{r_0}$ and its probability at most
 $2^{r_0}\theta$.
 
 Build a depth-$j$ function $C_j'$ on a product space $P_j$ with a subspace $R_j$ of input
@@ -1327,8 +1372,9 @@ Only restrictions of this same law are used by the output indicators.
 Suppose one labeling passes the table test with probability at least $0.99$. We will decode answers
 on $U$ and $O$ that agree under projection with positive probability independent of $k$. On an input
 of value at most $4/5$ this contradicts repetition on a growing number of positions. We follow the
-advice and decoding strategy of~\cite[Sections 5--6]{UG}. We obtain row advice by removing entire
-good row fibers and applying expansion to the remaining parts of the answer classes.
+advice and decoding strategy of~\cite[Sections 5--6]{UG}. For row advice we use the covering
+argument of Elboim~\cite[Lemma~3]{Elboim}, here applied after conditioning the rank-one step
+to be nonzero.
 
 \subsection{The Grassmann input and the matrix chart}
 
@@ -1384,10 +1430,12 @@ Fix such a pair and write $f(M)=F_U(M,T)$. The argument uses only equality edges
 $\{M:AM=S\}$ for some binary $A:K\to\mathbb F_2^r$. Call it good if imposing at most $r$ further
 column equations on it yields a nonempty slice with $f$ constant on a fraction at least $\alpha$ of
 the slice. Let $\mathcal B$ be the union of all good row fibers. Its uniform measure is at least
-$\eta$. Indeed if smaller, discard all equality edges with either endpoint there, losing at most
-$2\eta$ by uniformity at each end. The remaining equalities are internal to sets
-$\{f=c\}\setminus\mathcal B$. Their summed probabilities are at least $2\eta$, so one such set has
-retention at least $\eta$. The chart argument gives density at least $\alpha$ on a slice. Pad the
+$\eta$. To see this, follow Elboim~\cite[Lemma~3]{Elboim} and put
+$S_c=\{f=c\}\setminus\mathcal B$. If the union had measure less than $\eta$, discarding
+equality edges with either endpoint there would cost at most $2\eta$ by uniformity at each end.
+The remaining probability is the sum over nonempty $S_c$ of their measures times their
+retention probabilities. It is at least $2\eta$, so some $S_c$ has retention at least $\eta$.
+The chart argument gives that set density at least $\alpha$ on a slice. Pad the
 row equations with zeros. Its row fiber is good, contradicting the positive density of points
 outside $\mathcal B$.
 
@@ -1411,7 +1459,9 @@ receive respectively
 (U,A,T'\pi,AM'\pi),\qquad (O,A,T',AM').
 \end{equation}
 The first sees advice from a padded table, the pullback of a table on the projected question. Given
-$U$ the full padded table law approaches uniform in total variation as $k\to\infty$. To see this,
+$U$ the law of $(M'\pi,T'\pi)$ approaches uniform in total variation as $k\to\infty$.
+This comparison averages over the projection. It does not include $\pi$ in the observed data.
+To see the convergence,
 intercepts are uniform independent even with affine projection constants, because the original
 intercept masks all changes. Each independent pair of slopes has law $(1-\beta)P+\beta Q_i$, with
 $P$ uniform on $V^2$ and $Q_i$ some probability. Indeed $Q_i$ is the mixture of the three singleton
@@ -1428,7 +1478,8 @@ Under the uniform full table law consider the variable equal to zero off good ad
 \]
 Its mean is at least $\eta^2 2^{-\ell r} 2^{-\ell r}\alpha/2$, since a feasible column slice has
 relative mass at least $2^{-\ell r}$ in its row fiber, as it imposes at most $\ell r$ binary linear
-conditions. Under padding the mean remains bounded below by a positive constant. Condition now on
+conditions. This bounded score depends only on $U,A$ and the full table, so the comparison
+preserves a positive lower bound on its mean under padding. Only now do we condition on
 the projection and both messages \eqref{eq:messages}. The hidden $M'$ is uniform given $AM'$, since
 the first message uses it only through $AM'\pi$. A specified column $Mz=t$ on the padded table is
 exactly the condition $M'(\pi z)=t$. By
@@ -1519,11 +1570,13 @@ weight bit lengths are polynomial. All finite gadget constants can be hardwired 
 \section{Limits of the constructions and finite checks}\label{sec:limits}
 
 \subsection{A ceiling for the chosen cut parameters}
-The size of the alphabet needed in the noise construction places a quantitative restriction on this
-proof. This restriction concerns the instances above and does not bound general high-degree gaps.
+The recursive noise construction requires a large space of table entries. If the tuple is too
+short, almost every vertex reveals its entire tuple and a labeling can pass the test without
+respecting shared variables. We use this observation to count how many vertices must survive
+deletion. Write $\log^{(4)} n=\log\log\log\log n$.
 
 \begin{proposition}
-On the cut instances constructed here the gap is at most $O((\log\log n)^{1/16})$ even for the
+On the cut instances constructed here the gap is at most $O((\log^{(4)} n)^{1/16})$ even for the
 degree-two sign ratio relaxation. The estimate continues to hold for the copied instances, and when
 every demand pair is required to separate.
 \end{proposition}
@@ -1563,19 +1616,67 @@ integral ratio is $O(m^{-1/2}+\sqrt s)$ even with all demands forced.
 $e^{1-H_{r_0}/8}\le\omega$. Since $H_{r_0}\le1+\ln r_0$, we have $r_0\ge e^7\omega^{-8}$. The
 output bit length $\ell$ satisfies $\ell\ge b+2\ge r_0$, and $m=2^{\ell j}$ for $j\ge1$
 repetitions. The chosen game error is $\zeta=s/4$, so $j\omega/2\le\zeta$ gives $\omega\le s/2$. In
-particular $m^{-1/2}\le\sqrt s$ and
+particular $m^{-1/2}\le\sqrt s$, so dividing by the relaxed lower bound gives a gap of
+$O(1/\sqrt s)$. Counting just one cloud would give $\log\log n\ge\log m\ge r_0$.
+
+To count clouds, first write $D=\dim V$. Denote the recursion depth in Section~\ref{sec:noise} by $t$ to
+distinguish it from the refresh rate $s$. Since $H_{r_0}\ge8$,
 \[
-        \log\log n\ge \log m\ge r_0\ge e^7(2/s)^8 .
+ t=\left\lfloor H_{r_0}/(8\theta)\right\rfloor\ge 2^{2d},
+ \qquad 3d=b\ge r_0 .
 \]
-At least one entire cloud remains. Combining the integral and relaxed bounds gives gap $O(1/\sqrt
-s)=O((\log\log n)^{1/16})$. Isolated vertices or extra copies only increase $n$. This explains why
-improving a constant in the deletion argument cannot give the square-root logarithmic target.
+Let $h_i$ be the codimension of $R_i$ in $P_i$, and let $a\ge2$ be the number of children.
+We have $h_0=0$ and $h_{i+1}=a h_i+b$, since the horizontal aggregate on the child
+translations is onto $B$ and must vanish. Quotienting by a subspace of the translations
+preserves their codimension. Taking a product adds codimensions, so with $I$ injections
+in the enlargement to $K$ we get $D=I h_t+\ell\ge 2^{t-1}$.
+
+\paragraph{Why the tuple must be long.}
+Consider a folded vertex that retains all $k$ equation identities. It determines its ordered
+tuple $U$. For each occurrence $x+y+z=c$ take the satisfying answer $(0,0,c)$, even when
+different occurrences assign different bits to a shared variable. Call the resulting answer
+vector with leading bit one $z_U$. Evaluate the folded representative at $z_U$ and apply $C$
+to obtain the vertex label. Label all other vertices arbitrarily.
+
+For fixed $U$, the two tables $P$ and $P+a l^\top$ are each marginally uniform. A position
+loses its equation identity only if one slope is zero or the two slopes coincide. The probability
+of any loss at either endpoint is at most $6k/|V|$. Without such a loss, equivariance makes
+the restored answers exactly $C(Pz_U)$ and $C((P+a l^\top)z_U)$. Over the original experiment
+these two expressions disagree with probability at most $\omega/2$, since $Pz_U$ is uniform
+and $l^\top z_U$ is an independent fair bit. Thus the labeling passes with probability at
+least $1-\omega/2-6k/|V|$. The base test has value below $0.99$ by Section~\ref{sec:sound}.
+Since $s\le\tau/(128R)<1/512$ and $\omega\le s/2$, we obtain $k>2^D/1200$.
+
+\paragraph{Counting surviving vertices.}
+For fixed $U$, a folded key and the removed $K$ intercept determine the full table. In
+particular, the variable identity in a singleton block tells us which slope pair and intercept
+correction to restore. Thus a key has mass at most $2^\ell |V|^{-(1+2k)}$ at either endpoint,
+even after averaging over $U$. The equality test uses the same destination marginal. For a
+repeated left vertex it suffices to bound the probability of its first coordinate. Since the
+induced game retains more than half the original edge mass, it contains more than
+$2^{(1+2k)D-\ell-1}$ left vertices, each with its own cloud. Hence
+$\log n\ge 2kD-1\ge 2^D$, using $D\ge 1200$ from the depth bound. We conclude that
+\[
+ \log^{(4)} n\ge\log\log D\ge\log(t-1)\ge 2d-1
+ \ge \tfrac23 r_0-1,\qquad r_0\ge e^7(2/s)^8 .
+\]
+This gives the stated bound. Copies and isolated vertices only increase $n$. The argument
+uses the size of this particular reduction and gives no upper bound for general instances.
 \end{proof}
 
 \subsection{Open quantitative questions}
-For 0-Extension, the width $B$ of the last lift consumes $A L\lceil\log L\rceil$ bits, and the
-choice of $A$ depends on $\eps$. Determining the gap closer to linear rank requires a different
-estimate or a different construction. For non-uniform Sparsest Cut, it remains open here whether a
+For 0-Extension on at most $2k$ vertices, let $N\le k$ count the nonterminals. Substituting
+the pinned labels turns terminal edges into nonnegative unary prices
+$c_u(a)=\sum_{t\in T}w_{ut}D(a,t)$ and leaves a common nonnegative constant from
+terminal--terminal edges. Thus the Metric Labeling upper bound~\cite[Theorem~1]{PWML}
+gives $O(1+\log(N/r))$ for both gaps when $2\le r\le N$, since adding the constant preserves
+the rounding inequality. At $r\ge N$ both relaxations are exact. In particular, ranks
+proportional to $k$ give bounded gaps on this size range, and $r=\lfloor k/(\log k)^a\rfloor$ for fixed
+$a>0$ gives at most $O_a(\log\log k)$. The width $B$ of the last lift consumes
+$A L\lceil\log L\rceil$ bits, with $A$ depending on $\eps$. Theorem~\ref{thm:terminal}
+does not determine the transition as $\eps$ tends to zero.
+
+For non-uniform Sparsest Cut, it remains open here whether a
 single positive exponent permits an unbounded gap, or whether matching demands can support a gap of
 order $\sqrt{\log n}$ at growing degree.
 
@@ -1593,7 +1694,6 @@ reduction and hierarchy bounds are proved analytically.
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\clearpage
 \begingroup
 \small
 \begin{thebibliography}{99}
@@ -1606,6 +1706,20 @@ Small-set expansion in shortcode graph and the 2-to-2 conjecture.
 In \emph{ITCS}, LIPIcs \textbf{124}, 9:1--9:12, 2019.
 \doi{10.4230/LIPIcs.ITCS.2019.9}.
 
+\bibitem{CMM}
+M. Charikar, K. Makarychev and Y. Makarychev.
+Integrality gaps for Sherali--Adams relaxations.
+In \emph{STOC}, 283--292, 2009. \doi{10.1145/1536414.1536455}.
+\href{https://home.ttic.edu/~yury/papers/sa-final.pdf}{Full text with Theorem~4.1}.
+
+\bibitem{CKKRS}
+S. Chawla, R. Krauthgamer, R. Kumar, Y. Rabani and D. Sivakumar.
+On the hardness of approximating Multicut and Sparsest-Cut.
+\emph{Computational Complexity} \textbf{15}(2), 94--114, 2006.
+\doi{10.1007/s00037-006-0210-9}.
+\href{https://pages.cs.wisc.edu/~shuchi/papers/multicut-hardness-extended.pdf}{Construction in
+Sections~2.1--2.2 of the extended abstract}.
+
 \bibitem{CZ}
 Q. Chen and W. Zhu.
 Almost tight hardness of approximation for 0-Extension.
@@ -1616,6 +1730,11 @@ I. Dinur and D. Steurer.
 Analytical approach to parallel repetition.
 In \emph{STOC}, 624--633, 2014. \doi{10.1145/2591796.2591884}.
 \href{https://www.dsteurer.org/paper/productgames.pdf}{Full text with Corollary 1.2}.
+
+\bibitem{Elboim}
+Ariel Elboim.
+The Unique Games Theorem: A short self-contained proof.
+Preprint, 2026. \doi{10.5281/zenodo.23265572}.
 
 \bibitem{FHRT}
 J. Fakcharoenphol, C. Harrelson, S. Rao and K. Talwar.
@@ -1644,6 +1763,11 @@ S. Khot, D. Minzer and M. Safra.
 Pseudorandom sets in Grassmann graph have near-perfect expansion.
 \emph{Annals of Mathematics} \textbf{198}(1), 1--92, 2023.
 \doi{10.4007/annals.2023.198.1.1}.
+
+\bibitem{KS}
+S. Khot and R. Saket.
+SDP integrality gaps with local $\ell_1$-embeddability.
+In \emph{FOCS}, 565--574, 2009. \doi{10.1109/FOCS.2009.37}.
 
 \bibitem{KV}
 S. A. Khot and N. K. Vishnoi.
@@ -1680,10 +1804,20 @@ Q. Peng and P. Wu.
 A tight $\Omega(\log k/\log\log k)$ integrality gap for the earthmover and metric relaxations of 0-Extension.
 Preprint, 2026. \doi{10.5281/zenodo.25711445}.
 
+\bibitem{PWGenus}
+Q. Peng and P. Wu.
+Tight integrality gaps for 0-Extension under Euler genus and planarizing vertex deletion budgets.
+Preprint, 2026. \doi{10.5281/zenodo.25704987}.
+
 \bibitem{PWML}
 Q. Peng and P. Wu.
 Tight rank bounds for Metric Labeling and a Sherali--Adams gap for non-uniform Sparsest Cut.
 Preprint, 2026. \doi{10.5281/zenodo.25725843}.
+
+\bibitem{RS}
+P. Raghavendra and D. Steurer.
+Integrality gaps for strong SDP relaxations of Unique Games.
+In \emph{FOCS}, 575--585, 2009. \doi{10.1109/FOCS.2009.73}.
 
 \bibitem{Sau}
 SauersML.
