@@ -42,6 +42,12 @@ The cube for each question, the permutation edges and the antipodal demand match
 
 The local game reduction adapts the matrix construction in [The Unique Games Theorem](https://github.com/openai/math/blob/main/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf). The paper proves the required steps using the published [Grassmann expansion theorem](https://doi.org/10.4007/annals.2023.198.1.1) and [parallel repetition bound](https://doi.org/10.1145/2591796.2591884). The fixed-metric hardness implication discussed in the introduction uses the earlier [Manokaran–Naor–Raghavendra–Schwartz transfer](https://doi.org/10.1145/1374376.1374379). It concerns a metric chosen for each fixed $k$ and gives no single growing-$k$ hardness reduction. Neither gap theorem assumes a hardness conjecture.
 
+## Formalization
+
+The separate Stage-1 Lean 4 archive proves the upper bound in Theorem 1 with constant 1728 for $k\ge4$ and $r\ge3$ when the corresponding relaxed optimum is positive. It also proves Lemmas 1, 3 and 7 under their stated hypotheses and constructs sparse parity systems with positive moments at linear order. Lemma 7 has a finite-cube proof using clipping.
+
+For Theorem 2, the cut reduction assumes local game rules on a fixed alphabet with explicit size, soundness and error bounds. It covers every $0<c_G<1/(kj+1)$ with real weights. The four-logarithm comparison assumes the test, noise, dimension and cloud count bounds. The simultaneous lift, tower geometry, recursive gadget, game construction using Grassmann expansion and parallel repetition, and both unconditional asymptotic lower bounds remain unformalized. The archive's `SCOPE.md` gives the exact hypotheses for each numbered claim.
+
 ## Reproduction
 
 Run from this directory with Tectonic and Python 3.8 or later. The bibliography is included in the source. Tectonic may download TeX resources on first use.
@@ -65,6 +71,12 @@ The verifier uses the Python standard library and exact arithmetic. It requires 
 
 The finite checks do not generate the asymptotic instances, certify the external theorems or establish the universal bounds. Those arguments are in the paper.
 
+[SHA256SUMS.txt](SHA256SUMS.txt) covers `CITATION.cff`, `README.md`, `main.pdf`, `main.tex` and `verify.py`. Check the distributed files with `shasum -a 256 -c SHA256SUMS.txt` before rebuilding the PDF.
+
 ## Citation
 
 Qian Peng and Peiwei Wu. *Polynomial-degree Sum-of-Squares gaps for 0-Extension and non-uniform Sparsest Cut*. Preprint, 2026. [Project repository](https://github.com/zxcipo753/polynomial-degree-sos-integrality-gaps-zero-extension-sparsest-cut).
+
+## Author contributions and use of AI
+
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
