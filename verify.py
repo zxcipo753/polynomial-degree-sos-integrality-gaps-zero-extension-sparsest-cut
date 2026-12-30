@@ -47,9 +47,12 @@ def check_parameters():
         assert C+2048+16*q <= 20*q
         # Exponent envelope for epsilon = 6/A.
         assert (A+3)*(1-F(6, A)) < A-2
-        for L in (q**4-1, q**4, q**4+1, 2**1024, 2**1024+1):
-            m = ceil_log(L)
-            p, logB, deg = L*m, A*L*m, d*L**2
+        lengths = (q**4-1, q**4, q**4+1, 2**1024, 2**1024+1)
+        for L, factor in product(lengths, (1, 2, 13)):
+            m = factor*ceil_log(L)
+            growth = 1 << m
+            p, logB, deg = L*m, A*L*m, d*growth**2
+            assert growth >= L and logB == (A*L)*m
             u0, ell, h = L//(4*q), L//(64*C), (1 << 24)*A*m
             dl = ceil_log(2*deg)
             assert dl <= 3*m and L//(8*q) >= F(L, 16*q)
@@ -58,8 +61,8 @@ def check_parameters():
             assert ceil_log(12*2*deg*L)*2 <= p
             assert ceil_log(8*2*d)*40 < C
             assert 4*ceil_log(8*2*deg) < m*C
-            # x = ln(B/j) >= 1/2, ln L <= m.
-            assert 2*(1+m+L)+1+L+F(deg, 500) < F(deg, 2)
+            # x = ln(B/j) >= 1/2, ln(growth) <= m.
+            assert 2*(1+m+growth)+1+growth+F(deg, 500) < F(deg, 2)
             # t-1 = ceil(log_q L) and J upper envelope.
             powq, t = 1, 1
             while powq < L:
@@ -68,6 +71,11 @@ def check_parameters():
             assert L <= powq < q*L
             assert 1+(t-1)*(L+ceil_log(1+q*d)) <= 2*p
             assert 2*A*p >= (A+3)*p
+            # Iterate the per-level diameter bound, then pad with leaves.
+            diam = H*L
+            for _ in range(t-1):
+                diam = q*diam + H*L + 2*q
+            assert q*diam+L+2 <= (2*H+5)*q*q*L*L
             assert ceil_log(32*ell)+(A-2)*p <= logB-p
             assert ell >= F(L, 1 << 19)
             assert (A+2)*p + dl*ell + p - h*ell < -p
@@ -88,6 +96,31 @@ def check_parameters():
             assert F(7)*(1+F(L, 16)) < L  # d < 2**7
             count += 1
     print("Lift, rank, hidden-row and descent inequalities:", count, "parameter points")
+
+
+def check_aspect():
+    # Set P0 to a power of two, storing log2(k) rather than k.
+    # Probe the floor transitions on both sides of the aspect threshold.
+    from math import isqrt
+    for A, b in product((16, 33, 1024), (512, 1103)):
+        q = (1 << 80)*A
+        C = (2000*A+5)*q*q
+        budget = 1 << b
+        logk = (A+3)*budget
+        largest = budget//(2*b)
+        for t in (0, q**3, largest-1, largest, largest+1):
+            for offset in (-1, 0, 1):
+                R = max(1, C*t*t+offset)
+                L = min(isqrt(R//C), largest)
+                if not L:
+                    assert R < C
+                    continue
+                m = budget//L
+                p = L*m
+                assert C*L*L <= R and (L == largest or R < C*(L+1)**2)
+                assert m >= ceil_log(L) and budget-L < p <= budget
+                assert (A+3)*p <= logk and (A-2)*p > (1-F(6, A))*logk
+    print("Aspect and rank budgets at both floor transitions: OK")
 
 
 def check_exposure():
@@ -477,6 +510,51 @@ def check_affine_keys():
     print("Reduced table keys: 8 constant, 72 singleton and 48 full tables")
 
 
+def check_scalar_error():
+    # K is bit zero of V = F_2^3. With probability 1/4 flip bit one.
+    # Evaluate the folded rule, including the singleton case, on all inputs.
+    def read(v):
+        return (v & 1) ^ ((v >> 1) & (v >> 2) & 1)
+
+    def restored(table, c, bits):
+        b, p, q = table
+        x, y, z = bits
+        if p == q:
+            b ^= p*c
+            value = p*z
+        else:
+            value = (p*x) ^ (q*y)
+        return read((b & ~1) ^ value) ^ (b & 1)
+
+    chi = F(sum(read(v) != read(v ^ 2) for v in range(8)), 8*4)
+    rows = list(product((0, 1), repeat=3))
+    for c in (0, 1):
+        prob = {}
+        for bits in rows:
+            errors = 0
+            for table in product(range(8), repeat=3):
+                source = restored(table, c, bits)
+                for row in rows:
+                    other = tuple(v ^ (2*t) for v, t in zip(table, row))
+                    errors += source != restored(other, c, bits)
+            # The update occurs with probability 1/4 and the oriented
+            # comparison with probability 1/2. Equality never fails.
+            prob[bits] = F(errors, 8**3 * len(rows) * 4 * 2)
+        valid = [x for x in rows if sx(x) == c]
+        assert all(prob[x] == chi/4 for x in valid)
+        # Use the same equation twice with independent tests and a
+        # multiplier depending on the very bits read by those tests.
+        rho = 1-(1-chi/4)**2
+        for mask in range(8):
+            def term(x):
+                return (-1)**sum(b for i, b in enumerate(x) if (mask >> i) & 1)
+            assert sum(term(x)*(1-(1-prob[x])**2) for x in valid) == (
+                rho*sum(term(x) for x in valid))
+    for k, j, h in product((1, 8, 27), (1, 3, 11), (1, 2, 19)):
+        assert 3*k*j+2*k*j*(2*h-2) <= 2*(2*k*j*h)
+    print("Conditional test error, repeated equations and overlapping multipliers: OK")
+
+
 def check_cut_ceiling():
     # Central atom of a sum of 2j unbiased signs.  Check the induction
     # factor as well as the resulting upper bound for each j.
@@ -514,6 +592,59 @@ def check_cut_ceiling():
     print("Majority ties, central atoms and noise lower bound: OK")
 
 
+def check_cubic():
+    # Round a scaled capacity in either parity class, including endpoint ties.
+    for den in (1, 7, 13):
+        for num in range(12*den, 80*den+1):
+            x = F(num, den)
+            for parity in (0, 1):
+                t = ceil(7*x/6)
+                t += (parity-t) % 2
+                assert t % 2 == parity and t-2 < 7*x/6 <= t <= 4*x/3
+    # Two copies of K4 with one edge subdivided at a port. This checks
+    # the cut accounting on a small block, not existence at large sizes.
+    core = [e for e in combinations(range(4), 2) if e != (0, 1)]
+    block = core + [(0, 4), (1, 4)]
+    cap = block + [(i+5, j+5) for i, j in block] + [(4, 9)]
+    dem = list(enumerate((9, 6, 7, 8, 5)))
+    assert not set(cap) & set(dem)
+    assert len(set(cap)) == 15
+    for i in range(10):
+        assert sum(i in e for e in cap) == 3
+        assert sum(i in e for e in dem) == 1
+    for x in product((0, 1), repeat=10):
+        def cost(edges):
+            return sum(x[i] != x[j] for i, j in edges)
+        changed = 0
+        votes = []
+        for offset in (0, 5):
+            y = x[offset:offset+5]
+            vote = int(sum(y[:4]) > 2)
+            votes.append(vote)
+            b = sum(z != vote for z in y)
+            internal = cost([(i+offset, j+offset) for i, j in block])
+            assert internal >= int(y[4] != vote)+F(b, 4)
+            changed += b
+        diff = int(votes[0] != votes[1])
+        assert cost(cap) >= diff+F(changed, 4)
+        assert cost(dem) <= 5*diff+changed
+        if not changed:
+            assert cost(cap) == diff and cost(dem) == 5*diff
+    # For integer edge lengths, half-open semicircles with starts
+    # spaced half a unit apart give the exact separation probabilities.
+    for lengths in product(range(3), repeat=5):
+        total = sum(lengths)
+        if not total:
+            continue
+        pos = [sum(lengths[:i]) for i in range(5)]
+        for a, b in combinations(pos, 2):
+            crossings = sum((((2*a-t) % (2*total)) < total) !=
+                            (((2*b-t) % (2*total)) < total)
+                            for t in range(2*total))
+            assert crossings == 4*min(b-a, total-b+a)
+    print("Parity rounding, cubic blocks, perfect matching and cycle cuts: OK")
+
+
 def check_descent():
     # Check the stop charge using abstract nonnegative layers with the
     # child bound min(x_i,x_{i+1}), including both single end segments.
@@ -543,26 +674,30 @@ def check_localization():
         assert sep == F(x-y, 2)**2 and 1-sep == F(x+y, 2)**2
     for s in (F(1, 19), F(1, 512), F(3, 2**20)):
         for order in (1, 2, 7, 100):
-            copies = max(1, ceil(512*(order-1)/s))
-            assert F(2*(order-1), copies) <= s/256
+            copies = max(1, ceil(24*(order-1)/s))
+            assert F(order-1, copies) <= s/24
+    # (1/2 + 1/sqrt(24))^2 < 1/2, by squaring positive terms.
+    assert F(1, 24) < (F(1, 4)-F(1, 24))**2
+    for a, b in product(range(4), repeat=2):
+        plus = sum((int(a == i)+int(b == i))**2 for i in range(4))
+        assert F(plus, 2) == 2-int(a != b)
     # Here r is the root degree (one below the output order).
     # Compress (sum T_i)/m to supports of cardinality at most r.
     # Orthogonal tensor basis with constant as basis vector zero.
-    # T = [[1, 3], [3, 9]]/5 has eigenvalues 0, 2.
+    # T = [[1, 3], [3, 9]]/10 has eigenvalues 0, 1.
     # LDL on the claimed operator majorant is over the rationals.
     m, r = 10, 2
-    assert F(3,4) < (1-F(1,16))**2
-    assert F(2*r, m) == F(2,5)
+    assert F(r, m) == F(1,5)
     idx = [x for x in range(1 << m) if pc(x) <= r]
-    mu = F(1, 5)
-    # (sqrt(mu)+sqrt(2r/m))^2 <= 6/5 since sqrt(2) <= 3/2.
-    assert mu + F(2*r, m) + 2*mu*F(3,2) == F(6,5)
-    top = F(6,5)
+    mu = F(1, 10)
+    # (sqrt(mu)+sqrt(r/m))^2 <= 3/5 since sqrt(2) <= 3/2.
+    assert mu + F(r, m) + 2*mu*F(3,2) == F(3,5)
+    top = F(3,5)
     def gap(x, y):
         if x == y:
-            return top - F(m-pc(x)+9*pc(x), 5*m)
+            return top - F(m-pc(x)+9*pc(x), 10*m)
         if pc(x ^ y) == 1:
-            return -F(3, 5*m)
+            return -F(3, 10*m)
         return F(0)
     a = [[gap(x,y) for y in idx] for x in idx]
     for j in range(len(idx)):
@@ -581,15 +716,18 @@ def main():
     if not __debug__:
         raise SystemExit("Assertions must be enabled")
     check_parameters()
+    check_aspect()
     check_exposure()
     check_signed_gram()
     check_block()
     check_table_and_cut()
     check_affine_keys()
+    check_scalar_error()
     check_matrix_slices()
     check_collision()
     check_cube_energy()
     check_cut_ceiling()
+    check_cubic()
     check_descent()
     check_localization()
     print("PASS. Exact finite checks only. General results require the analytic proof.")

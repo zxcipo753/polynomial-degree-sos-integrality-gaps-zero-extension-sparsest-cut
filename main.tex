@@ -34,16 +34,25 @@
 
 \begin{abstract}
 For every fixed $0<\eps<1$ and all sufficiently large $k$, the worst-case 0-Extension gap
-with $k$ terminals is $\Theta_\eps(\log k/\log\log k)$ for degree-$2\lfloor k^{1-\eps}\rfloor$
-one-hot Sum of Squares and rank-$\lfloor k^{1-\eps}\rfloor$ site Sherali--Adams, even on at
-most $2k$ vertices. Affine constraints on graph lifts supply positive moments. Hiding matching
-entries controls maps leaving the prescribed terminal fibers. For every fixed $G>1$ and all
-sufficiently large $n$, non-uniform Sparsest Cut has gap at least $G$ at Sum-of-Squares degree
-at least $n^{c_G}$ for some $c_G>0$. We construct permutation game moments from parity
-equations and prove a separate degree-preserving reduction to cuts. The demands form a weighted
-matching. The pseudoexpectation separates each demand and satisfies the objective inequality
-against squares. We give direct proofs of the matrix expansion and repetition estimates used
-in the game construction.
+with $k$ terminals of aspect ratio at most $R$ is
+$\Theta_\eps(\min\{\sqrt R,\log k/\log\log k\})$ for degree-$2r$ one-hot Sum of Squares
+and rank-$r$ site Sherali--Adams, where $r=\lfloor k^{1-\eps}\rfloor$.
+The bound holds uniformly for $R\ge1$, even with at most $k^{1-\delta_\eps}$ nonterminals
+for some $\delta_\eps>0$.
+We vary the width of the last graph lift independently of the distance scale and hide matching
+entries to control maps leaving the prescribed terminal fibers.
+
+For every fixed $G>1$ and all sufficiently large $n$, non-uniform Sparsest Cut has gap
+at least $G$ at Sum-of-Squares degree at least $n^{c_G}$ for some $c_G>0$.
+On $2\lfloor n/2\rfloor$ vertices the capacity graph is simple and cubic and the demands
+form an edge-disjoint perfect matching. All edges have the same weight. An odd $n$
+leaves one isolated vertex. If the capacity graph has maximum degree at most two,
+the degree-four ratio relaxation is exact.
+The pseudoexpectation on our examples separates each demand and
+satisfies the objective inequality against squares. We construct permutation game moments
+from parity equations. The average test error is constant on the satisfying assignments
+of each sampled tuple, which lets us transfer the objective inequality to a single cut
+instance without loss of degree.
 \end{abstract}
 
 \section{Introduction}
@@ -59,19 +68,24 @@ respectively. Gaps are suprema of integral-to-relaxed ratios over instances with
 optimum. All example weights are nonnegative rational. Logarithms are binary unless written $\ln$.
 
 \begin{theorem}[0-Extension]\label{thm:terminal}
-Fix $0<\eps<1$ and put $r=\lfloor k^{1-\eps}\rfloor$. For every sufficiently large $k$, a single
-instance with $k$ terminals and at most $2k$ vertices satisfies
+Fix $0<\eps<1$ and put $r=\lfloor k^{1-\eps}\rfloor$. For every sufficiently large $k$ and
+every $R\ge1$, a single instance with $k$ terminals, at most $k^{1-\delta_\eps}$
+nonterminals and terminal aspect ratio at most $R$ satisfies
 \[
  \frac{\OPT}{\SA_r}\ge \frac{\OPT}{\SoS_{2r}}
-       \ge c_\eps\frac{\log k}{\log\log k}.
+       \ge c_\eps\min\left\{\sqrt R,\frac{\log k}{\log\log k}\right\}.
 \]
-For all sufficiently large $k$ and every $r\ge3$, each ratio is at most
-$C\log k/\log\log k$ whenever its denominator is positive. Here $C$ is absolute and the upper
-bound allows any number of vertices.
+Here $c_\eps,\delta_\eps>0$ depend only on $\eps$. Aspect ratio is the largest terminal
+distance divided by the smallest positive one. Under the same aspect ratio bound,
+for every $r\ge2$ each ratio with positive denominator
+is at most $C\min\{\sqrt R,\log k/\log\log k\}$, with $C$ absolute and no vertex bound.
+Without a restriction on aspect ratio the order is $\Theta_\eps(\log k/\log\log k)$ at the
+stated rank and degree.
 \end{theorem}
 
 In \emph{non-uniform Sparsest Cut}, assign signs $z_u$ to vertices and write
-$d_{uv}(z)=(1-z_uz_v)/2$. For nonnegative capacities $c_{uv}$ and nonnegative demands $a_{uv}$ let
+$d_{uv}(z)=(1-z_uz_v)/2$. Use unordered pairs of distinct vertices, with nonnegative
+capacities $c_{uv}$ and nonnegative demands $a_{uv}$ of positive total mass. Put
 \[
           P=\sum_{uv}c_{uv}d_{uv},\qquad Q=\sum_{uv}a_{uv}d_{uv}.
 \]
@@ -83,16 +97,21 @@ against squares.
 
 \begin{theorem}[Non-uniform Sparsest Cut]\label{thm:cut}
 For each $G>1$ there are $c_G,s>0$ such that for every sufficiently large $n$ there is an $n$-vertex
-instance with demands on a matching of total weight one and integral minimum at least $4Gs$. At some
-even degree $2r\ge n^{c_G}$ there is a sign pseudoexpectation with
+instance of integral minimum at least $4Gs$ with the following properties.
+On $2\lfloor n/2\rfloor$ vertices the capacity graph is simple and $3$-regular, and the demands
+form a perfect matching edge-disjoint from it. Every capacity edge and demand has weight
+$1/\lfloor n/2\rfloor$. The remaining vertex, if any, is isolated.
+At some even degree $2r\ge n^{c_G}$ there is a sign pseudoexpectation with
 \[
    \PE Q=1,\qquad \PE\big[(sQ-P)g^2\big]\ge0 \quad(\deg g\le r-1).
 \]
 For every demand pair $uv$, $z_u+z_v=0$ holds against all multipliers of admissible degree. In
-particular the ratio gap is at least $G$.
+particular the ratio gap is at least $G$. On capacity graphs of maximum degree
+at most two, the ordinary ratio relaxation is exact at degree four for every nonzero demand
+system.
 \end{theorem}
 
-The lower bound covers arbitrarily small positive separated demand. The extra equations are imposed
+The lower bound covers cuts separating even one matching edge. The extra equations are imposed
 only on the relaxation. The gap and degree can diverge together along a diagonal sequence. A growing
 gap at a fixed positive exponent and a square-root logarithmic gap remain open here.
 Proposition~\ref{prop:ceiling} bounds what our parameter choices can give.
@@ -105,7 +124,10 @@ Karloff, Khot, Mehta and Rabani~\cite{KKMR} studied the earthmover LP, with one 
 coupling per edge. Expander gaps include Schwartz and Tur~\cite{ST} for the metric LP and Chen and
 Zhu~\cite{CZ} for earthmover, the latter giving $\Omega_\eps((\log k)^{1-\eps})$ for arbitrarily
 large $k$. Our earlier paper~\cite{PWLP} obtained the tight order for both by accumulating cost over
-graph lifts. See~\cite{PWGenus} for Euler genus and planarizing vertex deletion bounds.
+graph lifts. Under an aspect ratio bound $R$, the metric LP has a term $R$ in the minimum
+where earthmover has $\sqrt R$~\cite[Theorem~8]{PWLP}. Theorem~\ref{thm:terminal} shows that
+the entire earthmover tradeoff survives polynomial degree. See~\cite{PWGenus} for Euler genus
+and planarizing vertex deletion bounds.
 
 At higher rank, edge couplings must extend to triple laws. For instance, if edges prescribe
 bijections, triple consistency along a path with the root adjoined forces its endpoint label given
@@ -120,7 +142,10 @@ ordinary lifts, partitions and stopping argument of~\cite{PWLP}. The difficulty 
 map of the last lift. A nonzero increment in an edge subspace creates a four-cycle in the terminal
 graph, destroying small-set sparsity. We use sparsity after projection and test widely distributed
 images by hiding individual matching rows. Wider fibers and more matchings permit a union bound over
-maps while keeping fiber diameter of order $L$, the gap parameter.
+maps while keeping fiber diameter of order $L$, the gap parameter. For small $R$, building
+a small tower and just adding unused terminals would leave too few sites for the required
+rank. We increase the number of matchings as the last fiber widens, so its diameter stays
+bounded by a multiple of $L$ even when the rank grows at fixed $R$.
 
 \paragraph{Cuts.}
 Chawla, Krauthgamer, Kumar, Rabani and Sivakumar~\cite{CKKRS} used cubes, permutation edges and
@@ -129,10 +154,19 @@ treats multicuts disconnecting a fixed positive fraction. Here even one separate
 proportion to its demand.
 
 Khot and Vishnoi~\cite{KV} linked permutation games and cubes to negative-type metrics. Naor and
-Young~\cite{NY} obtained an $\Omega(\sqrt{\log n})$ gap for the Goemans--Linial SDP. Khot and
-Saket~\cite{KS} and Raghavendra and Steurer~\cite{RS} gave negative-type metrics with growing
-$\ell_1$ distortion despite isometric embeddings of small subsets. For uniform demands Charikar,
-Makarychev and Makarychev~\cite[Theorem~4.1]{CMM} gave an $r$-round Sherali--Adams gap of order at
+Young~\cite{NY} obtained an $\Omega(\sqrt{\log n})$ gap for the Goemans--Linial SDP.
+Chang, Naor and Ren~\cite[Theorem~1]{CNR} proved the matching upper bound. Their upper
+bound also applies to the ordinary sign ratio relaxation from degree four on. The Gram
+vectors give squared Euclidean distances satisfying the triangle inequalities, as
+in Section~\ref{sec:cubic}, and rescaling gives unit demand cost. A Goemans--Linial
+lower bound need not supply the higher moments.
+Khot and Saket~\cite{KS} and Raghavendra and Steurer~\cite{RS} gave negative-type metrics with growing
+$\ell_1$ distortion despite isometric embeddings of small subsets. For uniform demands,
+the recent preprints~\cite{UniformGap,UniformHard} give a Goemans--Linial gap of order at least
+$\sqrt{\log n}/(\log\log n)^3$ along a sequence and hardness for every fixed factor,
+respectively. Neither statement concerns polynomial-degree moments.
+For the uniform-demand hierarchy, Charikar, Makarychev and Makarychev~\cite[Theorem~4.1]{CMM}
+gave an $r$-round Sherali--Adams gap of order at
 least $\sqrt{\log n/(\log r+\log\log n)}$, already allowing any constant at $r=\lfloor n^c\rfloor$
 for sufficiently small $c>0$. Guruswami, Sinop and Zhou~\cite{GSZ} gave a constant uniform-demand
 gap at linear Lasserre rank. We prescribe the factor for non-uniform demands, with degree depending
@@ -142,8 +176,8 @@ We need one positive semidefinite matrix on \emph{all} monomials through degree 
 positivity can fail in the matching-demand Sherali--Adams example of~\cite{PWML}. Opposite demand
 signs would force opposite unit Gram vectors. With capacity correlations uniformly tending to one
 and bounded total capacity per unit demand, a random hyperplane would separate every demand at
-vanishing cost by the angle formula, contradicting the constant integral bound there. Here both
-ratios become small.
+vanishing cost by the angle formula, contradicting the constant integral bound there. In our construction both ratios tend to zero as $G$ grows, by the majority cut
+in Section~\ref{sec:limits} and the choice of refresh rate.
 
 Theorem~\ref{thm:input} starts with parity moments~\cite{Sch} and uses local substitution as
 in~\cite{Tul}. Khot, Minzer and Safra describe the 3Lin transfer to 2-to-2 Games with perfect
@@ -160,15 +194,20 @@ repetition bound~\cite{DS} directly.
 Theorem~\ref{thm:transfer} then requires bounds only on value, pseudo-error and degree. Weighting
 refresh by remaining degrees and crediting satisfied edges only within each deleted group leaves one
 induced game of mass greater than $1/2$ controlling every cut. Independent copies localize the
-objective. Neither gap theorem assumes a hardness conjecture or a preprint result.
+objective for general game moments. For our parity construction the full game error already
+acts as a scalar against low-degree multipliers, much as a fixed balance constraint does
+in~\cite[Theorem~2.2]{GSZ}. Deletion preserves the resulting upper bound. This saves a
+factor linear in the moment order in the vertex count. Section~\ref{sec:cubic} then
+replaces each vertex by a bounded-degree graph. A cut through this graph pays for
+rounding its external edges and for any demands lost in the rounding.
+Neither gap theorem assumes a hardness conjecture or a preprint result.
 
 \paragraph{Hardness for fixed metrics.}
 Manokaran, Naor, Raghavendra and Schwartz~\cite[Theorem 1.3]{MNRS} transfer earthmover gaps on any
 given finite metric to hardness at every strictly smaller factor for 0-Extension and Metric Labeling
 under the Unique Games hypothesis. Together with~\cite{PWLP} this already gives the conditional
 order $\log k/\log\log k$ on a suitable metric for each sufficiently large \emph{fixed} $k$. The
-announced theorem~\cite{UG} would supply that hypothesis. We claim no priority for this implication
-or the underlying reductions. Site counts may be unbounded and polynomial running times
+announced theorem~\cite{UG} would supply that hypothesis. Site counts may be unbounded and polynomial running times
 metric-dependent. This gives no single reduction with growing $k$ and growing promise gap. The size
 bound of Theorem~\ref{thm:terminal} concerns integrality gaps only.
 
@@ -234,9 +273,13 @@ uniform vector in the annihilator. The resulting Fourier coefficients are exactl
 moments, so the laws agree on overlaps.
 \end{proof}
 
-\subsection{Rounding triple laws}
-The metric LP minimizes the edge sum over pseudometrics extending $D$. For $r\ge3$ expected pair
-distances are feasible, since one law witnesses each triangle. Here is the rounding estimate
+\subsection{Rounding pair laws}
+The metric LP minimizes the edge sum over pseudometrics extending $D$. For $r\ge2$ use
+the minimum expected distance over couplings of each pair of vertex marginals. This is at
+most the given pair cost and agrees with $D$ on pins. For the triangle inequality, join
+two optimal couplings by conditional independence given the common label and average the
+terminal triangle inequality. This works even when the given pair laws have no common
+triple law. Here is the rounding estimate
 of~\cite{FHRT}. Write $h(v)$ for distance to the nearest terminal. Fix each point of height zero to
 its zero-distance terminal. Split positive heights into dyadic bands $[A,2A)$ with a common uniform
 logarithmic shift modulo one. In each band use a shared uniform terminal order and a shared
@@ -251,6 +294,33 @@ $u$ between its two distances (length $\le b$) and come first among at least $j$
 (probability $\le1/j$). The distance paid is at most $2u+b\le3u$. Integration and summation give
 $3b(1+\ln k)/\ln J$, proving the upper bound by averaging.
 
+\paragraph{The aspect ratio bound.}
+Here is the earthmover rounding bound of~\cite{KKMR}, in the form used in~\cite{PWLP}.
+Scale distinct terminal distances into $[1,R]$ and put $s=\sqrt R$. For a vertex law $\mu$
+write $h_x(\mu)=\E_{Y\sim\mu}D(x,Y)$ and $F(\mu)=\min_x h_x(\mu)$. Both functions change
+by at most the mean distance $b$ of any coupling of two laws. Draw one uniform threshold
+in $[s,2s]$. All laws above it in $F$ receive the same default label. The others use
+common independent trials, each a uniform terminal $x$ and an independent uniform $u\in[0,1]$.
+Take the first $x$ for which
+\[
+ u<p_\mu(x):=\mu(x)\big(1-h_x(\mu)/(8s)\big)_+ .
+\]
+The weights sum to at least $1/2$ since $\E_{x\sim\mu}h_x(\mu)\le2F(\mu)\le4s$.
+Thus trials terminate almost surely and fix all pins.
+
+For an edge with endpoint laws $\mu,\nu$ take its given pair law as the coupling.
+Exactly one endpoint goes to the default by threshold with probability at most $b/s$,
+costing at most $sb$ in expectation. If both use trials, then $\|\mu-\nu\|_1\le2b$ by
+the minimum distance. At the first trial accepted by either, the probability that only
+one accepts is
+\[
+ \frac{\sum_x|p_\mu(x)-p_\nu(x)|}{\sum_x\max\{p_\mu(x),p_\nu(x)\}}
+ \le 2(2b+b/(8s))\le5b .
+\]
+Joint acceptance gives equal labels. Any two accepted labels have distance at most
+$16s+b$ by averaging the triangle inequality along the coupling. The expected cost
+in this case is at most $16s\min(1,5b)+b=O(sb)$. Summing gives the other upper bound.
+
 \section{Sparse graph lifts}\label{sec:lifts}
 
 For the lower bound in Theorem~\ref{thm:terminal} each lift must expand within segments yet remain
@@ -259,17 +329,22 @@ randomness to test maps into a metric defined by the same lift.
 
 \subsection{Parameters and requirements}
 
-Fix an integer $A\ge16$, later large compared to $1/\varepsilon$. Let $L$ tend to infinity through
-integers. Use
+Fix an integer $A\ge16$, later large compared to $1/\varepsilon$.
+Take a large integer $L$ and any integer $m\ge\lceil\log L\rceil$. Use
 \[
 \begin{gathered}
  d=100,\quad C=4096,\quad H=1000A,\quad K=2^{16},\quad M_0=4H+10,\\
  a=2^{-40},\qquad q=2^{80}A,\qquad t=1+\lceil\log_q L\rceil,\\
- m=\lceil\log L\rceil,\quad p=Lm,\quad N=2^L,\quad B=2^{Ap},\quad D_*=dL^2.
+ p=Lm,\quad N=2^L,\quad B=2^{Ap},\quad \Lambda=2^m,\quad D_*=d\Lambda^2.
 \end{gathered}
 \]
-Thresholds may depend on $A$. The $t-1$ subdivisions give $L\le q^{t-1}<qL$ for a gap of order $L$.
-The width $B$ allows moment order $B2^{-2p}$. An $s$-lift replaces each vertex by a fiber of $s$
+All thresholds on $L$ may depend on $A$ and are uniform in $m$. The $t-1$ subdivisions
+give $L\le q^{t-1}<qL$ for a gap of order $L$. The width $B$ allows moment order
+$B2^{-2p}$. Two estimates explain the choice of the last degree. Growth by $\Lambda$
+reaches $B$ in $\log_\Lambda B=AL$ steps, while $\log(2D_*)\le3m$ for large $L$.
+Thus walks of length $O(L)$ still need only $O(p)$ bits to specify from a given start.
+
+An $s$-lift replaces each vertex by a fiber of $s$
 copies and each edge by a matching. Bases are loopless with distinguishable parallel edges. Degree
 bounds apply before and after lifting. Later a \emph{terminal fiber} will consist of labels over a
 vertex of the last lift.
@@ -294,7 +369,7 @@ For all sufficiently large $L$, a lift of either type exists with the following 
 \item Every nonempty set $U$ respecting the cap in each fiber spans at most $(1+C/L)(|U|-1)$ edges.
 \item Inside each designated group, every set $S$ of at most $s$ vertices has at least $|S|$ edges
 leaving it. In particular a whole last bundle has at least $(D_*/d)|S|$ such edges.
-\item In each last bundle a set of $i\le B/2$ vertices on one side has at least $\min(Li,B/2)$
+\item In each last bundle a set of $i\le B/2$ vertices on one side has at least $\min(\Lambda i,B/2)$
 distinct neighbors.
 \end{enumerate}
 These properties can be imposed by avoiding a family of forbidden partial permutations. Under this
@@ -325,7 +400,8 @@ Choose the unordered extra entries from at most $v\Delta u$ possibilities. Each 
 most $2/s$ since no permutation uses more than $u$ rows. In the ordinary case the bracket is at most
 $2^{-L/20}$, in the last case at most $2^{-p/2}$ for large $L$ since $v/j\le 2L/C$. Splitting the
 exponent evenly between $j\ge1$ and $Lj\ge C(v-1)$ gives a summable geometric series tending to
-zero, even with $\Delta=200L^2$ in the last case.
+zero. In the last case the bracket bound uses $\log\Delta\le3m$ and $p=Lm$.
+The summand is then at most $2^{-p/4}(8\Delta\,2^{-Cm/4})^{v-1}$.
 
 In a designated group, sets on just one side have full boundary. For side sizes $0<i\le b$, $i+b\le
 s$, failure requires $100(i+b)-2e_0<i+b$ with $e_0\le100i$ internal edges, hence $b\le1.03i$ and
@@ -339,13 +415,14 @@ larger side with probability at most $(b/s)^{j'}$. The inequality uses $s/i\ge2$
 $\sqrt s$ gives $2s^2(s^{-35}+2^{-70\sqrt s})$ per group, with at most $\Delta$ groups per vertex.
 
 If the neighborhood condition fails for a set of size $1\le i\le B/2$, all $D_*i$ entries go to a
-set of size $j=\min(Li,B/2)$. Forbid those specifications. In either direction the weight for fixed
+set of size $j=\min(\Lambda i,B/2)$. Forbid those specifications. In either direction the weight for fixed
 $i$ is at most
 \[
  (eB/i)^i (eB/j)^j (j/B)^{D_*i}e^{D_*i/1000}\le (j/B)^{D_*i/2}.
 \]
-Indeed with $x=\ln(B/j)\ge\ln 2$, the positive logarithmic terms per $i$ are bounded by $1+x+\ln
-L+L(1+x)+D_*/1000$, at most $D_*x/2$ for large $L$. Sum the geometric bound $2^{-D_*i/2}$ and
+Indeed with $x=\ln(B/j)\ge\ln 2$, the positive logarithmic terms per $i$ are bounded by
+$1+x+\ln\Lambda+\Lambda(1+x)+D_*/1000$, at most $D_*x/2$ since $D_*=100\Lambda^2$.
+Sum the geometric bound $2^{-D_*i/2}$ and
 multiply by at most $2\Delta$ for the directions and bundles through a vertex. This still tends to
 zero. Only actual entries count as prescribed, even when counted via a larger target set.
 
@@ -389,10 +466,10 @@ has more than $N$ vertices it grows by factor at least $1+1/d$, and two balls of
 $N$ intersect. End matchings give diameter $\le HL$ within each ordinary corner. The whole lifted
 graphs are connected since any base path lifts and two points within one fiber can be joined via an
 incident bundle, using an end matching if necessary. In a last bundle, iterating the additional
-neighborhood estimate on alternate sides reaches at least $B/2$ vertices in $\lceil\log_L B\rceil+1$
+neighborhood estimate on alternate sides reaches at least $B/2$ vertices in $\log_\Lambda B+1$
 steps. A matching preserves this lower bound on the next side, so the ball has at least $B$
-vertices. Connectivity and the boundary bound give more than $B$ after one more step. Since $\log_L
-B\le2AL$, the bound $HL$ holds for the last fibers as well, including the two end steps.
+vertices. Connectivity and the boundary bound give more than $B$ after one more step. Since
+$\log_\Lambda B=AL$, the bound $HL$ holds for the last fibers as well, including the two end steps.
 
 Between successive levels a random map to the next coarser graph projects to the subdivision and
 rounds position $j$ to the far endpoint with probability $j/q$, using one shared threshold per old
@@ -597,7 +674,7 @@ $1/(s)_i\le(e/s)^i$ by the geometric mean of the $i$ largest factors of $s!$. Su
 dropping collision restrictions for an upper bound. Each row has at most $B^{2/3}$ even candidates
 of weight one and $s$ odd candidates of weight $2^{-3p/4}$. Shift tests are independent given the
 images. Multiplying the row sums with the factorial bound proves \eqref{eq:completions} since
-$B=2^{Ap}$ and $D_*=100L^2$.
+$B=2^{Ap}$ and $\log(2D_*)\le3m=3p/L$.
 
 In range there are at most $2^{2b_0B}$ row subsets and $|T|^{2B}\le2^{4ApB}$ maps. For $j\ge b_0
 B/4$ the union bound is
@@ -793,18 +870,39 @@ distance. If the second term of \eqref{eq:cost} is below $q^t/128$, then
 Otherwise the second term already pays at least $q^t/128\ge qL/128$ by the definition of $t$. In
 both cases \eqref{eq:cost} is at least $L\beta/(d+1)$.
 
-\subsection{Counting terminals}
+\subsection{Counting terminals at a prescribed aspect ratio}
 Dividing by the pseudo-cost gives a gap of at least $L\beta/((d+1)(q+1))$ for Sum of Squares and for
 the corresponding site laws.
 
-The bounds on $J$ give $2^{(A+1)p}\le |T|=J2^p\le 2^{(A+3)p}$. Choose $A$ with
-$(A+3)(1-\varepsilon)<A-2$ and, for each
-large budget $k$, the largest $L$ with $2^{(A+3)L\lceil\log L\rceil}\le k$. Consecutive exponents
-have ratio tending to one. Hence $r_0/k^{1-\varepsilon}\to\infty$ and $L=\Theta_A(\log k/\log\log
-k)$. Pad to $k$ by terminals isolated in the cost graph and attached as unit-length metric leaves to
-one old terminal. Retraction to that point is nonexpansive, so the integral cost cannot drop. The
-moments extend by zero use of the new labels. There are $J$ nonterminals and $J\le |T|\le k$, so the
-total size is at most $2k$. This proves Theorem~\ref{thm:terminal}. The slack in
+The bounds on $J$ give $2^{(A+1)p}\le |T|=J2^p\le 2^{(A+3)p}$. The diameter bound
+depends only on $A,L$. Starting with $\operatorname{diam} G_t\le HL$ and iterating
+\eqref{eq:round} and \eqref{eq:metric} gives, for $L\ge q$,
+\[
+ \operatorname{diam} T
+ \le L+q^t HL+(HL+2q)\sum_{j=1}^{t-1}q^j
+ \le (2H+3)q^2L^2 .
+\]
+We may pad to any larger terminal count by attaching unit-length metric leaves to one old
+terminal and giving them no cost edges. Retraction to the attachment point is nonexpansive,
+so the integral optimum cannot drop. The moments extend by zero use of the new labels.
+The minimum positive distance is at least one and the diameter increases by at most two.
+Thus the padded aspect ratio is at most $C_A L^2$ with $C_A=(2H+5)q^2$.
+
+Choose $A$ with $(A+3)(1-\eps)<A-2$. Put $P_0=\log k/(A+3)$ and take
+\[
+ L=\min\left\{\left\lfloor\sqrt{R/C_A}\right\rfloor,
+       \left\lfloor\frac{P_0}{2\log P_0}\right\rfloor\right\}.
+\]
+When $L$ reaches the uniform threshold above, set $m=\lfloor P_0/L\rfloor$.
+For large $k$ we then have $m\ge\lceil\log L\rceil$ and $P_0-L<p=Lm\le P_0$.
+Consequently $|T|\le k$, $J\le k^{(A+2)/(A+3)}$ and
+$\log r_0=(A-2)p\ge (A-2)(1-o(1))P_0$ uniformly in $R$. Take $\delta_\eps=1/(A+3)$.
+This gives
+$r_0/k^{1-\eps}\to\infty$ and the required gap since
+$L=\Theta_A(\min\{\sqrt R,\log k/\log\log k\})$.
+If $L$ falls below the threshold, $R$ is bounded in terms of $A$ alone for all large $k$.
+Use the unit metric and one unit cost edge between two terminals, giving ratio one.
+This proves Theorem~\ref{thm:terminal}. The slack in
 $r_0/k^{1-\varepsilon}$ also allows fixed-factor degree losses, for example substituting products
 for explicit pair indicators. For an assignment indicator $I$ one has $Ig^2=(Ig)^2$, giving the
 analogous localizations with this slack. No estimate uniform as $\varepsilon\downarrow0$ is
@@ -835,7 +933,10 @@ It admits a one-hot pseudoexpectation of pseudo-error at most $\zeta$ and degree
 \]
 for an absolute $\gamma>0$. Its moment matrix is $B^\top M_\oplus B\succeq0$, where $M_\oplus$ comes
 from degree-$2r_\oplus$ parity moments on $v$ bits and $B$ substitutes rules on at most $2kj$ bits
-per vertex.
+per vertex. Moreover, for some $0\le\rho\le\zeta$ these game moments $L$ satisfy
+\begin{equation}\label{eq:scalarerror}
+ L(B_{\mathcal G}F)=\rho L(F)\qquad(\deg F\le 2h-2).
+\end{equation}
 \end{theorem}
 
 Here $k$ is a tuple length, unrelated to the terminal count. We isolate the combinatorial statement
@@ -851,8 +952,11 @@ game construction with alphabet $\F_2^{\ell j}$ satisfying the following.
 Input value at most $4/5$ implies game value at most $\delta$.
 \item Each vertex has one total rule on at most $2kj$ input bits. For consistent laws on up to
 $3kj$ bits with mean equation error $\xi$, the induced edge laws have mean error at most
-$\zeta+jk\xi$. This includes point assignments and gives error at most $\zeta$ for laws on up
-to $6kj$ bits satisfying every equation they contain.
+$\zeta+jk\xi$. In particular, the error is at most $\zeta$ for laws satisfying every
+equation they contain.
+\item A test first draws $j$ tuples of $k$ equations. Both endpoint rules use only bits of
+these tuples. For every fixed tuple list and every assignment satisfying its equations,
+the conditional error over the remaining test randomness equals the same $\rho\le\zeta$.
 \end{enumerate}
 For rational weights the game can be listed deterministically in polynomial time for fixed parameters.
 \end{lemma}
@@ -880,8 +984,18 @@ equation is witnessed. Thus every table on at most $2r_\oplus$ sites is a law sa
 equations it contains.
 
 Apply Lemma~\ref{lem:game} and \eqref{eq:local} with $D_0=2kj$. The congruence gives degree $2h$.
-Since $3kj\le2r_\oplus$ for large $v$, the tables used to evaluate \eqref{eq:error} are marginals of
-the laws in part 2 with $\xi=0$. Part 1 gives the size and value bounds.
+Part 1 gives the size and value bounds. For \eqref{eq:scalarerror} it suffices to take $F$
+to be an assignment indicator on at most $2h-2$ game sites. Fix the tuple list first.
+The bits used by its tests and the pullback of $F$ together number at most
+\[
+ 3kj+2kj(2h-2)=4kjh-kj\le 2r_\oplus .
+\]
+Use the parity law on this union. Every atom of positive mass satisfies the sampled
+equations. With the atom fixed, the pullback of $F$ is fixed too, even when it reads bits
+in the test. Averaging the error over the remaining randomness gives $\rho$ by part 3.
+Marginalizing and averaging over the tuples proves \eqref{eq:scalarerror}, including the
+pseudo-error bound at $F=1$. This argument uses the laws through twice the parity order
+from Lemma~\ref{lem:gram}.
 \end{proof}
 
 \section{A noise estimate uniform in the cube dimension}\label{sec:influence}
@@ -973,8 +1087,9 @@ moments with positive semidefinite Gram matrix on monomials through degree $h$ a
  \phi^*Q=W,\qquad \phi^*P=(sW+B_H)/2,\qquad
  \mu:=L_\phi(P/W)\le s/2+\xi/(2W)\le 3s/4 .
 \end{equation}
-For each integer $1\le r\le h$, take $m\ge\max(1,\lceil512(r-1)/s\rceil)$ disjoint copies and divide
-capacities and demands by $mW$. The integral bound persists, total demand is one, and there are
+For each integer $1\le r\le h$, take $m\ge\max(1,\lceil24(r-1)/s\rceil)$ disjoint copies and divide
+capacities and demands by $mW$. If $L$ satisfies \eqref{eq:scalarerror} with $\rho=\xi$,
+one copy suffices for every such $r$. The integral bound persists, total demand is one, and there are
 degree-$2r$ sign moments with
 \[
  \PE Q=1,\qquad \PE[(sQ-P)g^2]\ge0\quad(\deg g\le r-1).
@@ -1043,50 +1158,175 @@ disagreement is zero on a satisfied edge and $1/2$ otherwise by independence of 
 coordinates. This proves both identities in \eqref{eq:transfer} on every labeling. Apply $L$ and use
 $L(B_H)\le\xi$ by \eqref{eq:error}. This already gives the ordinary ratio gap.
 
-\paragraph{Localization without degree loss.}
-Write $A_i=P_i/W$ before rescaling. Use the product $\mathcal L=L_\phi^{\otimes m}$ on monomials
-through total degree $2r$. Its Gram matrix on square-free monomials through degree $r$ is a
-principal submatrix of a tensor product of positive semidefinite matrices. For $\deg g\le r-1$ let
-$\|g\|^2=\mathcal L(g^2)$ and $\|g\|_i^2=\mathcal L(A_i g^2)$. The identities
+\paragraph{One copy for the parity construction.}
+Write $g$ for a sign polynomial of degree at most $h-1$ and $f=\phi^*g$.
+If \eqref{eq:scalarerror} holds, then
 \[
- d_{xy}=\big((z_x-z_y)/2\big)^2,\qquad
- 1-d_{xy}=\big((z_x+z_y)/2\big)^2
+ L(B_H f^2)\le L(B_{\mathcal G}f^2)=\xi L(f^2).
 \]
-make the latter forms squared seminorms bounded by $2\|g\|^2$, since normalized capacity mass is at
-most two. The roots after multiplication have degree at most $r$. Thus each form descends to an
-operator between $0$ and $2I$ on the quotient by null vectors. The idempotence identity
-$d_{xy}g^2=(d_{xy}g)^2$ also holds, with root degree up to $r+1$.
+Indeed, every discarded term times $f^2$ is a sum of squares of degree-$\le h$ roots
+by \eqref{eq:error}. The scalar identity is needed only before deletion.
+By \eqref{eq:transfer}, $L_\phi(Pg^2)\le(3s/4)W L_\phi(g^2)$ and
+$L_\phi(Qg^2)=W L_\phi(g^2)$. Divide both weights by $W$.
 
-Let $E_i$ project onto constants in factor $i$, equivalently applying $L_\phi$ there. It preserves
-the degree bound and $\|E_i g\|_i^2=\mu\|E_i g\|^2$. In the tensor Gram space resolve each factor
+\paragraph{Localization from a mean error bound.}
+For general game moments, average just the part of the objective that fluctuates.
+Use the product $\mathcal L=L^{\otimes m}$ on game monomials
+through total degree $2r$. Its Gram matrix on square-free monomials through degree $r$ is a
+principal submatrix of a tensor product of positive semidefinite matrices. Write
+$A_i=B_{H,i}/(2W)$ in copy $i$. For a game polynomial $f$ of degree at most $r-1$ let
+$\|f\|^2=\mathcal L(f^2)$ and $\|f\|_i^2=\mathcal L(A_i f^2)$. Both are squared seminorms and
+$\|f\|_i\le\|f\|$ by \eqref{eq:error} and
+\[
+ 2-B_e=\tfrac12\sum_{a\in\mathcal K}(I_{u,a}+I_{v,\pi_e(a)})^2 .
+\]
+The roots after multiplication have degree at most $r$. Set $\nu=L(B_H)/(2W)\le s/4$.
+
+Let $E_i$ project onto constants in factor $i$, equivalently applying $L$ there. It preserves
+the degree bound and $\|E_i f\|_i^2=\nu\|E_i f\|^2$. In the tensor Gram space resolve each factor
 into constants and their orthogonal complement. The summands indexed by different sets of
 nonconstant factors are orthogonal. A monomial meets at most $r-1$ factors, so
-$\sum_i\|(I-E_i)g\|^2\le(r-1)\|g\|^2$. The direct-sum triangle inequality gives
+$\sum_i\|(I-E_i)f\|^2\le(r-1)\|f\|^2$. The direct-sum triangle inequality gives
 \begin{equation}\label{eq:tensor}
- \left(m^{-1}\sum_i\|g\|_i^2\right)^{1/2}
- \le\left(\sqrt\mu+\sqrt{2(r-1)/m}\right)\|g\|
- \le(\sqrt{3/4}+1/16)\sqrt s\,\|g\|.
+ \left(m^{-1}\sum_i\|f\|_i^2\right)^{1/2}
+ \le\left(\sqrt\nu+\sqrt{(r-1)/m}\right)\|f\|
+ \le(1/2+1/\sqrt{24})\sqrt s\,\|f\|.
 \end{equation}
-In \eqref{eq:tensor} we used $2(r-1)/m\le s/256$ and $\sqrt{3/4}+1/16<1$. This includes null vectors
-and $r=1$. Squaring gives the localized inequality, since after scaling by $1/(mW)$ the new capacity
-is the average of the $A_i$ and demand pulls back to one, also against $g^2$. Each antipodal
-identity survives by factoring monomials across copies, including multipliers of degree $2r-1$.
+This includes null vectors and $r=1$. Apply \eqref{eq:tensor} to the copywise pullback
+of $g$ with $\deg g\le r-1$. By \eqref{eq:transfer} the normalized capacity pulls back to
+$s/2+m^{-1}\sum_i A_i$ and demand to one. Since $(1/2+1/\sqrt{24})^2<1/2$,
+squaring proves the localized inequality. Each antipodal identity holds identically
+under substitution, including against multipliers of degree $2r-1$.
 Summing $P_i\ge Rs Q_i$ proves the integral assertion.
 \end{proof}
 
-\subsection{Composition and the vertex count}
-\begin{proof}[Proof of Theorem~\ref{thm:cut}]
-Choose $s,\delta_*$ by Theorem~\ref{thm:transfer}, then apply Theorem~\ref{thm:input} with
-$\zeta=s/4$ and $0<\delta<\delta_*$. Use $r=h=\lfloor\gamma v/(16kj)\rfloor$. The alphabet is fixed
-and $m=O_G(v)$ copies suffice, giving at most $C_Gv^{kj+1}$ vertices and degree $2r\ge c'_Gv$. Take
-$v=\lfloor(n/C_G)^{1/(kj+1)}\rfloor$ and pad by isolated vertices with fixed signs. For large $n$
-the degree is at least $(c'_G/2)C_G^{-1/(kj+1)}n^{1/(kj+1)}$, so any $0<c_G<1/(kj+1)$ works.
+\subsection{A cubic capacity graph with equal demands}\label{sec:cubic}
+
+We now replace the weights by edge counts. The issue is that a cut may split a set of
+copies of one vertex, even if it separates only one demand. Inside each such set we
+need to pay both for changing the external edges when rounding and for the possible
+loss of separated demand. We use the idea of degree-three amplifiers~\cite{BK}, with
+an extra term for the total number of vertices changed by rounding.
+
+\paragraph{Blocks with designated vertices.}
+There are absolute constants $\eta,\kappa>0$ with the following property.
+For every sufficiently large $m$ and every $0\le b\le\eta m$ with $m-b$ even,
+there is a simple graph on $m$ vertices, cubic except for $b$ designated vertices of
+degree two. Call these vertices ports. In any two-coloring, choose the majority color
+on the nonports, breaking ties arbitrarily. If $a$ nonports and $p$ ports have the other
+color, the number $I$ of crossing edges satisfies
+\begin{equation}\label{eq:ports}
+ I\ge p+\kappa(a+p).
+\end{equation}
+In particular the block has edge expansion at least $\kappa$.
+
+First construct a simple cubic graph of expansion at least an absolute $\gamma_0>0$
+on any sufficiently large even number $M$ of vertices. Take a group of 100 matchings on
+two sides of size $u=\lfloor M/200\rfloor$ with boundary at least the smaller side of
+every cut. The group estimate in Lemma~\ref{lem:lifts} applies to every large integer $u$
+on its own, since the total weight of its bad prescriptions tends to zero.
+Replace each vertex by a cycle of length 100, giving each incidence a distinct cycle
+vertex. To use the remaining $M-200u$ vertices, lengthen $(M-200u)/2$ different cycles
+by two each and join the two extra vertices on each by a chord, placing them nonadjacently.
+This gives a simple cubic graph, even if the group had parallel edges. For a cut of
+size $J$, at most $J/2$ cycles are split. Coloring each cycle by its majority gives a
+group cut of size at most $J+100J/2$. Hence one color class before rounding has size at most
+$102(J+101J/2)$, since the smaller class of cycles after rounding has size at most
+$J+100J/2$ and at most $J/2$ further cycles contain that color. This proves the claim.
+
+Fix an integer $l\ge2/\gamma_0$. In this graph on $M=m-b$ vertices take $b$ disjoint
+simple paths on $2l$ vertices each. Such paths exist for small enough $\eta$. Indeed,
+after deleting a maximal such packing of $t$ paths, at most $1+6lt$ components remain,
+each of bounded size depending only on $l$ by the degree bound and absence of a long path.
+Thus $t$ is at least a positive constant times $M$ for large $M$.
+Subdivide each middle edge once to make a port. We still have $I\ge\gamma_0 a$
+by suppressing the ports. From each minority port follow the two halves of its path.
+Each half contains a crossing or uses $l$ minority nonports. Disjointness gives
+$2p\le I+a/l\le3I/2$. Thus \eqref{eq:ports} follows with
+$\kappa=1/(4(1+\gamma_0^{-1}))$.
+
+\paragraph{Replacing the weighted instance.}
+Choose $s,\delta_*$ by Theorem~\ref{thm:transfer}, then use Theorem~\ref{thm:input}
+with $\zeta=s/4$ and $0<\delta<\delta_*$. Write $P,Q$ for the normalized one-copy
+instance with $r=h=\lfloor\gamma v/(16kj)\rfloor$, omitting clouds of zero remaining
+degree. Every vertex $x$ belongs to a demand pair $p(x)$ of weight $a_{p(x)}>0$.
+Two properties of \eqref{eq:objectives} will be useful.
+\begin{enumerate}
+\item The total incident capacity at $x$ is at most $2a_{p(x)}$. The cross edges
+contribute $a_{p(x)}$ and refresh contributes at most that much, by its uniform marginals.
+In particular, each antipodal demand pair also has positive capacity from refresh.
+\item All positive capacities and demands are at least $c_0 v^{-kj}$ for some $c_0>0$
+depending only on $G$. A list of equation occurrences has probability $(100v)^{-kj}$.
+Conditional on the list the remaining test, cube and refresh probabilities come from
+fixed finite laws. Deletion removes whole game edges, each positive remaining degree
+contains a surviving edge weight, and division by $W\le1$ only increases weights.
+\end{enumerate}
+
+Fix a rational $0<\lambda<\min(\kappa,\eta/4,1/8)$. For $N=\lfloor n/2\rfloor$ take
+$v=\lfloor(n/C_G)^{1/(kj)}\rfloor$ with $C_G$ sufficiently large. By property 2 we can
+require $Na_p$ to exceed any fixed block threshold and $\lambda N c_e\ge12$ for
+every positive capacity $c_e$, uniformly for large $n$.
+
+Round $Na_p$ up or down to $m_p$ so that $\sum_p m_p=N$, possible since the unrounded
+sum is $N$. Then $5Na_p/6\le m_p\le7Na_p/6$. Replace the two vertices of $p$ by
+blocks of size $m_p$. For each positive capacity edge $e$, combine parallel weights first
+and choose the least integer $t_e\ge(7/6)\lambda N c_e$ of the following parity.
+If $e$ is also a demand pair $p$, take the parity of $m_p$. Otherwise take even parity.
+Rounding adds less than two, so
+\[
+ (7/6)\lambda N c_e\le t_e\le(4/3)\lambda N c_e .
+\]
+The number of ports needed in block $x$ is $b_x=\sum_{e\ni x}t_e$. It has the parity
+of $m_{p(x)}$ and is at most $(8/3)\lambda N a_{p(x)}\le4\lambda m_{p(x)}$.
+Thus the blocks exist. Join the corresponding blocks by $t_e$ edges, using every
+port exactly once. Between the two blocks for $p$, match each port to a nonport in
+the other block, then match the remaining nonports. This is possible since each block
+has fewer than half its vertices at ports. Capacity and demand edges are disjoint.
+All have weight $1/N$. Add one isolated vertex if $n$ is odd.
+
+\begin{proof}[Proof of the cubic assertion of Theorem~\ref{thm:cut}]
+Write $P',Q'$ for the new forms. Round any cut by the nonport majorities and evaluate
+$P,Q$ on this rounding. Let $B$ count vertices changed and $B_0$ count changed ports.
+At most $B_0$ external capacity edges and $B$ demand edges can change status.
+Using \eqref{eq:ports} on the internal edges gives
+\[
+ P'\ge (7/6)\lambda P+\kappa B/N,\qquad Q'\le (7/6)Q+B/N .
+\]
+Since $4Gs\le1$ and $P\ge4GsQ$, we have $P'\ge4G\lambda s Q'$.
+
+For the moments substitute the old sign throughout each block and fix the isolated sign.
+Every demand remains opposite, so $Q'$ pulls back to one under the composed
+substitutions. Internal edges vanish. External capacity pulls back to at most
+$(4/3)\lambda P$ against squares of root degree at most $r-1$, since the difference
+is a nonnegative combination of squared linear forms $d_{xy}$. The one-copy bound
+$3s/4$ in the proof of Theorem~\ref{thm:transfer} therefore gives the localized bound
+$\lambda s$. The relaxed ratio is positive since each demand has a capacity path
+and squared distances along a path bound the squared endpoint distance up to the
+path length. This proves the assertion with $\lambda s$ as the threshold in the
+statement. The degree $2r$ is $\Omega_G(n^{1/(kj)})$, so any $0<c_G<1/(kj)$ works.
 \end{proof}
 
-Using Boolean separation variables $d_{xy}$ costs at most a factor two in degree. Triangle and
-perimeter slacks are nonnegative functions of three signs, hence have square roots of degree at most
-three. For their localizations it suffices to reserve three degrees on roots, which leaves the same
-exponent range.
+\paragraph{Why degree three is necessary.}
+For capacity graphs of maximum degree two we give the elementary path and cycle case
+of the common-face flow--cut principle~\cite{OS}. The sign ratio relaxation is exact
+from degree four on for arbitrary demands with positive total weight. Indeed the expected
+distances satisfy the triangle inequalities. Each triangle slack divided by two is
+an indicator of degree at most two, hence has nonnegative expectation by idempotence.
+A demand joining different components gives optimum zero. Otherwise assign each
+capacity edge its expected distance as length. The shortest-path metric within each
+component dominates the expected distances and agrees on capacity edges.
+On a path it is a nonnegative combination of prefix cuts. On a cycle of positive
+perimeter, place the vertices on a circle at the prescribed spacings. A uniformly
+rotated semicircle separates any pair with probability twice their shorter arc length
+divided by the perimeter. Zero perimeter gives the zero metric. Thus in either case
+a nonnegative combination of cuts, each confined to one component, realizes the new
+distances. Summing the integral ratio inequality over these cuts proves exactness.
+
+\paragraph{Other formulations and simultaneous growth.}
+Using Boolean separation variables $d_{xy}$ costs at most a factor two in degree.
+The perimeter slack $2-d_{xy}-d_{yz}-d_{zx}$ is also twice an indicator of degree
+at most two. For triangle and perimeter localizations it suffices to reserve two
+degrees on roots, leaving the same exponent range.
 
 There is also a diagonal consequence. Given any $h(n)\to\infty$, for integers $G\ge2$ choose
 strictly increasing thresholds $n_G$ so that for every $n\ge n_G$ the construction works at
@@ -1149,7 +1389,7 @@ nonproportional over $F$ and every binary linear $g:S\to B$ satisfies the second
 \eqref{eq:trace} at most $3r$ times off zero. For fixed $r$ this holds with probability tending to
 one as $d\to\infty$. Parameterize by $z_i(t)=\sum_j x_{ij}t_j$ on $\F_2^r$ with independent uniform
 coefficients. Each distinct nonzero input pair has independent uniform images, proportional with
-probability $O(Q^{-2})$. Injectivity fails with probability $O_r(Q^{-3})$, and conditioning on it
+probability $O(Q^{-2})$. Injectivity fails with probability $O_r(Q^{-3})$, and conditioning on injectivity
 gives a uniform subspace.
 
 Fix $3r+1$ distinct nonzero inputs $E$ if available. Success throughout requires the column
@@ -1244,6 +1484,7 @@ A full question $U$ samples $k$ independent equation occurrences by weight. Give
 plane of satisfying triples, parameterized by the first two bits, even at repeated occurrences or
 shared variables. Independently at each position, the projected question $O$ replaces the equation
 with probability $\beta=k^{-2/3}$ by a uniform one of its variables, revealing just the variable ID.
+Repeated variable IDs still occupy separate coordinates in the product answer space of $O$.
 Take $k$ a large perfect cube for rationality.
 
 Homogenize each product answer space with one leading coordinate $e_0^\top$ equal to one on actual
@@ -1277,7 +1518,8 @@ consistency.
 Condition on $U$ and draw its at most $3k$ distinct bits under their common law, before drawing the
 test. If all equations hold, the two evaluations use one answer $z$ with leading bit one. By
 \eqref{eq:equiv} the restored labels are $C(Pz)$ and $C(Pz+a l^\top z)$. Since $Pz$ is uniform and
-$l^\top z$ an independent fair bit, conditional failure averages at most $\omega/2$. Averaging over
+$l^\top z$ an independent fair bit, the failure probability is exactly $\chi/2$, where
+$\chi=\Pr_{x,a}[C(x+a)\ne C(x)]\le\omega$ is independent of the satisfying answer. Averaging over
 $U$, each position has violation probability $\xi$ by consistency, so a union bound gives total
 error at most $k\xi+\omega/2$. By \eqref{eq:local} the endpoint law is the marginal evaluation even
 on inconsistent inputs.
@@ -1429,7 +1671,11 @@ Product constraints translate $\F_2^{\ell j}$. A repeated key reads at most $2kj
 even equality tests with their source tuple retained. The $j$ tuples together involve at most $3kj$
 bits, including both rules' supports. Draw their common law. Its marginals give the component tests
 of Section~\ref{sec:tables}, so the union bound gives error at most $j(k\xi+\omega/2)\le
-jk\xi+\zeta$. For $m$ equations there are at most $m^k$ tuples and a constant number of table, noise
+jk\xi+\zeta$. For fixed tuples and a fixed assignment satisfying all their equations,
+each component fails with probability $\chi/4$, since the destination equality always
+passes. The remaining random choices are independent across components, even for repeated
+equations. Thus $\rho=1-(1-\chi/4)^j\le j\omega/4\le\zeta$, as required in part 3.
+For $m$ equations there are at most $m^k$ tuples and a constant number of table, noise
 and copy choices per tuple. Listing the product gives $O_{\zeta,\delta}(m^{kj})$ occurrences. All
 fixed finite parameters can be hardwired. For rational inputs the weights are products of a fixed
 number of rational factors of polynomial bit length, giving deterministic polynomial listing time.
@@ -1580,6 +1826,7 @@ $O((\log^{(4)} n)^{1/16})$ even for the degree-two sign ratio relaxation. The es
 hold for the copied instances, and when every demand pair is required to separate.
 \end{proposition}
 \begin{proof}
+Start with the weighted instance before the cubic replacement.
 Write $m$ for the number of repeated game labels, so a cloud has $2^m$ vertices. For sign
 indeterminates $f(x)$ on it each Walsh coefficient is linear. Under normalized degree-two moments
 $L$, $a_S=L(\widehat f(S)^2)\ge0$ and $\sum_S a_S=1$ by Parseval and $f(x)^2=1$. The expected
@@ -1604,6 +1851,44 @@ and $-V'$ inclusive, of conditional probability at most $2(1+|V-V'|)/\sqrt{m-j}$
 $\E|V-V'|\le\sqrt{2j}$ and $\Pr[J>m/2]\le2s$, Jensen gives noise cost $O(m^{-1/2}+\sqrt s)$ per unit
 mass. Each capacity family has the demand mass including zero-cost loops, giving this same integral
 ratio bound.
+
+\paragraph{Effect of the cubic replacement.}
+Use the same majority sign on all copies of each old vertex. All new demands separate,
+and the ratio is at most $(4/3)\lambda$ times the old bound. To compare degree-two
+moments in the reverse direction, realize them by unit vectors $u_i$, with expected
+separation $d(i,j)=\|u_i-u_j\|^2/4$. In each block select a uniform representative
+independently, writing $x^*$ for the representative of block $x$ and $x(i)$ for the
+block containing $i$. Then
+\[
+ E_0:=N^{-1}\sum_i\E d(i,x(i)^*)\le 12\kappa^{-2} P'_{\mathrm{int}},
+\]
+where the sum excludes any isolated vertex and $P'_{\mathrm{int}}$ is the normalized
+internal vector cost. Indeed for a scalar coordinate subtract a median in its block.
+For either nonnegative part $f$ the level sets of $f^2$ have size at most half the
+block. Summing over internal edges and applying Cauchy--Schwarz gives
+\[
+ \kappa\sum_i f_i^2\le\sum_{ij}|f_i^2-f_j^2|
+ \le\left(6\sum_i f_i^2\sum_{ij}(f_i-f_j)^2\right)^{1/2}.
+\]
+The squared differences of the positive and negative parts sum to at most the
+original squared difference on each edge. Add over parts and coordinates to obtain
+the factor $6\kappa^{-2}$ for squared error about the median. The mean minimizes
+squared error, and a uniform representative doubles the error about the mean in expectation.
+
+Let $P_*,Q_*$ be the old forms evaluated at the representative vectors. The inequality
+$d(i,j)\le3(d(i,a)+d(a,b)+d(b,j))$ along three steps, applied in both directions,
+gives
+\[
+ (7/6)\lambda\,\E P_*\le3(P'_{\mathrm{ext}}+E_0),\qquad
+ Q'\le3((7/6)\E Q_*+E_0).
+\]
+Here $P'_{\mathrm{ext}}$ is the external vector cost. Each vertex meets at most one external
+edge and one demand, so each endpoint error is counted at most once in each comparison.
+Since $P_*\ge(s/2)Q_*$ by the cloud calculation and $\lambda s\le1$, we obtain
+$\lambda s Q'\le18P'_{\mathrm{ext}}+21 E_0$. Hence $P'\ge c\lambda s Q'$ for an absolute
+$c>0$. The factor $\lambda$ cancels in the gap, preserving the $O(1/\sqrt s)$
+ceiling once $m^{-1/2}\le\sqrt s$.
+We use $s$ for the original refresh rate throughout this proof.
 
 \paragraph{Why the size matters.} Section~\ref{sec:noise} chose a harmonic parameter $r_0$ with
 $e^{1-H_{r_0}/8}\le\omega$. Since $H_{r_0}\le1+\ln r_0$, we have $r_0\ge e^7\omega^{-8}$. The
@@ -1630,9 +1915,11 @@ $(0,0,c)$ even on conflicting shared bits, obtaining $z_U$ with leading bit one.
 $C$ applied to its folded evaluation at $z_U$, all others arbitrarily.
 
 Given $U$ both tables are marginally uniform. Losing an ID requires a zero slope or two equal
-slopes, hence costs probability at most $6k/|V|$ over both endpoints. Without loss the restored
-answers are $C(Pz_U)$ and $C((P+a l^\top)z_U)$ by equivariance. Unconditionally they disagree with
-probability at most $\omega/2$ since $Pz_U$ is uniform and $l^\top z_U$ independently fair. Thus
+slopes, hence costs probability at most $6k/|V|$ over both endpoints. Unless an ID is lost,
+equivariance gives the ideal answers $C(Pz_U)$ and $C((P+a l^\top)z_U)$.
+These ideal answers disagree with unconditional probability at most $\omega/2$ since
+$Pz_U$ is uniform and $l^\top z_U$ independently fair. Actual failure requires an ID loss
+or a disagreement of the ideal answers. Thus
 $1-\omega/2-6k/|V|<0.99$ by Section~\ref{sec:sound}. Since $s\le\tau/(128R)<1/512$ and $\omega\le
 s/2$, this forces $k>2^D/1200$.
 
@@ -1649,9 +1936,23 @@ $\log n\ge 2kD-1\ge 2^D$, using $D\ge 1200$ from the depth bound. We conclude th
  \log^{(4)} n\ge\log\log D\ge\log(t-1)\ge 2d-1
  \ge \tfrac23 r_0-1,\qquad r_0\ge e^7(2/s)^8 .
 \]
-This gives the stated bound. Copies and isolated vertices only increase $n$. The argument
+This gives the stated bound. The cubic replacement, copies and padding never decrease $n$. The argument
 uses the size of this particular reduction and gives no upper bound for general instances.
 \end{proof}
+
+\paragraph{Cost in the degree exponent.}
+The same argument quantifies the dependence on $G$ without referring to $n$.
+For the bound $2r=\Omega_G(n^{c_G})$ with $0<c_G\le 1/(kj)$ from
+Section~\ref{sec:cubic}, the chosen parameters necessarily satisfy
+\[
+ G=O\!\left((\log\log\log(1/c_G))^{1/16}\right).
+\]
+Indeed $\log(1/c_G)\ge\log k>D-\log 1200\ge D/2$, so
+$\log\log\log(1/c_G)\ge\log\log D-1\ge 2d-2$.
+This is $\Omega(s^{-8})$ since $3d\ge r_0\ge e^7(2/s)^8$.
+In the weighted instance the majority cut has ratio at most $O(\sqrt s)$ and
+at least $4Gs$, whence $G=O(1/\sqrt s)$. This restricts the degree guarantee
+of our construction, leaving open what other moment assignments might achieve.
 
 \subsection{Open quantitative questions}
 For 0-Extension on at most $2k$ vertices, let $N\le k$ count the nonterminals. Substituting
@@ -1662,7 +1963,7 @@ gives $O(1+\log(N/r))$ for both gaps when $2\le r\le N$, since adding the consta
 the rounding inequality. At $r\ge N$ both relaxations are exact. In particular, ranks
 proportional to $k$ give bounded gaps on this size range, and $r=\lfloor k/(\log k)^a\rfloor$ for fixed
 $a>0$ gives at most $O_a(\log\log k)$. The width $B$ of the last lift consumes
-$A L\lceil\log L\rceil$ bits, with $A$ depending on $\eps$. Theorem~\ref{thm:terminal}
+$ALm$ bits with $m\ge\lceil\log L\rceil$ and $A$ depending on $\eps$. Theorem~\ref{thm:terminal}
 does not determine the transition as $\eps$ tends to zero.
 
 For non-uniform Sparsest Cut, it remains open here whether a
@@ -1670,11 +1971,15 @@ single positive exponent permits an unbounded gap, or whether matching demands c
 order $\sqrt{\log n}$ at growing degree.
 
 \subsection{Scope of the finite checks}
-The companion program uses exact arithmetic on 30 parameter choices, hidden completions and walks,
-the 121-index Petersen Gram matrix and its two-bit substitution, the block over $\F_4$, 128 affine
-tables, all equal-rank pairs of binary $3$-by-$3$ matrices and sample collision calculations. It
-also tests noise, antipodes, all 256 three-bit sign functions, majority ties, stopping charges and a
-56-dimensional tensor compression. The general estimates and existence arguments are analytic.
+The companion program uses exact arithmetic to check sample lift parameters, the aspect
+ratio and rank budgets, hidden completions and walks, and a signed Gram matrix on the
+Petersen graph with its two-bit substitution. For the cut argument it checks the block
+over $\F_4$, small affine tables, the conditional error identity in a three-bit example,
+all equal-rank pairs of binary $3$-by-$3$ matrices, and examples of collision rounding
+and tensor compression. It also tests noise, antipodes, majority ties, stopping charges,
+capacity rounding with prescribed parity, cuts through a pair of small cubic blocks
+and the cycle decomposition.
+The general estimates and existence arguments are analytic.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
@@ -1690,6 +1995,16 @@ B. Barak, P. K. Kothari and D. Steurer.
 Small-set expansion in shortcode graph and the 2-to-2 conjecture.
 In \emph{ITCS}, LIPIcs \textbf{124}, 9:1--9:12, 2019.
 \doi{10.4230/LIPIcs.ITCS.2019.9}.
+
+\bibitem{BK}
+P. Berman and M. Karpinski.
+\href{https://theory.cs.uni-bonn.de/ftp/reports/cs-reports/2001/85230-CS.pdf}{Efficient amplifiers and bounded degree optimization}.
+Technical report, 2001.
+
+\bibitem{CNR}
+A. Chang, A. Naor and K. Ren.
+Optimal rounding for Sparsest Cut.
+In \emph{STOC}, 643--652, 2025. \doi{10.1145/3717823.3718285}.
 
 \bibitem{CMM}
 M. Charikar, K. Makarychev and Y. Makarychev.
@@ -1779,9 +2094,25 @@ The integrality gap of the Goemans--Linial SDP relaxation for Sparsest Cut is at
 multiple of $\sqrt{\log n}$.
 In \emph{STOC}, 564--575, 2017. \doi{10.1145/3055399.3055413}.
 
+\bibitem{OS}
+H. Okamura and P. D. Seymour.
+Multicommodity flows in planar graphs.
+\emph{Journal of Combinatorial Theory, Series B} \textbf{31}(1), 75--81, 1981.
+\doi{10.1016/S0095-8956(81)80012-3}.
+
 \bibitem{UG}
 OpenAI.
 \href{https://github.com/openai/math/blob/main/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf}{The Unique Games Theorem}.
+Preprint, 2026.
+
+\bibitem{UniformHard}
+OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026}{Constant-factor hardness of uniform sparsest cut}.
+Preprint, 2026.
+
+\bibitem{UniformGap}
+OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Near-square-root-logarithmic-integrality-gaps-for-uniform-sparsest-cut-September-24-2026}{Near-square-root logarithmic integrality gaps for uniform sparsest cut}.
 Preprint, 2026.
 
 \bibitem{PWLP}
@@ -1792,12 +2123,12 @@ Preprint, 2026. \doi{10.5281/zenodo.25711445}.
 \bibitem{PWGenus}
 Q. Peng and P. Wu.
 Tight integrality gaps for 0-Extension under Euler genus and planarizing vertex deletion budgets.
-Preprint, 2026. \doi{10.5281/zenodo.25704987}.
+Preprint, 2026. \doi{10.5281/zenodo.25780531}.
 
 \bibitem{PWML}
 Q. Peng and P. Wu.
 Tight rank bounds for Metric Labeling and a Sherali--Adams gap for non-uniform Sparsest Cut.
-Preprint, 2026. \doi{10.5281/zenodo.25725843}.
+Preprint, 2026. \doi{10.5281/zenodo.25737139}.
 
 \bibitem{RS}
 P. Raghavendra and D. Steurer.
