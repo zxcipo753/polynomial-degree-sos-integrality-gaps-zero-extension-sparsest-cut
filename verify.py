@@ -2,11 +2,11 @@
 """Exact companion checks. No packages, local data, optimization solver or network.
 
 The inequalities below are tested on a stated grid using exponents. The
-general arguments are in the paper, which states the published inputs.
+general arguments are in the paper. These finite checks are independent of its proofs.
 """
 from fractions import Fraction as F
 from itertools import combinations, product
-from math import factorial
+from math import ceil, factorial
 from operator import xor
 from functools import reduce
 
@@ -171,6 +171,141 @@ def check_signed_gram():
             assert signs.get(eq ^ j, 0) == r * signs.get(j, 0)
     print("Inconsistent parity fixture:", len(idx), "Gram indices,", len(set(owner.values())),
           "signed rank-one blocks, all entries checked")
+    check_local_rules(equations, rhs, signs, owner, phase)
+
+
+def check_local_rules(equations, rhs, signs, owner, phase):
+    # Petersen: a label is the pair of first bits of a completed triple.
+    # Compare local assignment laws against the Gram congruence, including
+    # overlaps. The source has degree four, the output degree two.
+    def bits(mask):
+        return [1 << i for i in range(15) if mask >> i & 1]
+
+    def atoms(mask):
+        xs = [sum(s) for k in range(pc(mask)+1) for s in combinations(bits(mask), k)]
+        return [x for x in xs if all((-1)**pc(x & t) == signs[t] for t in xs if t in signs)]
+
+    sites = [bits(e)[:2] for e in equations]
+    for e, b in zip(equations, rhs):
+        xs = atoms(e)
+        assert len(xs) == 4 and all((-1)**pc(x) == b for x in xs)
+
+    roots = {}
+    for i, (a, b) in enumerate(sites):
+        for label in (0, a, b, a+b):
+            # Four times the indicator in the input character basis.
+            vec = {}
+            for t in (0, a, b, a+b):
+                j = owner[t]
+                vec[j] = vec.get(j, 0) + (-1)**pc(label & t)*phase[t]
+            roots[i, label] = vec
+    for i, j in product(range(len(sites)), repeat=2):
+        a, b = sum(sites[i]), sum(sites[j])
+        xs = atoms(a | b)
+        assert xs
+        for u, v in product((0, *sites[i], a), (0, *sites[j], b)):
+            g, h = roots[i, u], roots[j, v]
+            dot = sum(z*h.get(t, 0) for t, z in g.items())
+            count = sum((x & a) == u and (x & b) == v for x in xs)
+            assert F(count, len(xs)) == F(dot, 16)
+    print("Two-bit rules on Petersen: all", len(roots)**2, "pulled-back Gram entries")
+
+
+def check_matrix_slices():
+    # Index a binary 3-by-3 matrix by its three successive columns.
+    def columns(x):
+        return [(x >> k) & 7 for k in (0, 3, 6)]
+
+    def span(vectors):
+        s = {0}
+        for v in vectors:
+            s.update([w ^ v for w in s])
+        return s
+
+    def rows(x):
+        return [sum(((v >> i) & 1) << j for j, v in enumerate(columns(x))) for i in range(3)]
+
+    matrices = range(512)
+    left = [span(columns(x)) for x in matrices]
+    right = [span(rows(x)) for x in matrices]
+    rank = [ceil_log(len(u)) for u in left]
+    assert [rank.count(i) for i in range(4)] == [1, 49, 294, 168]
+    assert all(len(right[x]) == 1 << rank[x] for x in matrices)
+    # Rank-one convolution, including zero steps. Compare Fourier
+    # multipliers before and after restricting either sampling direction.
+    for a, b in ((0, 0), (1, 0), (2, 0), (0, 1), (0, 2)):
+        steps = [sum(i << (3*k) for k in range(3) if j >> k & 1)
+                 for i in range(0, 8, 1 << a) for j in range(0, 8, 1 << b)]
+        mask = sum((7 >> a << a) << (3*k) for k in range(b, 3))
+        for x in matrices:
+            total = sum((-1)**pc(x & step) for step in steps)
+            assert total * (1 << rank[x & mask]) == len(steps)
+
+    # Quotient by initial coordinate subspaces. Check the three filters
+    # on every frequency, including ranks other than the requested d.
+    for d in (1, 2, 3):
+        for a, b in product(range(d+1), repeat=2):
+            if not a+b:
+                continue
+            rmask = sum((7 >> a << a) << k for k in (0, 3, 6))
+            cmask = 512 - (1 << (3*b))
+            for x in matrices:
+                wanted = (rank[x] == d and set(range(1 << a)) <= left[x]
+                          and set(range(1 << b)) <= right[x])
+                u = d-max(a, b)
+                low = rank[x & rmask & cmask] <= u
+                if low:
+                    assert rank[x] <= u+a+b <= 2*d
+                    assert max(a+u, b+u) == d
+                filters = (rank[x], rank[x & rmask], rank[x & cmask]) == (d, d-a, d-b)
+                assert wanted == (low and filters)
+
+    shared = split = 0
+    for d in range(4):
+        layer = [x for x in matrices if rank[x] == d]
+        for x, y in product(layer, repeat=2):
+            z = x ^ y
+            r, c = left[x] & left[y], right[x] & right[y]
+            a, b = ceil_log(len(r)), ceil_log(len(c))
+            assert rank[z] >= 2*d-a-b
+            if (r & left[z]) != {0} or (c & right[z]) != {0}:
+                shared += 1
+                continue
+            assert a == b and rank[z] == 2*(d-a)
+            # Recover the common block by projecting columns along U_z.
+            proj = {u ^ v: u for u in r for v in left[z]}
+            block = sum(proj[v] << (3*i) for i, v in enumerate(columns(x)))
+            assert left[block] == r and right[block] == c
+            for t in (x ^ block, y ^ block):
+                assert left[t] <= left[z] and right[t] <= right[z]
+                assert rank[t]+rank[block] == d
+            split += 1
+    assert (shared, split) == (86562, 30500) and shared+split == 117062
+    print("Binary 3-by-3 matrices:", shared, "shared-direction pairs,", split, "block splits")
+
+
+def check_collision():
+    # Projected unit vectors with two coordinates and two possible answers.
+    # Entries on a common coordinate may prescribe different answers.
+    vectors = set()
+    for a, b in ((0, 1), (1, 0), (F(3, 5), F(4, 5)), (F(4, 5), F(3, 5)),
+                 (F(5, 13), F(12, 13))):
+        for i, j in product((0, 1), repeat=2):
+            v = [F(0)]*4
+            v[i], v[2+j] = F(a), F(b)
+            vectors.add(tuple(v))
+    assert len(vectors) == 16
+    for x, y in product(vectors, repeat=2):
+        dist = sum((a-b)**2 for a, b in zip(x, y))
+        mean = sum(((a+b)/2)**2 for a, b in zip(x, y))
+        assert dist/2 == 2*(1-mean)
+        p, q = [[a*a for a in v] for v in (x, y)]
+        tv = sum(abs(a-b) for a, b in zip(p, q))/2
+        joint = sum(min(a, b) for a, b in zip(p, q))
+        union = sum(max(sum(p[i:i+2]), sum(q[i:i+2])) for i in (0, 2))
+        assert joint == 1-tv and 1 <= union <= 1+tv
+        assert 1-joint/union <= 2*tv and tv**2 <= dist
+    print("Projection-game collision and shared trials:", len(vectors)**2, "pairs")
 
 
 def check_block():
@@ -278,6 +413,8 @@ def check_table_and_cut():
             if (x >> i & 1) != (image >> j & 1):
                 cross += F(1, 8)
         assert noise == s/2 and cross == F(int(pi[i] != j), 2)
+        error = F(sum((int(a == i)-int(pi[a] == j))**2 for a in range(3)), 2)
+        assert 2*(noise + cross) == s + error
     assert F(7, 8)-F(1, 8) == F(3, 4)
     assert F(3, 4)/4 >= F(1, 8)
     assert F(1, 2)+F(1, 4) < 1
@@ -338,7 +475,6 @@ def check_affine_keys():
             counts[2] += 1
     assert counts == [8, 72, 48]
     print("Reduced table keys: 8 constant, 72 singleton and 48 full tables")
-
 
 
 def check_cut_ceiling():
@@ -402,7 +538,15 @@ def check_descent():
 
 
 def check_localization():
-    # Compression of (sum T_i)/m to supports of cardinality at most r.
+    for x, y in product((-1, 1), repeat=2):
+        sep = F(1-x*y, 2)
+        assert sep == F(x-y, 2)**2 and 1-sep == F(x+y, 2)**2
+    for s in (F(1, 19), F(1, 512), F(3, 2**20)):
+        for order in (1, 2, 7, 100):
+            copies = max(1, ceil(512*(order-1)/s))
+            assert F(2*(order-1), copies) <= s/256
+    # Here r is the root degree (one below the output order).
+    # Compress (sum T_i)/m to supports of cardinality at most r.
     # Orthogonal tensor basis with constant as basis vector zero.
     # T = [[1, 3], [3, 9]]/5 has eigenvalues 0, 2.
     # LDL on the claimed operator majorant is over the rationals.
@@ -442,6 +586,8 @@ def main():
     check_block()
     check_table_and_cut()
     check_affine_keys()
+    check_matrix_slices()
+    check_collision()
     check_cube_energy()
     check_cut_ceiling()
     check_descent()
