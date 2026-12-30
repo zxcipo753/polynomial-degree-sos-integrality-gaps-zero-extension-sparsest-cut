@@ -5,7 +5,7 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Manuscript source](main.tex) | [Exact finite checks](verify.py) | [Citation](CITATION.cff) | [Zenodo concept](https://doi.org/10.5281/zenodo.25727970)
 
-First released December 29, 2026.
+Release v1.1.3 · First released December 29, 2026.
 
 ## Results
 
@@ -62,22 +62,31 @@ The affine game construction follows [The Unique Games Theorem](https://github.c
 
 Earlier work treats the [metric and earthmover LPs](https://doi.org/10.5281/zenodo.25711445), [genus and planarizing deletion budgets](https://doi.org/10.5281/zenodo.25780531), and [Metric Labeling and a Sherali-Adams cut gap](https://doi.org/10.5281/zenodo.25737139). Section 15 cites the Metric Labeling rank bound for the separate comparison at larger ranks. The [fixed-metric hardness transfer](https://doi.org/10.1145/1374376.1374379) in the introduction is conditional and gives no single growing-$k$ reduction. Neither main gap theorem assumes a hardness conjecture.
 
-### Verification scope
+## Verification scope
 
-The [earlier formalization](https://doi.org/10.5281/zenodo.25779389) is tied to the source and verifier hashes of that release. It does not certify the present manuscript, including the aspect ratio bound at polynomial degree, the conditional error identity, the single-copy reduction or the cubic construction. The arguments here are analytic.
+The companion archive `Gap-lean4-e2e-v113.tar.gz` contains the Lean 4 proofs of Theorems 1–4, Lemmas 1–8 and Proposition 9. The proof of Theorem 2 constructs the graphs used in Proposition 9 and also treats degree-four exactness for capacity graphs of maximum degree two.
+
+In Section 2 the formal proof bounds pair costs using differences of mean distances to terminals. It proves the influence bound by a discrete argument and uses cycles and spokes to build cubic blocks. In Section 14 a weighted energy argument supplies the dense slice. The repetition estimate uses $(1-g^2/20)^j$, with the repetition count chosen for that bound. The fourth-moment estimate for general real functions and the denominator 16 in the paper are outside the formalization. The Python examples are independent of the proofs.
 
 ## Reproduction
 
-From the directory containing the source, run with Python 3.8 or later and assertions enabled.
+Place the archive beside `main.tex` and `verify.py`. Run the following commands in that directory with Python 3.10 or later, assertions enabled and XZ Utils available. The archive expands into `Gap-lean4-e2e-v113/`.
 
 ```sh
-OMP_NUM_THREADS=1 python3 -IB -W error verify.py
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 -IB -W error verify.py
 shasum -a 256 -c SHA256SUMS.txt
+tar -xzf Gap-lean4-e2e-v113.tar.gz
+cd Gap-lean4-e2e-v113
+shasum -a 256 -c SHA256SUMS
+python3 -IB -W error check_bundle.py --paper ../main.tex --paths
 ```
+
+The archive check reads the saved transcripts and streams the exported proof graph. The archive README gives the environment for a fresh kernel replay.
 
 The verifier uses integers and rational arithmetic from the standard library. Success ends in a `PASS` line with exit status zero. The program tests lift and aspect ratio parameters, hidden rows, affine rules, signed moment matrices, binary matrix decompositions, collision rounding, cube noise and the stopping argument. It also tests a small folded table with repeated equations and overlapping multipliers, a finite tensor compression, parity rounding, all cuts on a pair of small blocks and integer lengths on cycles. These examples do not prove the asymptotic bounds.
 
-The bibliography is included in [main.tex](main.tex). [SHA256SUMS.txt](SHA256SUMS.txt) covers the manuscript source, verifier, README and both citation records.
+The bibliography is included in [main.tex](main.tex). [SHA256SUMS.txt](SHA256SUMS.txt) covers the manuscript source and PDF, verifier, README and CITATION.cff.
 
 ## Citation
 
@@ -85,4 +94,4 @@ Qian Peng and Peiwei Wu. *Polynomial-degree Sum-of-Squares gaps for 0-Extension 
 
 ## Author contributions and use of AI
 
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

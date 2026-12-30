@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For every fixed 0 < ε < 1 and all sufficiently large k, the worst-case 0-Extension gap with k terminals of aspect ratio at most R is Θ_ε(min{√R, log k / log log k}) for degree-2r one-hot Sum of Squares and rank-r site Sherali–Adams, where r = ⌊k^(1−ε)⌋. The bound holds uniformly for R ≥ 1, even with at most k^(1−δ_ε) nonterminals for some δ_ε > 0. The width of the last graph lift can grow independently of the distance scale. For every fixed G > 1 and all sufficiently large n, non-uniform Sparsest Cut has gap at least G at Sum-of-Squares degree at least n^(c_G) for some c_G > 0. On 2⌊n/2⌋ vertices the capacity graph is simple and cubic and the demands form an edge-disjoint perfect matching. All edges have the same weight. For odd n the remaining vertex is isolated. For capacity graphs of maximum degree at most two the degree-four ratio relaxation is exact. The pseudoexpectation separates each demand and satisfies the objective inequality against squares. The average permutation game test error is constant on the satisfying assignments of each sampled tuple. This gives the localized inequality on a single copy without degree loss.",
+  "description": "For every fixed 0 < ε < 1 and all sufficiently large k, the worst-case 0-Extension gap with k terminals of aspect ratio at most R is Θ_ε(min{√R, log k / log log k}) for degree-2r one-hot Sum of Squares and rank-r site Sherali–Adams, where r = ⌊k^(1−ε)⌋. The bound holds uniformly for R ≥ 1, even with at most k^(1−δ_ε) nonterminals for some δ_ε > 0. The width of the last graph lift can grow independently of the distance scale. For every fixed G > 1 and all sufficiently large n, non-uniform Sparsest Cut has gap at least G at Sum-of-Squares degree at least n^(c_G) for some c_G > 0. On 2⌊n/2⌋ vertices the capacity graph is simple and cubic and the demands form an edge-disjoint perfect matching. All edges have the same weight. For odd n the remaining vertex is isolated. For capacity graphs of maximum degree at most two the degree-four ratio relaxation is exact. The pseudoexpectation separates each demand and satisfies the objective inequality against squares. The average permutation game test error is constant on the satisfying assignments of each sampled tuple. This gives the localized inequality on a single copy without degree loss. The Lean 4 development proves the numbered results, using weighted energy for the dense slice and a repetition bound with denominator 20.",
   "keywords": [
     "0-Extension",
     "non-uniform Sparsest Cut",
@@ -29,6 +29,23 @@
       "identifier": "https://github.com/zxcipo753/polynomial-degree-sos-integrality-gaps-zero-extension-sparsest-cut",
       "relation": "isSupplementedBy",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/polynomial-degree-sos-integrality-gaps-zero-extension-sparsest-cut/blob/1a3143b644426a43a64fb01e081a42821c8aa351/main.tex",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25727970",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25794105",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
     }
-  ]
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open"
 }

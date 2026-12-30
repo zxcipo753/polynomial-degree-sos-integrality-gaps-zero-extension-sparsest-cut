@@ -1981,8 +1981,21 @@ capacity rounding with prescribed parity, cuts through a pair of small cubic blo
 and the cycle decomposition.
 The general estimates and existence arguments are analytic.
 
+\section*{Formalization}
+The accompanying Lean 4 development proves Theorems 1--4, Lemmas 1--8 and
+Proposition 9. The cubic construction and its gap ceiling use the same graphs.
+The formal proofs follow different routes in several places. In Section~2 the
+upper bound uses the largest difference of mean distances to a terminal in
+place of optimal couplings. The influence estimate uses a discrete argument,
+and the cubic blocks use cycles joined by spokes. In Section~14 a weighted
+energy estimate gives the required dense slice, and the repetition bound
+$(1-g^2/20)^j$ suffices after choosing the repetition count accordingly.
+The separate fourth-moment inequality for arbitrary real functions and the
+sharper denominator $16$ are outside the formalization. The finite examples
+in \texttt{verify.py} are independent of the Lean proofs.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begingroup
 \small
