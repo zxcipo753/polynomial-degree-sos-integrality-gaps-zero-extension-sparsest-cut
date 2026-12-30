@@ -1692,20 +1692,17 @@ These are finite checks of individual steps. The existence arguments, uniform es
 reduction and hierarchy bounds are proved analytically.
 
 \section*{Formalization}
-The Stage-1 Lean 4 archive proves the upper bound in Theorem~\ref{thm:terminal} for
-$k\ge4$ and $r\ge3$, with constant $1728$ and a positive denominator for each comparison.
-It proves Lemmas~\ref{lem:gram}, \ref{lem:affine} and~\ref{lem:influence} under their
-stated hypotheses. The proof of Lemma~\ref{lem:influence} uses two Fourier cutoffs and
-clipping on the finite cube. The archive also constructs sparse parity systems with
-linear-order positive moments.
+The Lean 4 archive proves Theorems~\ref{thm:terminal} and~\ref{thm:cut},
+Lemmas~\ref{lem:gram}--\ref{lem:noise} and Proposition~9. For
+Theorem~\ref{thm:terminal} it constructs the tower and proves both lower bounds
+on the same instance. For Theorem~\ref{thm:cut} it constructs the game and proves
+the localized objective bound for the resulting matching demands.
 
-For Theorem~\ref{thm:cut}, the formal reduction assumes a fixed alphabet and local game
-rules with the size, soundness and local error bounds used in Section~\ref{sec:game}.
-It gives the matching demands and the localized objective inequality for real weights.
-The four-logarithm estimate assumes the test, noise, dimension and cloud count bounds.
-The simultaneous lifts, the tower and its geometric estimates, the recursive noise
-construction and the game reduction using Grassmann expansion and parallel repetition
-remain outside the formalization. Neither asymptotic lower bound has a complete Lean proof.
+The formal proof of Lemma~\ref{lem:game} uses Fourier analysis on binary matrices
+to prove directly the expansion estimate obtained from the Grassmann graph in
+Section~\ref{sec:sound}. It also proves the repetition bounds needed for soundness.
+For Lemma~\ref{lem:influence} the formal proof uses two Fourier cutoffs and
+clipping on the finite cube.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

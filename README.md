@@ -5,6 +5,8 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Exact finite checks](verify.py) · [Citation](CITATION.cff)
 
+v1.0.3 · [Zenodo concept 25727970](https://doi.org/10.5281/zenodo.25727970) · [Previous release, v1.0.2](https://doi.org/10.5281/zenodo.25740673)
+
 ## Results
 
 ### 0-Extension
@@ -44,9 +46,11 @@ The local game reduction adapts the matrix construction in [The Unique Games The
 
 ## Formalization
 
-The separate Stage-1 Lean 4 archive proves the upper bound in Theorem 1 with constant 1728 for $k\ge4$ and $r\ge3$ when the corresponding relaxed optimum is positive. It also proves Lemmas 1, 3 and 7 under their stated hypotheses and constructs sparse parity systems with positive moments at linear order. Lemma 7 has a finite-cube proof using clipping.
+The separate Lean 4 archive `Gap-lean4-e2e-v103.tar.gz` proves Theorems 1 and 2, Lemmas 1–8 and Proposition 9. The proof of Theorem 1 constructs a single tower instance for both lower bounds. The proof of Theorem 2 builds the game, constructs the matching demands and verifies the localized inequality. The two final theorems require only the stated ranges of $\varepsilon$ and $G$.
 
-For Theorem 2, the cut reduction assumes local game rules on a fixed alphabet with explicit size, soundness and error bounds. It covers every $0<c_G<1/(kj+1)$ with real weights. The four-logarithm comparison assumes the test, noise, dimension and cloud count bounds. The simultaneous lift, tower geometry, recursive gadget, game construction using Grassmann expansion and parallel repetition, and both unconditional asymptotic lower bounds remain unformalized. The archive's `SCOPE.md` gives the exact hypotheses for each numbered claim.
+For Lemma 6 the formal proof derives the required expansion estimate directly by Fourier analysis on binary matrices. Section 13 of the paper obtains it from Grassmann expansion. Lean also proves the repetition estimates and bounds the cost of listing the game for binary encodings of rational inputs. Lemma 7 uses two Fourier cutoffs and clipping on the finite cube.
+
+The archive's `SCOPE.md` links each numbered result to its printed Lean type. Run `python3 -I -B -W error check_bundle.py /path/to/main.tex` from the extracted directory with `verify.py` beside the manuscript to check the archived evidence and reproduce the finite checks. This requires Python and XZ Utils. The archive documents proof replay separately.
 
 ## Reproduction
 
